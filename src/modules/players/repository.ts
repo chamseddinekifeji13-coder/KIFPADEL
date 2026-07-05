@@ -84,11 +84,10 @@ export async function fetchPlayers(
     const supabase = await createSupabaseServerClient();
 
     let request = supabase
-      .from("profiles")
+      .from("player_directory")
       .select(
         "id, display_name, avatar_url, league, sport_rating, trust_score, gender, reliability_status, created_at",
       )
-      .is("suspended_at", null)
       .order("sport_rating", { ascending: false });
 
     if (options?.excludeUserId) {

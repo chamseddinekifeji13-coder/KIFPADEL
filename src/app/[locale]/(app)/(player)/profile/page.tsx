@@ -43,7 +43,8 @@ import { buildAccountVerifiedCelebrationLabels } from "@/components/features/pla
 import { PlayerReferralPanel } from "@/components/features/players/player-referral-panel";
 import { publicEnv } from "@/lib/config/env";
 import { buildReferralSignUpUrl } from "@/lib/referrals/referral-url";
-import { PwaInstallPanel } from "@/components/features/pwa/pwa-install-panel";
+import { PlayerDebtsBanner } from "@/components/features/players/player-debts-banner";
+import { fetchPendingDebtsForPlayer } from "@/modules/club-debts/repository";
 import { buildPwaInstallLabels } from "@/lib/pwa/labels";
 
 type ProfilePageProps = {
@@ -82,7 +83,7 @@ export default async function ProfilePage({ params, searchParams }: ProfilePageP
     .maybeSingle();
   const phoneVerified = Boolean(phoneRow?.phone_verified_at);
 
-  const [topRivals, bookings, recentTournaments, managedClub, superAdminActor, sponsors, ratingEvents, matchStats] =
+  const [topRivals, bookings, recentTournaments, managedClub, superAdminActor, sponsors, ratingEvents, matchStats, pendingDebts] =
     await Promise.all([
       playerService.getTopRivals(user.id, 3).catch(() => []),
       fetchBookingsForPlayer(user.id, 20).catch(() => []),
@@ -92,6 +93,7 @@ export default async function ProfilePage({ params, searchParams }: ProfilePageP
       listActiveSponsorsForPublic().catch(() => []),
       fetchPlayerRatingEvents(user.id, 10).catch(() => []),
       fetchPlayerMatchStats(user.id).catch(() => null),
+      fetchPendingDebtsForPlayer(user.id).catch(() => []),
     ]);
   const completedCount = bookings.filter((booking) => booking.status === "completed").length;
   const cancelledCount = bookings.filter((booking) => booking.status === "cancelled").length;
@@ -117,6 +119,14 @@ export default async function ProfilePage({ params, searchParams }: ProfilePageP
           <span className="mt-3 inline-flex text-xs font-bold text-[var(--gold)]">{labels.verifyPhoneBannerCta} →</span>
         </Link>
       ) : null}
+
+      <PlayerDebtsBanner
+        locale={locale}
+        debts={pendingDebts}
+        title={labels.playerDebtsTitle}
+        hint={labels.playerDebtsHint}
+        bookingsHref={`/${locale}/bookings`}
+      />
 
       <header className="flex justify-between items-center">
         <h1 className="text-2xl font-bold text-slate-900">{labels.profileTitle}</h1>

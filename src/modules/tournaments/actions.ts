@@ -11,12 +11,13 @@ import { clubService } from "@/modules/clubs/service";
 import { getSuperAdminActor } from "@/modules/admin/actor";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import type { TournamentStatus, TournamentFormat } from "@/domain/types/tournaments";
-import { isPowerOfTwoTeamCount } from "@/domain/rules/tournament-bracket";
+import { isPowerOfTwoTeamCount, isKnockoutTournamentComplete } from "@/domain/rules/tournament-bracket";
 import { canGeneratePoolSchedule } from "@/domain/rules/tournament-pools";
 import { isValidAmericanoPlayerCount } from "@/domain/rules/tournament-americano";
 import {
   filterItemsByCategory,
   listCategoriesForSchedule,
+  listDisplayCategories,
   normalizeTournamentCategories,
   parseTournamentCategories,
   resolveRegistrationCategory,
@@ -26,14 +27,18 @@ import {
   type TournamentCategory,
 } from "@/domain/rules/tournament-categories";
 import type { Gender } from "@/domain/types/core";
+import { tournamentEntryFeeAmount, tournamentRequiresPayment } from "@/domain/rules/tournament-payment";
+import { normalizePaymentMethodForWallet } from "@/domain/rules/kif-wallet";
 import {
   countBracketMatches,
   createTournamentAmericanoMatches,
   createTournamentKnockoutFirstRound,
+  createTournamentKnockoutNextRound,
   createTournamentPoolMatches,
   getTournamentById,
   listEntriesForTournament,
   listSoloEntriesForTournament,
+  listTournamentMatchesWithResults,
   playerAlreadyInTournament,
   playerAlreadyInAmericano,
   listParticipatingClubsForTournament,
@@ -43,6 +48,27 @@ import { enqueueTournamentAlerts } from "@/modules/notifications/alert-outbox";
 import { linkSponsorsToTournament, replaceTournamentSponsors } from "@/modules/sponsors/repository";
 
 export type ActionResult<T = void> = { ok: true; data?: T } | { ok: false; error: string };
+
+type TournamentRegistrationRpcRow = {
+  ok?: boolean;
+  entry_id?: string;
+  new_balance?: number;
+  error_code?: string;
+  error_message?: string;
+};
+
+function parseTournamentRegistrationRpc(row: TournamentRegistrationRpcRow | null): ActionResult {
+  if (!row?.ok) {
+    if (row?.error_code === "INSUFFICIENT_BALANCE") {
+      return {
+        ok: false,
+        error: "Solde Jetons KIF insuffisant. Recharge ton wallet depuis ton profil.",
+      };
+    }
+    return { ok: false, error: row?.error_message || "Inscription refusée." };
+  }
+  return { ok: true };
+}
 
 async function requireStaffForClub(userId: string, clubId: string): Promise<ActionResult> {
   const managed = await clubService.getManagedClub(userId);
@@ -346,6 +372,7 @@ export async function createTournamentEntryAction(input: {
   partnerPlayerId: string;
   teamName?: string | null;
   category?: TournamentCategory;
+  paymentMethod?: "wallet" | "on_site";
 }): Promise<ActionResult> {
   const loc = input.locale?.trim() || "fr";
   const supabase = await createSupabaseServerActionClient();
@@ -411,21 +438,44 @@ export async function createTournamentEntryAction(input: {
     }
   }
 
-  const { error } = await supabase.from("tournament_entries").insert({
-    tournament_id: input.tournamentId,
-    player1_id: user.id,
-    player2_id: partnerId,
-    team_name: input.teamName?.trim() || null,
-    status: "registered",
-    representing_club_id: representingClubId,
-    category: entryCategory,
-  });
+  const feeAmount = tournamentEntryFeeAmount(tournament.entryFeeCents);
+  const paymentMethod =
+    feeAmount > 0 && input.paymentMethod
+      ? normalizePaymentMethodForWallet(input.paymentMethod)
+      : null;
+  if (feeAmount > 0 && !paymentMethod) {
+    return { ok: false, error: "Choisis un mode de paiement pour t’inscrire." };
+  }
 
-  if (error) return { ok: false, error: error.message };
+  const { data: rpcRows, error: rpcError } = await supabase.rpc(
+    "register_tournament_team_entry_kif",
+    {
+      p_tournament_id: input.tournamentId,
+      p_partner_player_id: partnerId,
+      p_team_name: input.teamName?.trim() || null,
+      p_category: entryCategory,
+      p_representing_club_id: representingClubId,
+      p_payment_method: paymentMethod,
+    },
+  );
+
+  if (rpcError) {
+    return { ok: false, error: rpcError.message };
+  }
+
+  const rpcResult = parseTournamentRegistrationRpc(
+    (Array.isArray(rpcRows) ? rpcRows[0] : rpcRows) as TournamentRegistrationRpcRow | null,
+  );
+  if (!rpcResult.ok) {
+    return rpcResult;
+  }
 
   revalidatePath(`/${loc}/tournaments/${input.tournamentId}`);
   revalidatePath(`/${loc}/club/tournaments/${input.tournamentId}`);
   revalidatePath(`/${loc}/profile`);
+  if (paymentMethod === "wallet") {
+    revalidatePath(`/${loc}/profile/wallet`);
+  }
   return { ok: true };
 }
 
@@ -433,6 +483,7 @@ export async function createTournamentSoloEntryAction(input: {
   locale: string;
   tournamentId: string;
   category?: TournamentCategory;
+  paymentMethod?: "wallet" | "on_site";
 }): Promise<ActionResult> {
   const loc = input.locale?.trim() || "fr";
   const supabase = await createSupabaseServerActionClient();
@@ -492,19 +543,42 @@ export async function createTournamentSoloEntryAction(input: {
     }
   }
 
-  const { error } = await supabase.from("tournament_solo_entries").insert({
-    tournament_id: input.tournamentId,
-    player_id: user.id,
-    status: "registered",
-    representing_club_id: representingClubId,
-    category: entryCategory,
-  });
+  const feeAmount = tournamentEntryFeeAmount(tournament.entryFeeCents);
+  const paymentMethod =
+    feeAmount > 0 && input.paymentMethod
+      ? normalizePaymentMethodForWallet(input.paymentMethod)
+      : null;
+  if (feeAmount > 0 && !paymentMethod) {
+    return { ok: false, error: "Choisis un mode de paiement pour t’inscrire." };
+  }
 
-  if (error) return { ok: false, error: error.message };
+  const { data: rpcRows, error: rpcError } = await supabase.rpc(
+    "register_tournament_solo_entry_kif",
+    {
+      p_tournament_id: input.tournamentId,
+      p_category: entryCategory,
+      p_representing_club_id: representingClubId,
+      p_payment_method: paymentMethod,
+    },
+  );
+
+  if (rpcError) {
+    return { ok: false, error: rpcError.message };
+  }
+
+  const rpcResult = parseTournamentRegistrationRpc(
+    (Array.isArray(rpcRows) ? rpcRows[0] : rpcRows) as TournamentRegistrationRpcRow | null,
+  );
+  if (!rpcResult.ok) {
+    return rpcResult;
+  }
 
   revalidatePath(`/${loc}/tournaments/${input.tournamentId}`);
   revalidatePath(`/${loc}/club/tournaments/${input.tournamentId}`);
   revalidatePath(`/${loc}/profile`);
+  if (paymentMethod === "wallet") {
+    revalidatePath(`/${loc}/profile/wallet`);
+  }
   return { ok: true };
 }
 
@@ -641,6 +715,56 @@ export async function generateKnockoutBracketAction(input: {
   return generateTournamentScheduleAction(input);
 }
 
+export async function advanceKnockoutRoundAction(input: {
+  locale: string;
+  tournamentId: string;
+  category: TournamentCategory | null;
+  currentRound: string;
+}): Promise<ActionResult> {
+  const loc = input.locale?.trim() || "fr";
+  const supabase = await createSupabaseServerActionClient();
+  const {
+    data: { user },
+  } = await supabase.auth.getUser();
+  if (!user) return { ok: false, error: "Connexion requise." };
+
+  const tournament = await getTournamentById(input.tournamentId);
+  if (!tournament) return { ok: false, error: "Tournoi introuvable." };
+  if (tournament.format !== "knockout") {
+    return { ok: false, error: "Ce tournoi n’est pas en élimination directe." };
+  }
+  if (tournament.status !== "in_progress") {
+    return { ok: false, error: "Le tournoi doit être en cours pour avancer le tableau." };
+  }
+
+  const access = await requireStaffForClubOrSuperAdmin(supabase, user.id, tournament.clubId);
+  if (!access.ok) return access;
+
+  const entries = await listEntriesForTournament(input.tournamentId);
+  const matches = await listTournamentMatchesWithResults(input.tournamentId);
+  const roundMatches = filterItemsByCategory(matches, input.category).filter(
+    (m) => m.round === input.currentRound,
+  );
+
+  const result = await createTournamentKnockoutNextRound({
+    tournament,
+    entries: entries.filter((e) => e.status !== "withdrawn"),
+    staffUserId: user.id,
+    category: input.category,
+    currentRound: input.currentRound,
+    roundMatches,
+  });
+
+  if (!result.ok) return result;
+
+  revalidatePath(`/${loc}/club/tournaments/${input.tournamentId}`);
+  revalidatePath(`/${loc}/tournaments/${input.tournamentId}`);
+  revalidatePath(`/${loc}/tournaments/${input.tournamentId}/display`);
+  revalidatePath(`/${loc}/club/tournaments`);
+  revalidatePath(`/${loc}/tournaments`);
+  return { ok: true };
+}
+
 export async function setTournamentMatchWinnerAction(input: {
   locale: string;
   tournamentId: string;
@@ -691,8 +815,31 @@ export async function setTournamentMatchWinnerAction(input: {
 
   await supabase.from("matches").update({ status: "played" }).eq("id", input.matchId);
 
+  if (tournament.format === "knockout" && tournament.status === "in_progress") {
+    const entries = await listEntriesForTournament(input.tournamentId);
+    const soloEntries = await listSoloEntriesForTournament(input.tournamentId);
+    const refreshed = await listTournamentMatchesWithResults(input.tournamentId);
+    const configured = parseTournamentCategories(tournament.settings);
+    const categories = listDisplayCategories(configured, entries, refreshed, soloEntries);
+    const complete = isKnockoutTournamentComplete(
+      refreshed.map((m) => ({
+        round: m.round,
+        position: m.position,
+        category: m.category,
+        team1EntryId: m.team1EntryId,
+        team2EntryId: m.team2EntryId,
+        winnerTeam: m.winnerTeam,
+      })),
+      categories,
+    );
+    if (complete) {
+      await supabase.from("tournaments").update({ status: "completed" }).eq("id", input.tournamentId);
+    }
+  }
+
   revalidatePath(`/${loc}/club/tournaments/${input.tournamentId}`);
   revalidatePath(`/${loc}/tournaments/${input.tournamentId}`);
+  revalidatePath(`/${loc}/tournaments/${input.tournamentId}/display`);
   revalidatePath(`/${loc}/profile`);
   return { ok: true };
 }

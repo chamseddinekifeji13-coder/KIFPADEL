@@ -3,6 +3,8 @@
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { cn } from "@/lib/utils/cn";
+import { PaymentMethodSelector } from "@/components/features/bookings/payment-method-selector";
+import { tournamentEntryFeeAmount, tournamentRequiresPayment } from "@/domain/rules/tournament-payment";
 import { createTournamentEntryAction } from "@/modules/tournaments/actions";
 import { tournamentCategoryLabel, type TournamentCategory } from "@/domain/rules/tournament-categories";
 import type { ProfilePick } from "@/modules/tournaments/repository";
@@ -13,6 +15,8 @@ type Props = {
   partners: ProfilePick[];
   canRegister: boolean;
   categories: TournamentCategory[];
+  entryFeeCents: number | null;
+  walletBalance: number;
 };
 
 export function TournamentRegisterForm({
@@ -21,14 +25,21 @@ export function TournamentRegisterForm({
   partners,
   canRegister,
   categories,
+  entryFeeCents,
+  walletBalance,
 }: Props) {
   const router = useRouter();
   const [partnerId, setPartnerId] = useState("");
   const [category, setCategory] = useState<TournamentCategory | "">(
     categories.length === 1 ? categories[0]! : "",
   );
+  const [paymentMethod, setPaymentMethod] = useState<"wallet" | "on_site" | null>(null);
   const [error, setError] = useState("");
   const [pending, setPending] = useState(false);
+
+  const feeAmount = tournamentEntryFeeAmount(entryFeeCents);
+  const requiresPayment = tournamentRequiresPayment(entryFeeCents);
+  const isEn = locale === "en";
 
   const onSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -38,6 +49,10 @@ export function TournamentRegisterForm({
       setError("Choisis une catégorie.");
       return;
     }
+    if (requiresPayment && !paymentMethod) {
+      setError(isEn ? "Choose a payment method." : "Choisis un mode de paiement.");
+      return;
+    }
     setPending(true);
     try {
       const res = await createTournamentEntryAction({
@@ -45,6 +60,7 @@ export function TournamentRegisterForm({
         tournamentId,
         partnerPlayerId: partnerId,
         category: category || undefined,
+        paymentMethod: paymentMethod ?? undefined,
       });
       if (!res.ok) {
         setError(res.error);
@@ -70,6 +86,11 @@ export function TournamentRegisterForm({
       <p className="text-xs text-slate-500">
         Tu seras enregistré comme joueur 1 ; choisis ton partenaire (joueur 2).
       </p>
+      {requiresPayment ? (
+        <p className="text-xs font-semibold text-slate-700">
+          {isEn ? "Entry fee" : "Frais d’inscription"} : {feeAmount.toFixed(2)} DT
+        </p>
+      ) : null}
       {categories.length > 1 ? (
         <select
           required
@@ -102,16 +123,35 @@ export function TournamentRegisterForm({
           </option>
         ))}
       </select>
+      {requiresPayment ? (
+        <PaymentMethodSelector
+          locale={locale}
+          theme="light"
+          selected={paymentMethod}
+          onSelect={setPaymentMethod}
+          isRestricted={false}
+          price={feeAmount}
+          priceLabel={isEn ? "Entry fee" : "Inscription"}
+          walletBalance={walletBalance}
+          walletHref={`/${locale}/profile/wallet`}
+        />
+      ) : null}
       {error ? <p className="text-xs text-rose-600 font-semibold">{error}</p> : null}
       <button
         type="submit"
-        disabled={pending || !partnerId}
+        disabled={pending || !partnerId || (requiresPayment && !paymentMethod)}
         className={cn(
           "w-full rounded-xl py-2 text-sm font-bold",
           pending ? "bg-slate-200 text-slate-500" : "bg-slate-900 text-white",
         )}
       >
-        {pending ? "…" : "Confirmer l’inscription"}
+        {pending
+          ? "…"
+          : requiresPayment
+            ? isEn
+              ? `Confirm · ${feeAmount.toFixed(2)} DT`
+              : `Confirmer · ${feeAmount.toFixed(2)} DT`
+            : "Confirmer l’inscription"}
       </button>
     </form>
   );

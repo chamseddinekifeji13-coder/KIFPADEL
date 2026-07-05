@@ -15,6 +15,7 @@ import {
 } from "@/modules/tournaments/repository";
 import { canGenerateTournamentSchedule, parseTournamentCategories, tournamentCategoryLabel } from "@/domain/rules/tournament-categories";
 import { formatTournamentFormatLabel } from "@/domain/rules/tournament-americano";
+import { tournamentEntryFeeAmount } from "@/domain/rules/tournament-payment";
 import { TournamentStaffPanel } from "@/app/[locale]/(club)/club/tournaments/[tournamentId]/tournament-staff-panel";
 import { TournamentClubInvitePanel } from "@/app/[locale]/(club)/club/tournaments/[tournamentId]/tournament-club-invite-panel";
 import { TournamentSponsorsPanel } from "@/app/[locale]/(club)/club/tournaments/[tournamentId]/tournament-sponsors-panel";
@@ -86,7 +87,12 @@ export default async function ClubTournamentDetailPage({ params }: Props) {
           {tournament.startsAt ? <p>Début : {new Date(tournament.startsAt).toLocaleString()}</p> : null}
           {tournament.endsAt ? <p>Fin : {new Date(tournament.endsAt).toLocaleString()}</p> : null}
           {tournament.entryFeeCents != null ? (
-            <p>Frais : {(tournament.entryFeeCents / 100).toFixed(2)} TND (affichage indicatif)</p>
+            <p>
+              Frais : {tournamentEntryFeeAmount(tournament.entryFeeCents).toFixed(2)} TND
+              {tournament.status === "registration_open"
+                ? " · paiement Jetons KIF ou sur place"
+                : ""}
+            </p>
           ) : null}
         </div>
       </header>

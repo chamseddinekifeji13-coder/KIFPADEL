@@ -9,7 +9,9 @@ import {
 import {
   firstKnockoutPairingIndices,
   isPowerOfTwoTeamCount,
+  knockoutNextRoundLabel,
   knockoutRoundLabel,
+  nextKnockoutRoundPairings,
 } from "@/domain/rules/tournament-bracket";
 import { parseSetScoresJson } from "@/domain/rules/match-score";
 import {
@@ -717,6 +719,132 @@ export async function createTournamentKnockoutFirstRound(args: {
   }
 
   return { ok: true };
+}
+
+/**
+ * Creates the next knockout round from winners of `currentRound`.
+ */
+export async function createTournamentKnockoutNextRound(args: {
+  tournament: Tournament;
+  entries: TournamentEntry[];
+  staffUserId: string;
+  category: TournamentCategory | null;
+  currentRound: string;
+  roundMatches: TournamentMatchWithMeta[];
+  matchGenderType?: MatchGenderType;
+}): Promise<{ ok: true; nextRound: string } | { ok: false; error: string }> {
+  const {
+    tournament,
+    entries,
+    staffUserId,
+    category,
+    currentRound,
+    roundMatches,
+    matchGenderType: matchGenderTypeArg,
+  } = args;
+
+  const nextRound = knockoutNextRoundLabel(currentRound);
+  if (!nextRound) {
+    return { ok: false, error: "Il n’y a pas de tour après la finale." };
+  }
+
+  const pairing = nextKnockoutRoundPairings(
+    roundMatches.map((m) => ({
+      position: m.position,
+      team1EntryId: m.team1EntryId,
+      team2EntryId: m.team2EntryId,
+      winnerTeam: m.winnerTeam,
+    })),
+  );
+
+  if (!pairing.ok) {
+    if (pairing.reason === "incomplete_round") {
+      return { ok: false, error: "Tous les matchs du tour doivent avoir un vainqueur avant de continuer." };
+    }
+    return { ok: false, error: "Nombre de matchs invalide pour générer le tour suivant." };
+  }
+
+  const supabase = await createSupabaseServerClient();
+  const matchGenderType =
+    matchGenderTypeArg ?? tournamentCategoryToMatchGenderType(category);
+  const entryById = new Map(entries.map((e) => [e.id, e]));
+  const startsAt = tournament.startsAt ?? new Date().toISOString();
+
+  const { count: existingNextCount, error: countErr } = await (async () => {
+    let query = supabase
+      .from("tournament_matches")
+      .select("id", { count: "exact", head: true })
+      .eq("tournament_id", tournament.id)
+      .eq("round", nextRound);
+    if (category === null) {
+      query = query.is("category", null);
+    } else {
+      query = query.eq("category", category);
+    }
+    return query;
+  })();
+
+  if (countErr) {
+    return { ok: false, error: countErr.message };
+  }
+  if ((existingNextCount ?? 0) > 0) {
+    return { ok: false, error: "Le tour suivant existe déjà." };
+  }
+
+  for (let i = 0; i < pairing.pairs.length; i += 1) {
+    const [entry1Id, entry2Id] = pairing.pairs[i]!;
+    const e1 = entryById.get(entry1Id);
+    const e2 = entryById.get(entry2Id);
+    if (!e1 || !e2) {
+      return { ok: false, error: "Équipe gagnante introuvable pour le tour suivant." };
+    }
+
+    const { data: matchRow, error: mErr } = await supabase
+      .from("matches")
+      .insert({
+        club_id: tournament.clubId,
+        created_by: staffUserId,
+        starts_at: startsAt,
+        status: "open",
+        match_gender_type: matchGenderType,
+      })
+      .select("id")
+      .single();
+
+    if (mErr || !matchRow) {
+      return { ok: false, error: mErr?.message ?? "Impossible de créer le match." };
+    }
+
+    const matchId = String((matchRow as { id: string }).id);
+
+    const { error: pErr } = await supabase.from("match_participants").insert([
+      { match_id: matchId, player_id: e1.player1Id, team: "A" },
+      { match_id: matchId, player_id: e1.player2Id, team: "A" },
+      { match_id: matchId, player_id: e2.player1Id, team: "B" },
+      { match_id: matchId, player_id: e2.player2Id, team: "B" },
+    ]);
+
+    if (pErr) {
+      return { ok: false, error: pErr.message };
+    }
+
+    const { error: tmErr } = await supabase.from("tournament_matches").insert({
+      tournament_id: tournament.id,
+      round: nextRound,
+      position: i,
+      match_id: matchId,
+      team1_entry_id: e1.id,
+      team2_entry_id: e2.id,
+      scheduled_starts_at: startsAt,
+      category,
+    });
+
+    if (tmErr) {
+      return { ok: false, error: tmErr.message };
+    }
+  }
+
+  return { ok: true, nextRound };
 }
 
 export type TournamentSoloEntry = {

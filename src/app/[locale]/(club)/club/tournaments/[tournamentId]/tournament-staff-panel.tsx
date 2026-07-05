@@ -15,9 +15,15 @@ import {
 } from "@/domain/rules/tournament-club-standings";
 import type { TournamentParticipatingClub } from "@/domain/rules/tournament-club-standings";
 import { formatTournamentFormatLabel } from "@/domain/rules/tournament-americano";
+import {
+  findKnockoutRoundReadyToAdvance,
+  isKnockoutBracketRound,
+  knockoutRoundDisplayLabel,
+} from "@/domain/rules/tournament-bracket";
 import { tournamentCategoryLabel, filterItemsByCategory, listDisplayCategories, type TournamentCategory } from "@/domain/rules/tournament-categories";
 import { MatchScoreForm } from "@/components/features/matches/match-score-form";
 import {
+  advanceKnockoutRoundAction,
   generateTournamentScheduleAction,
   updateTournamentStatusAction,
 } from "@/modules/tournaments/actions";
@@ -110,6 +116,23 @@ export function TournamentStaffPanel({
     setError("");
     setPending("gen");
     const res = await generateTournamentScheduleAction({ locale, tournamentId });
+    setPending(null);
+    if (!res.ok) {
+      setError(res.error);
+      return;
+    }
+    router.refresh();
+  };
+
+  const onAdvanceKnockout = async (category: TournamentCategory | null, currentRound: string) => {
+    setError("");
+    setPending(`advance-${category ?? "open"}-${currentRound}`);
+    const res = await advanceKnockoutRoundAction({
+      locale,
+      tournamentId,
+      category,
+      currentRound,
+    });
     setPending(null);
     if (!res.ok) {
       setError(res.error);
@@ -224,6 +247,49 @@ export function TournamentStaffPanel({
         )}
       </div>
       <p className="text-[10px] text-[var(--foreground-muted)]">{scheduleHint(format)}</p>
+
+      {format === "knockout" && status === "in_progress" && isHost ? (
+        <div className="flex flex-wrap gap-2">
+          {displayCategories.map((category) => {
+            const catMatches = filterItemsByCategory(matches, category);
+            const ready = findKnockoutRoundReadyToAdvance(
+              catMatches.map((m) => ({
+                round: m.round,
+                position: m.position,
+                category: m.category,
+                team1EntryId: m.team1EntryId,
+                team2EntryId: m.team2EntryId,
+                winnerTeam: m.winnerTeam,
+              })),
+              category,
+            );
+            if (!ready) return null;
+            const pendingKey = `advance-${category ?? "open"}-${ready.currentRound}`;
+            return (
+              <button
+                key={category ?? "open"}
+                type="button"
+                disabled={pending !== null}
+                onClick={() => onAdvanceKnockout(category, ready.currentRound)}
+                className={cn(
+                  "rounded-xl px-4 py-2 text-xs font-bold",
+                  pending === null
+                    ? "bg-[var(--gold)] text-black"
+                    : "bg-white/5 text-white/40",
+                )}
+              >
+                {pending === pendingKey
+                  ? "…"
+                  : `Générer ${knockoutRoundDisplayLabel(ready.nextRound, locale)}${
+                      displayCategories.length > 1
+                        ? ` (${tournamentCategoryLabel(category, locale)})`
+                        : ""
+                    }`}
+              </button>
+            );
+          })}
+        </div>
+      ) : null}
 
       {status !== "draft" && status !== "cancelled" ? (
         <a
@@ -351,6 +417,11 @@ export function TournamentStaffPanel({
               const americanoRound = m.round.startsWith("americano-r")
                 ? m.round.replace("americano-r", "Rotation ")
                 : null;
+              const roundLabel = isKnockoutBracketRound(m.round)
+                ? knockoutRoundDisplayLabel(m.round, locale)
+                : poolLabel
+                  ? `Poule ${poolLabel}`
+                  : (americanoRound ?? m.round);
 
               return (
                 <li
@@ -359,7 +430,7 @@ export function TournamentStaffPanel({
                 >
                   <p className="text-[10px] font-bold uppercase text-[var(--gold)]">
                     {m.category ? `${tournamentCategoryLabel(m.category, locale)} · ` : ""}
-                    {poolLabel ? `Poule ${poolLabel}` : americanoRound ?? m.round} · #{m.position + 1}
+                    {roundLabel} · #{m.position + 1}
                   </p>
                   {format !== "americano" ? (
                     <>

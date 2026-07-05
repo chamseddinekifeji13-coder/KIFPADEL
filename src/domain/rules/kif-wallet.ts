@@ -2,6 +2,7 @@ export type KifWalletTransactionType =
   | "top_up"
   | "debit_booking"
   | "debit_match"
+  | "debit_tournament"
   | "refund"
   | "adjustment";
 
@@ -31,12 +32,14 @@ export function transactionTypeLabel(
     if (t === "top_up") return "Top-up";
     if (t === "debit_booking") return "Court booking";
     if (t === "debit_match") return "Open match";
+    if (t === "debit_tournament") return "Tournament entry";
     if (t === "refund") return "Refund";
     return "Adjustment";
   }
   if (t === "top_up") return "Recharge";
   if (t === "debit_booking") return "Réservation terrain";
   if (t === "debit_match") return "Match ouvert";
+  if (t === "debit_tournament") return "Inscription tournoi";
   if (t === "refund") return "Remboursement";
   return "Ajustement";
 }

@@ -17,6 +17,8 @@ import { TournamentRegisterForm } from "@/app/[locale]/(app)/(player)/tournament
 import { TournamentSoloRegisterForm } from "@/app/[locale]/(app)/(player)/tournaments/[tournamentId]/tournament-solo-register-form";
 import { TournamentDisplaySponsorsBar } from "@/components/features/tournaments/tournament-display-sponsors-bar";
 import { listSponsorsForTournamentDisplay } from "@/modules/sponsors/repository";
+import { fetchKifWalletSummary } from "@/modules/wallet/repository";
+import { tournamentEntryFeeAmount } from "@/domain/rules/tournament-payment";
 
 type Props = { params: Promise<{ locale: string; tournamentId: string }> };
 
@@ -63,6 +65,12 @@ export default async function PlayerTournamentDetailPage({ params }: Props) {
   const matches = await listTournamentMatchesWithResults(tournamentId);
   const sponsors = await listSponsorsForTournamentDisplay(tournamentId);
   const configuredCategories = parseTournamentCategories(tournament.settings);
+  const walletSummary = user ? await fetchKifWalletSummary(user.id) : null;
+  const walletBalance = walletSummary?.balance ?? 0;
+  const entryFeeLabel =
+    tournament.entryFeeCents != null
+      ? `${tournamentEntryFeeAmount(tournament.entryFeeCents).toFixed(2)} DT`
+      : null;
 
   let canRegister = false;
   let canRegisterSolo = false;
@@ -102,6 +110,7 @@ export default async function PlayerTournamentDetailPage({ params }: Props) {
           {configuredCategories.length > 0
             ? ` · ${configuredCategories.map((c) => tournamentCategoryLabel(c, locale)).join(", ")}`
             : ""}
+          {entryFeeLabel ? ` · ${entryFeeLabel}` : ""}
         </p>
       </header>
 
@@ -118,6 +127,8 @@ export default async function PlayerTournamentDetailPage({ params }: Props) {
           tournamentId={tournamentId}
           canRegister={canRegisterSolo}
           categories={configuredCategories}
+          entryFeeCents={tournament.entryFeeCents}
+          walletBalance={walletBalance}
         />
       ) : user ? (
         <TournamentRegisterForm
@@ -126,6 +137,8 @@ export default async function PlayerTournamentDetailPage({ params }: Props) {
           partners={partners}
           canRegister={canRegister}
           categories={configuredCategories}
+          entryFeeCents={tournament.entryFeeCents}
+          walletBalance={walletBalance}
         />
       ) : (
         <p className="text-sm text-slate-600">

@@ -154,5 +154,20 @@
   "reportCta": "Report",
   "genericPlayerName": "Player",
   "unknownPhone": "N/A",
-  "fallbackCourtLabel": "Court"
+  "fallbackCourtLabel": "Court",
+  "ledgerTitle": "KIF token revenue",
+  "ledgerSubtitle": "Credits recorded over the last 30 days (bookings, matches, tournaments).",
+  "ledgerTotal": "Total",
+  "ledgerBookings": "Bookings",
+  "ledgerMatches": "Matches",
+  "ledgerTournaments": "Tournaments",
+  "ledgerRecent": "Recent entries",
+  "ledgerEmpty": "No KIF credits recorded for this period.",
+  "ledgerViewPlayers": "Players & debts →",
+  "openMatchesEmpty": "No open matches published for this club.",
+  "openMatchesCount": "open match(es)",
+  "clubDebtsTitle": "Pending player debts",
+  "clubDebtsEmpty": "No pending debts.",
+  "clubDebtMarkPaid": "Paid",
+  "clubDebtWaive": "Waive"
 }

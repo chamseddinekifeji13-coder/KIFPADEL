@@ -3,6 +3,8 @@ import { isLocale, type Locale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/get-dictionary";
 import { notFound } from "next/navigation";
 import { PlayersDirectory } from "./players-directory";
+import { ClubDebtsPanel } from "@/components/features/club/club-debts-panel";
+import { fetchPendingDebtsForClub } from "@/modules/club-debts/repository";
 import { requireUser } from "@/modules/auth/guards/require-user";
 import { clubService } from "@/modules/clubs/service";
 import { fetchClubParticipantsForDateRange } from "@/modules/bookings/repository";
@@ -48,6 +50,7 @@ export default async function ClubPlayersPage({ params }: ClubPlayersPageProps) 
     startYmd,
     endYmd,
   );
+  const pendingDebts = await fetchPendingDebtsForClub(managedClub.id);
 
   const playerIds = [...new Set(participantRows.map((row) => row.player_id).filter(Boolean))];
   const supabase = await createSupabaseServerClient();
@@ -92,6 +95,18 @@ export default async function ClubPlayersPage({ params }: ClubPlayersPageProps) 
           {labels.clubPlayersSubtitle}
         </p>
       </div>
+
+      <ClubDebtsPanel
+        locale={locale}
+        debts={pendingDebts}
+        labels={{
+          title: labels.clubDebtsTitle,
+          empty: labels.clubDebtsEmpty,
+          markPaid: labels.clubDebtMarkPaid,
+          waive: labels.clubDebtWaive,
+          amountLabel: labels.shareAmountLabel,
+        }}
+      />
 
       <PlayersDirectory players={players} locale={locale} labels={labels} />
     </div>

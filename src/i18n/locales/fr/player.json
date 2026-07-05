@@ -2,6 +2,8 @@
   "homeTitle": "Trouve ton prochain match",
   "homeSubtitle": "Rejoins rapidement une partie ou compose ton groupe.",
   "profileTitle": "Profil joueur",
+  "playerDebtsTitle": "Dette en attente auprès d'un club",
+  "playerDebtsHint": "Réglez cette somme au comptoir du club avant de réserver à nouveau sur ce site.",
   "memberCardTitle": "Carte membre digitale",
   "playNowTitle": "Je veux jouer maintenant",
   "playNowSubtitle": "Liste des matchs ouverts disponibles autour de moi.",

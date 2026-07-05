@@ -1,5 +1,10 @@
 import { parseAmericanoRoundNumber } from "@/domain/rules/tournament-americano";
 import {
+  isKnockoutBracketRound,
+  knockoutRoundDisplayLabel,
+  knockoutTeamCountForRound,
+} from "@/domain/rules/tournament-bracket";
+import {
   assignTeamsToPools,
   computePoolStandings,
   parsePoolLabelFromRound,
@@ -41,7 +46,16 @@ export type DisplayPoolBlock = {
   rows: DisplayStandingRow[];
 };
 
+export type DisplayKnockoutRound = {
+  round: string;
+  label: string;
+  matches: DisplayMatch[];
+};
+
 function formatRoundLabel(round: string, locale: string): string {
+  if (isKnockoutBracketRound(round)) {
+    return knockoutRoundDisplayLabel(round, locale);
+  }
   const pool = parsePoolLabelFromRound(round);
   if (pool) {
     return locale === "en" ? `Pool ${pool}` : `Poule ${pool}`;
@@ -50,18 +64,33 @@ function formatRoundLabel(round: string, locale: string): string {
     const n = round.replace("americano-r", "");
     return locale === "en" ? `Rotation ${n}` : `Rotation ${n}`;
   }
-  const labels: Record<string, { fr: string; en: string }> = {
-    r32: { fr: "1/16 finale", en: "Round of 32" },
-    r16: { fr: "1/8 finale", en: "Round of 16" },
-    qf: { fr: "Quarts de finale", en: "Quarter-finals" },
-    semi: { fr: "Demi-finales", en: "Semi-finals" },
-    final: { fr: "Finale", en: "Final" },
-  };
-  const hit = labels[round];
-  if (hit) {
-    return locale === "en" ? hit.en : hit.fr;
-  }
   return round;
+}
+
+export function buildKnockoutDisplayRounds(
+  locale: string,
+  matches: DisplayMatch[],
+): DisplayKnockoutRound[] {
+  const byRound = new Map<string, DisplayMatch[]>();
+  for (const match of matches) {
+    if (!isKnockoutBracketRound(match.round)) {
+      continue;
+    }
+    const bucket = byRound.get(match.round) ?? [];
+    bucket.push(match);
+    byRound.set(match.round, bucket);
+  }
+
+  return [...byRound.entries()]
+    .sort(
+      (a, b) =>
+        (knockoutTeamCountForRound(b[0]) ?? 0) - (knockoutTeamCountForRound(a[0]) ?? 0),
+    )
+    .map(([round, roundMatches]) => ({
+      round,
+      label: knockoutRoundDisplayLabel(round, locale),
+      matches: [...roundMatches].sort((a, b) => a.position - b.position),
+    }));
 }
 
 export function buildDisplayMatchRows(
@@ -178,6 +207,7 @@ export type DisplayCategorySection = {
   category: TournamentCategory | null;
   label: string;
   matches: DisplayMatch[];
+  knockoutRounds: DisplayKnockoutRound[];
   americanoStandings: DisplayStandingRow[];
   poolBlocks: DisplayPoolBlock[];
 };
@@ -227,16 +257,22 @@ export function buildDisplayCategorySections(args: {
     const catSolo = filterItemsByCategory(activeSolo, category);
     const catMatches = filterItemsByCategory(args.matches, category);
 
+    const displayMatches = buildDisplayMatchRows(
+      args.format,
+      args.locale,
+      catEntries,
+      catSolo,
+      catMatches,
+    );
+
     return {
       category,
       label: tournamentCategoryLabel(category, args.locale),
-      matches: buildDisplayMatchRows(
-        args.format,
-        args.locale,
-        catEntries,
-        catSolo,
-        catMatches,
-      ),
+      matches: displayMatches,
+      knockoutRounds:
+        args.format === "knockout"
+          ? buildKnockoutDisplayRounds(args.locale, displayMatches)
+          : [],
       americanoStandings:
         args.format === "americano" ? buildAmericanoDisplayStandings(catSolo) : [],
       poolBlocks: args.format === "pools" ? buildPoolDisplayBlocks(catEntries, catMatches) : [],

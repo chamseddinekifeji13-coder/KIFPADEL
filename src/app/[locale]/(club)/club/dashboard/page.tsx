@@ -9,6 +9,8 @@ import {
   fetchClubSlotOperationRows,
   todayTunisYmd,
 } from "@/modules/bookings/repository";
+import { fetchClubLedgerSummary } from "@/modules/clubs/ledger-repository";
+import { ClubLedgerSummaryPanel } from "@/components/features/club/club-ledger-summary-panel";
 import { formatTunisHm } from "@/modules/bookings/timezone";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 import {
@@ -68,9 +70,10 @@ export default async function ClubDashboardPage({ params }: ClubDashboardPagePro
   const todayDate = todayTunisYmd();
   const now = Date.now();
 
-  const [participantRows, courtsRows] = await Promise.all([
+  const [participantRows, courtsRows, ledgerSummary] = await Promise.all([
     fetchClubSlotOperationRows(managedClub.id, todayDate),
     fetchCourtsByClub(managedClub.id),
+    fetchClubLedgerSummary(managedClub.id, 30),
   ]);
 
   const playerIds = [...new Set(participantRows.map((row) => row.player_id).filter(Boolean))];
@@ -172,6 +175,23 @@ export default async function ClubDashboardPage({ params }: ClubDashboardPagePro
           variant="warning"
         />
       </div>
+
+      <ClubLedgerSummaryPanel
+        locale={locale}
+        summary={ledgerSummary}
+        playersHref={`/${locale}/club/players`}
+        labels={{
+          title: labels.ledgerTitle,
+          subtitle: labels.ledgerSubtitle,
+          total: labels.ledgerTotal,
+          bookings: labels.ledgerBookings,
+          matches: labels.ledgerMatches,
+          tournaments: labels.ledgerTournaments,
+          recent: labels.ledgerRecent,
+          empty: labels.ledgerEmpty,
+          viewPlayers: labels.ledgerViewPlayers,
+        }}
+      />
 
       {/* Two Column Layout */}
       <div className="grid gap-6 xl:grid-cols-2">

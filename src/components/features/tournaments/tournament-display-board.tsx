@@ -7,6 +7,7 @@ import { formatTournamentFormatLabel } from "@/domain/rules/tournament-americano
 import { formatRoundLabel } from "@/domain/rules/tournament-display";
 import type {
   DisplayCategorySection,
+  DisplayKnockoutRound,
   DisplayMatch,
   DisplayPoolBlock,
   DisplayStandingRow,
@@ -149,17 +150,82 @@ function StandingsTable({ title, rows }: { title: string; rows: DisplayStandingR
   );
 }
 
+function KnockoutBracketDisplay({
+  rounds,
+  locale,
+  status,
+}: {
+  rounds: DisplayKnockoutRound[];
+  locale: string;
+  status: TournamentStatus;
+}) {
+  if (rounds.length === 0) {
+    return (
+      <p className="rounded-2xl border border-dashed border-white/10 p-8 text-center text-white/40">
+        {locale === "en"
+          ? "Bracket not generated yet."
+          : "Le tableau n’a pas encore été généré."}
+      </p>
+    );
+  }
+
+  const finalRound = rounds.find((r) => r.round === "final");
+  const finalMatch = finalRound?.matches[0];
+  const championLabel =
+    status === "completed" && finalMatch?.winnerTeam
+      ? finalMatch.winnerTeam === "A"
+        ? finalMatch.team1Label
+        : finalMatch.team2Label
+      : null;
+
+  return (
+    <section className="space-y-6">
+      {championLabel ? (
+        <div className="rounded-2xl border border-[var(--gold)]/40 bg-[var(--gold)]/10 px-6 py-4 text-center">
+          <p className="text-xs font-black uppercase tracking-widest text-[var(--gold)]">
+            {locale === "en" ? "Champion" : "Vainqueur"}
+          </p>
+          <p className="mt-1 text-2xl font-black text-white md:text-4xl">{championLabel}</p>
+        </div>
+      ) : null}
+
+      <div className="overflow-x-auto pb-2">
+        <div className="flex min-w-max items-stretch gap-4 md:gap-6">
+          {rounds.map((round) => (
+            <div
+              key={round.round}
+              className="flex w-[min(100%,320px)] shrink-0 flex-col gap-3 md:w-[280px]"
+            >
+              <h3 className="sticky top-0 z-10 rounded-xl bg-black/60 px-3 py-2 text-center text-xs font-black uppercase tracking-widest text-[var(--gold)] backdrop-blur">
+                {round.label}
+              </h3>
+              <div className="flex flex-1 flex-col justify-around gap-3">
+                {round.matches.map((match) => (
+                  <MatchCard key={match.id} match={match} locale={locale} />
+                ))}
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
 function CategoryContent({
   section,
   locale,
   format,
+  status,
 }: {
   section: DisplayCategorySection;
   locale: string;
   format: TournamentFormat;
+  status: TournamentStatus;
 }) {
   const pendingMatches = section.matches.filter((m) => !m.winnerTeam);
   const completedMatches = section.matches.filter((m) => m.winnerTeam);
+  const isKnockout = format === "knockout";
 
   return (
     <>
@@ -176,49 +242,57 @@ function CategoryContent({
         </section>
       ) : null}
 
-      <div className="grid flex-1 gap-6 xl:grid-cols-12">
-        <div className="space-y-6 xl:col-span-5">
-          {format === "americano" && section.americanoStandings.length > 0 ? (
-            <StandingsTable
-              title={locale === "en" ? "Player ranking" : "Classement joueurs"}
-              rows={section.americanoStandings}
-            />
-          ) : null}
+      {isKnockout ? (
+        <KnockoutBracketDisplay
+          rounds={section.knockoutRounds}
+          locale={locale}
+          status={status}
+        />
+      ) : (
+        <div className="grid flex-1 gap-6 xl:grid-cols-12">
+          <div className="space-y-6 xl:col-span-5">
+            {format === "americano" && section.americanoStandings.length > 0 ? (
+              <StandingsTable
+                title={locale === "en" ? "Player ranking" : "Classement joueurs"}
+                rows={section.americanoStandings}
+              />
+            ) : null}
 
-          {section.poolBlocks.map((block: DisplayPoolBlock) => (
-            <StandingsTable
-              key={block.poolLabel}
-              title={
-                locale === "en"
-                  ? `Pool ${block.poolLabel} standings`
-                  : `Classement poule ${block.poolLabel}`
-              }
-              rows={block.rows}
-            />
-          ))}
-        </div>
+            {section.poolBlocks.map((block: DisplayPoolBlock) => (
+              <StandingsTable
+                key={block.poolLabel}
+                title={
+                  locale === "en"
+                    ? `Pool ${block.poolLabel} standings`
+                    : `Classement poule ${block.poolLabel}`
+                }
+                rows={block.rows}
+              />
+            ))}
+          </div>
 
-        <div className="xl:col-span-7">
-          <section>
-            <h2 className="mb-4 text-sm font-black uppercase tracking-widest text-white/50">
-              {locale === "en" ? "Results" : "Résultats"}
-            </h2>
-            {section.matches.length === 0 ? (
-              <p className="rounded-2xl border border-dashed border-white/10 p-8 text-center text-white/40">
-                {locale === "en"
-                  ? "Nothing scheduled in this category yet."
-                  : "Rien de programmé dans cette catégorie pour l’instant."}
-              </p>
-            ) : (
-              <div className="grid gap-3 md:grid-cols-2">
-                {[...pendingMatches, ...completedMatches].map((match) => (
-                  <MatchCard key={match.id} match={match} locale={locale} />
-                ))}
-              </div>
-            )}
-          </section>
+          <div className="xl:col-span-7">
+            <section>
+              <h2 className="mb-4 text-sm font-black uppercase tracking-widest text-white/50">
+                {locale === "en" ? "Results" : "Résultats"}
+              </h2>
+              {section.matches.length === 0 ? (
+                <p className="rounded-2xl border border-dashed border-white/10 p-8 text-center text-white/40">
+                  {locale === "en"
+                    ? "Nothing scheduled in this category yet."
+                    : "Rien de programmé dans cette catégorie pour l’instant."}
+                </p>
+              ) : (
+                <div className="grid gap-3 md:grid-cols-2">
+                  {[...pendingMatches, ...completedMatches].map((match) => (
+                    <MatchCard key={match.id} match={match} locale={locale} />
+                  ))}
+                </div>
+              )}
+            </section>
+          </div>
         </div>
-      </div>
+      )}
     </>
   );
 }
@@ -350,7 +424,12 @@ export function TournamentDisplayBoard(props: Props) {
       ) : null}
 
       {activeSection ? (
-        <CategoryContent section={activeSection} locale={props.locale} format={props.format} />
+        <CategoryContent
+          section={activeSection}
+          locale={props.locale}
+          format={props.format}
+          status={props.status}
+        />
       ) : (
         <p className="rounded-2xl border border-dashed border-white/10 p-8 text-center text-white/40">
           {isEn ? "Schedule not generated yet." : "Le planning n’a pas encore été généré."}

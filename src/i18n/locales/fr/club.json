@@ -154,5 +154,20 @@
   "reportCta": "Signaler",
   "genericPlayerName": "Joueur",
   "unknownPhone": "N/A",
-  "fallbackCourtLabel": "Terrain"
+  "fallbackCourtLabel": "Terrain",
+  "ledgerTitle": "Chiffre d'affaires Jetons KIF",
+  "ledgerSubtitle": "Crédits enregistrés sur les 30 derniers jours (réservations, matchs, tournois).",
+  "ledgerTotal": "Total",
+  "ledgerBookings": "Réservations",
+  "ledgerMatches": "Matchs",
+  "ledgerTournaments": "Tournois",
+  "ledgerRecent": "Mouvements récents",
+  "ledgerEmpty": "Aucun crédit KIF enregistré sur cette période.",
+  "ledgerViewPlayers": "Joueurs & dettes →",
+  "openMatchesEmpty": "Aucun match ouvert publié pour ce club.",
+  "openMatchesCount": "match(s) ouvert(s)",
+  "clubDebtsTitle": "Dettes joueurs en attente",
+  "clubDebtsEmpty": "Aucune dette en attente.",
+  "clubDebtMarkPaid": "Encaissé",
+  "clubDebtWaive": "Annuler"
 }
