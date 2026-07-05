@@ -1,18 +1,14 @@
 import type { Metadata } from "next";
 
-import Link from "next/link";
 import { notFound } from "next/navigation";
 
-import { Card } from "@/components/ui/card";
-import { SectionTitle } from "@/components/ui/section-title";
+import { SignInPageContent } from "@/components/features/auth/sign-in-page-content";
+import { ResendActivationEmailButton } from "@/components/features/auth/resend-activation-email-button";
 import { isLocale, type Locale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/get-dictionary";
 import { sanitizeAuthNextPath } from "@/lib/booking-paths";
 import { parseReferrerIdParam } from "@/lib/referrals/referral-url";
 import { isGoogleAuthEnabled } from "@/lib/auth/google-auth-enabled";
-import { GoogleSignInButton } from "@/components/features/auth/google-sign-in-button";
-import { SignInForm } from "@/components/features/auth/sign-in-form";
-import { ResendActivationEmailButton } from "@/components/features/auth/resend-activation-email-button";
 
 type SignInPageProps = Readonly<{
   params: Promise<{ locale: string }>;
@@ -35,6 +31,31 @@ export async function generateMetadata({ params }: SignInPageProps): Promise<Met
   };
 }
 
+function resolveSignInError(
+  error: string,
+  dictionary: Awaited<ReturnType<typeof getDictionary>>,
+): string {
+  const auth = dictionary.auth;
+  switch (error) {
+    case "missing_fields":
+      return auth.missingFieldsError;
+    case "email_not_confirmed":
+      return auth.emailNotConfirmedError;
+    case "callback_failed":
+      return auth.callbackFailedError;
+    case "auth_config_error":
+      return auth.authConfigError;
+    case "rate_limited":
+      return auth.rateLimitedError;
+    case "auth_required":
+      return dictionary.errors.authRequired;
+    case "gmail_required":
+      return auth.gmailRequiredError;
+    default:
+      return auth.invalidCredentialsError;
+  }
+}
+
 export default async function SignInPage({ params, searchParams }: SignInPageProps) {
   const { locale } = await params;
   const { error, status, next, ref: refRaw } = await searchParams;
@@ -46,114 +67,73 @@ export default async function SignInPage({ params, searchParams }: SignInPagePro
   const signUpQuery = new URLSearchParams({ next: safeNext });
   if (referrerId) signUpQuery.set("ref", referrerId);
   const signUpHref = `/${locale}/auth/sign-up?${signUpQuery.toString()}`;
+  const auth = dictionary.auth;
 
-  return (
-    <section className="space-y-6 flex flex-col items-center">
-      <Card className="w-full">
-        <SectionTitle
-          as="h1"
-          title={dictionary.auth.signInTitle}
-          subtitle={dictionary.auth.signInSubtitle}
-        />
-      </Card>
-
+  const statusMessages = (
+    <>
       {error ? (
-        <Card className="bg-rose-500/5 border-rose-500/20">
-          <p className="text-xs text-rose-400 font-bold uppercase tracking-wider">
-            {error === "missing_fields"
-              ? dictionary.auth.missingFieldsError
-              : error === "email_not_confirmed"
-                ? dictionary.auth.emailNotConfirmedError
-                : error === "callback_failed"
-                  ? dictionary.auth.callbackFailedError
-              : error === "auth_config_error"
-                ? dictionary.auth.authConfigError
-                : error === "rate_limited"
-                  ? dictionary.auth.rateLimitedError
-              : error === "auth_required"
-                ? dictionary.errors.authRequired
-                : error === "gmail_required"
-                  ? dictionary.auth.gmailRequiredError
-                  : dictionary.auth.invalidCredentialsError}
-          </p>
-        </Card>
+        <p className="mb-4 rounded-xl border border-rose-500/30 bg-rose-500/10 px-3 py-2 text-sm text-rose-300">
+          {resolveSignInError(error, dictionary)}
+        </p>
       ) : null}
 
       {status === "check_email" ? (
-        <Card className="bg-emerald-500/5 border-emerald-500/20">
-          <p className="text-xs text-emerald-400 font-bold uppercase tracking-wider">{dictionary.auth.checkEmailInfo}</p>
-        </Card>
+        <p className="mb-4 rounded-xl border border-emerald-500/30 bg-emerald-500/10 px-3 py-2 text-sm text-emerald-300">
+          {auth.checkEmailInfo}
+        </p>
       ) : null}
 
       {status === "email_confirmed" ? (
-        <Card className="bg-emerald-50 ring-emerald-100">
-          <p className="text-sm text-emerald-700">{dictionary.auth.emailConfirmedSignInHint}</p>
-        </Card>
+        <p className="mb-4 rounded-xl border border-emerald-500/30 bg-emerald-500/10 px-3 py-2 text-sm text-emerald-300">
+          {auth.emailConfirmedSignInHint}
+        </p>
       ) : null}
 
       {status === "password_updated" ? (
-        <Card className="bg-emerald-500/5 border-emerald-500/20">
-          <p className="text-xs text-emerald-400 font-bold uppercase tracking-wider">{dictionary.auth.passwordUpdatedInfo}</p>
-        </Card>
+        <p className="mb-4 rounded-xl border border-emerald-500/30 bg-emerald-500/10 px-3 py-2 text-sm text-emerald-300">
+          {auth.passwordUpdatedInfo}
+        </p>
       ) : null}
 
       {error === "email_not_confirmed" ? (
-        <Card className="bg-amber-50 ring-amber-100">
+        <div className="mb-4 rounded-xl border border-amber-500/30 bg-amber-500/10 p-3">
           <ResendActivationEmailButton
             locale={locale}
-            label={dictionary.auth.resendActivationCta}
-            successLabel={dictionary.auth.resendActivationSuccess}
-            errorLabel={dictionary.auth.resendActivationError}
+            label={auth.resendActivationCta}
+            successLabel={auth.resendActivationSuccess}
+            errorLabel={auth.resendActivationError}
           />
-        </Card>
+        </div>
       ) : null}
+    </>
+  );
 
-      <Card className="w-full space-y-4">
-        {googleAuthEnabled ? (
-          <>
-            <GoogleSignInButton
-              locale={locale}
-              next={safeNext}
-              ref={referrerId ?? undefined}
-              label={dictionary.auth.signInWithGoogleCta}
-              variant="primary"
-            />
-            <div className="relative py-1">
-              <div className="absolute inset-0 flex items-center">
-                <span className="w-full border-t border-border" />
-              </div>
-              <div className="relative flex justify-center text-[10px] uppercase tracking-widest">
-                <span className="bg-surface px-3 text-foreground-muted font-bold">
-                  {dictionary.auth.orEmailDivider}
-                </span>
-              </div>
-            </div>
-          </>
-        ) : null}
-        <SignInForm
-          locale={locale}
-          safeNext={safeNext}
-          forgotPasswordHref={`/${locale}/auth/reset-password`}
-          labels={{
-            emailLabel: dictionary.auth.emailLabel,
-            passwordLabel: dictionary.auth.passwordLabel,
-            signInCta: dictionary.auth.signInCta,
-            signInSubmitting: dictionary.auth.signInSubmitting,
-            forgotPasswordCta: dictionary.auth.forgotPasswordCta,
-            networkError: dictionary.auth.authNetworkError,
-          }}
-        />
-      </Card>
-
-      <Card className="w-full text-center">
-        <p className="text-sm text-foreground-muted">{dictionary.auth.createAccountHint}</p>
-        <Link
-          href={signUpHref}
-          className="mt-2 inline-block text-sm font-black text-gold uppercase tracking-widest"
-        >
-          {dictionary.auth.createAccountCta}
-        </Link>
-      </Card>
-    </section>
+  return (
+    <SignInPageContent
+      locale={locale}
+      safeNext={safeNext}
+      referrerId={referrerId}
+      googleAuthEnabled={googleAuthEnabled}
+      signUpHref={signUpHref}
+      forgotPasswordHref={`/${locale}/auth/reset-password`}
+      labels={{
+        signInTitle: auth.signInTitle,
+        signInSubtitle: auth.signInSubtitle,
+        signInBenefit1: auth.signInBenefit1,
+        signInBenefit2: auth.signInBenefit2,
+        authBackHome: auth.authBackHome,
+        signInWithGoogleCta: auth.signInWithGoogleCta,
+        orEmailDivider: auth.orEmailDivider,
+        emailLabel: auth.emailLabel,
+        passwordLabel: auth.passwordLabel,
+        signInCta: auth.signInCta,
+        signInSubmitting: auth.signInSubmitting,
+        forgotPasswordCta: auth.forgotPasswordCta,
+        networkError: auth.authNetworkError,
+        createAccountHint: auth.createAccountHint,
+        createAccountCta: auth.createAccountCta,
+      }}
+      statusMessages={statusMessages}
+    />
   );
 }

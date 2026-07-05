@@ -1,17 +1,13 @@
 import type { Metadata } from "next";
 
-import Link from "next/link";
 import { notFound } from "next/navigation";
 
+import { SignUpPageContent } from "@/components/features/auth/sign-up-page-content";
 import { getDictionary } from "@/i18n/get-dictionary";
-import { isGoogleAuthEnabled } from "@/lib/auth/google-auth-enabled";
-import { GoogleSignInButton } from "@/components/features/auth/google-sign-in-button";
-import { SignUpForm } from "@/components/features/auth/sign-up-form";
-import { Card } from "@/components/ui/card";
-import { SectionTitle } from "@/components/ui/section-title";
 import { isLocale, type Locale } from "@/i18n/config";
 import { sanitizeAuthNextPath } from "@/lib/booking-paths";
 import { parseReferrerIdParam } from "@/lib/referrals/referral-url";
+import { isGoogleAuthEnabled } from "@/lib/auth/google-auth-enabled";
 
 type SignUpPageProps = Readonly<{
   params: Promise<{ locale: string }>;
@@ -86,105 +82,71 @@ export default async function SignUpPage({ params, searchParams }: SignUpPagePro
   if (referrerId) authQuery.set("ref", referrerId);
   const authQueryString = `?${authQuery.toString()}`;
   const googleAuthEnabled = isGoogleAuthEnabled();
+  const auth = dictionary.auth;
 
   return (
-    <section className="space-y-4">
-      <Card>
-        <SectionTitle
-          as="h1"
-          title={dictionary.auth.signUpTitle}
-          subtitle={dictionary.auth.signUpSubtitle}
-        />
-      </Card>
-
-      {errorMessage ? (
-        <Card className="bg-rose-50 ring-rose-100">
-          <p className="text-sm text-rose-700">{errorMessage}</p>
-        </Card>
-      ) : null}
-
-      <Card className="space-y-4">
-        {googleAuthEnabled ? (
-          <>
-            <p className="text-[10px] font-black text-gold uppercase tracking-widest text-center">
-              {dictionary.auth.signUpGoogleRecommended}
-            </p>
-            <GoogleSignInButton
-              locale={locale}
-              next={safeNext}
-              ref={referrerId ?? undefined}
-              label={dictionary.auth.signUpWithGoogleCta}
-              variant="primary"
-            />
-            <p className="text-xs text-slate-500 text-center leading-relaxed">
-              {dictionary.auth.signUpGoogleSecurityNote}
-            </p>
-
-            <div className="relative py-1">
-              <div className="absolute inset-0 flex items-center">
-                <span className="w-full border-t border-slate-200" />
-              </div>
-              <div className="relative flex justify-center text-[10px] uppercase tracking-widest">
-                <span className="bg-white px-3 text-slate-500 font-bold">
-                  {dictionary.auth.orEmailSignUpDivider}
-                </span>
-              </div>
-            </div>
-          </>
-        ) : null}
-
-        <SignUpForm
-          locale={locale}
-          safeNext={safeNext}
-          referrerId={referrerId}
-          labels={{
-            phoneLabel: dictionary.auth.phoneLabel,
-            phoneSignupHint: dictionary.auth.phoneSignupHint,
-            displayNameLabel: dictionary.auth.displayNameLabel,
-            displayNamePlaceholder: dictionary.auth.displayNamePlaceholder,
-            displayNameSignupHint: dictionary.auth.displayNameSignupHint,
-            genderLabel: dictionary.auth.genderLabel,
-            genderPlaceholder: dictionary.auth.genderPlaceholder,
-            genderMale: dictionary.auth.genderMale,
-            genderFemale: dictionary.auth.genderFemale,
-            genderSignupHint: dictionary.auth.genderSignupHint,
-            emailLabel: dictionary.auth.emailLabel,
-            passwordLabel: dictionary.auth.passwordLabel,
-            signUpCta: dictionary.auth.signUpCta,
-            signUpSubmitting: dictionary.auth.signUpSubmitting,
-            networkError: dictionary.auth.authNetworkError,
-            errorByCode: {
-              missing_fields: dictionary.auth.missingFieldsError,
-              user_exists: dictionary.auth.userExistsError,
-              invalid_redirect_url: dictionary.auth.invalidRedirectUrlError,
-              invalid_phone: dictionary.auth.invalidPhoneError,
-              invalid_gender: dictionary.auth.invalidGenderError,
-              phone_in_use: dictionary.auth.phoneInUseError,
-              profile_trigger_error: dictionary.auth.profileTriggerError,
-              auth_config_error: dictionary.auth.authConfigError,
-              rate_limited: dictionary.auth.rateLimitedError,
-              weak_password: dictionary.auth.weakPasswordError,
-              invalid_email: dictionary.auth.invalidEmailError,
-              bot_protection: dictionary.auth.botProtectionError,
-              service_unavailable: dictionary.auth.serviceUnavailableError,
-              signup_failed: dictionary.auth.signUpFailedError,
-            },
-          }}
-        />
-        <p className="text-xs text-slate-500 text-center leading-relaxed">
-          {dictionary.auth.signUpWhatsAppRequiredNote}
-        </p>
-      </Card>
-
-      <Card className="text-center">
-        <p className="text-sm text-slate-600">{dictionary.auth.haveAccountHint}</p>
-        <Link
-          href={`/${locale}/auth/sign-in${authQueryString}`}
-          className="mt-2 inline-block text-sm font-semibold text-sky-700"
-        >
-          {dictionary.auth.signInCta}
-        </Link>
-      </Card>
-    </section>
+    <SignUpPageContent
+      locale={locale}
+      safeNext={safeNext}
+      referrerId={referrerId}
+      googleAuthEnabled={googleAuthEnabled}
+      errorMessage={errorMessage}
+      authQueryString={authQueryString}
+      labels={{
+        signUpTitle: auth.signUpTitle,
+        signUpSubtitle: auth.signUpSubtitle,
+        signUpStepAccount: auth.signUpStepAccount,
+        signUpStepProfile: auth.signUpStepProfile,
+        signUpBenefit1: auth.signUpBenefit1,
+        signUpBenefit2: auth.signUpBenefit2,
+        signUpBenefit3: auth.signUpBenefit3,
+        haveAccountHint: auth.haveAccountHint,
+        signInCta: auth.signInCta,
+        authBackHome: auth.authBackHome,
+        signUpGoogleRecommended: auth.signUpGoogleRecommended,
+        signUpWithGoogleCta: auth.signUpWithGoogleCta,
+        signUpGoogleSecurityNote: auth.signUpGoogleSecurityNote,
+        orEmailSignUpDivider: auth.orEmailSignUpDivider,
+        phoneLabel: auth.phoneLabel,
+        phoneSignupHint: auth.phoneSignupHint,
+        displayNameLabel: auth.displayNameLabel,
+        displayNamePlaceholder: auth.displayNamePlaceholder,
+        displayNameSignupHint: auth.displayNameSignupHint,
+        genderLabel: auth.genderLabel,
+        genderMale: auth.genderMale,
+        genderFemale: auth.genderFemale,
+        genderSignupHint: auth.genderSignupHint,
+        emailLabel: auth.emailLabel,
+        passwordLabel: auth.passwordLabel,
+        signUpCta: auth.signUpCta,
+        signUpSubmitting: auth.signUpSubmitting,
+        signUpContinueCta: auth.signUpContinueCta,
+        signUpBackCta: auth.signUpBackCta,
+        signUpStepAccountHint: auth.signUpStepAccountHint,
+        signUpStepProfileHint: auth.signUpStepProfileHint,
+        signUpTermsPrefix: auth.signUpTermsPrefix,
+        signUpTermsLink: auth.signUpTermsLink,
+        signUpTermsAnd: auth.signUpTermsAnd,
+        signUpTermsPrivacy: auth.signUpTermsPrivacy,
+        signUpFreeNote: auth.signUpFreeNote,
+        networkError: auth.authNetworkError,
+        errorByCode: {
+          missing_fields: auth.missingFieldsError,
+          user_exists: auth.userExistsError,
+          invalid_redirect_url: auth.invalidRedirectUrlError,
+          invalid_phone: auth.invalidPhoneError,
+          invalid_gender: auth.invalidGenderError,
+          phone_in_use: auth.phoneInUseError,
+          profile_trigger_error: auth.profileTriggerError,
+          auth_config_error: auth.authConfigError,
+          rate_limited: auth.rateLimitedError,
+          weak_password: auth.weakPasswordError,
+          invalid_email: auth.invalidEmailError,
+          bot_protection: auth.botProtectionError,
+          service_unavailable: auth.serviceUnavailableError,
+          signup_failed: auth.signUpFailedError,
+        },
+      }}
+    />
   );
 }

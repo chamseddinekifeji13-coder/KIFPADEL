@@ -1,6 +1,7 @@
 import { createSupabaseAdminClient } from "@/lib/supabase/admin";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 import { isBookingParticipantActive } from "@/domain/rules/booking-participant";
+import { evaluateBookingCancellationEligibility } from "@/domain/rules/booking-cancellation";
 import { rethrowFrameworkError } from "@/lib/utils/safe-rsc";
 import { tunisDayRangeUtc, formatTunisYmd } from "./timezone";
 
@@ -86,6 +87,11 @@ export type PlayerBookingRow = {
   player_id?: string | null;
   participant_id?: string;
   seat_index?: number;
+  participant_status?: string;
+  participant_created_at?: string;
+  free_cancellation_hours?: number;
+  cancellation_eligible?: boolean;
+  cancellation_block_reason?: string;
   is_blocking?: boolean | null;
 };
 
@@ -96,7 +102,7 @@ export async function fetchBookingsForPlayer(userId: string, limit = PLAYER_BOOK
     const { data: participantRows, error: participantError } = await supabase
       .from("booking_participants")
       .select(
-        "id, share_price, payment_method, status, seat_index, bookings(id, club_id, court_id, starts_at, ends_at, status, created_at, created_by, total_price)",
+        "id, share_price, payment_method, status, seat_index, created_at, bookings(id, club_id, court_id, starts_at, ends_at, status, created_at, created_by, total_price)",
       )
       .eq("player_id", userId)
       .order("created_at", { ascending: false })
@@ -113,8 +119,10 @@ export async function fetchBookingsForPlayer(userId: string, limit = PLAYER_BOOK
           ...b,
           id: b.id ?? String((row as { booking_id?: string }).booking_id ?? ""),
           total_price: (row as { share_price?: number }).share_price ?? b.total_price,
-          status: String((row as { status?: string }).status ?? b.status),
+          status: String(b.status ?? ""),
           participant_id: String((row as { id: string }).id),
+          participant_status: String((row as { status?: string }).status ?? ""),
+          participant_created_at: String((row as { created_at?: string }).created_at ?? b.created_at ?? ""),
           seat_index: (row as { seat_index?: number }).seat_index,
         };
       });
@@ -152,7 +160,10 @@ export async function fetchBookingsForPlayer(userId: string, limit = PLAYER_BOOK
 
     const [clubsRes, courtsRes] = await Promise.all([
       clubIds.length
-        ? supabase.from("clubs").select("id,name,city").in("id", clubIds)
+        ? supabase
+            .from("clubs")
+            .select("id,name,city,free_cancellation_hours")
+            .in("id", clubIds)
         : Promise.resolve({ data: [], error: null }),
       courtIds.length
         ? supabase.from("courts").select("id,label").in("id", courtIds)
@@ -162,12 +173,27 @@ export async function fetchBookingsForPlayer(userId: string, limit = PLAYER_BOOK
     const clubsById = new Map((clubsRes.data ?? []).map((club) => [club.id, club]));
     const courtsById = new Map((courtsRes.data ?? []).map((court) => [court.id, court]));
 
-    return (data ?? []).map((booking) => ({
-      ...booking,
-      club_name: clubsById.get(booking.club_id)?.name ?? "Club",
-      club_city: clubsById.get(booking.club_id)?.city ?? "Tunis",
-      court_label: courtsById.get(booking.court_id)?.label ?? "Court",
-    }));
+    return (data ?? []).map((booking) => {
+      const club = clubsById.get(booking.club_id);
+      const freeCancellationHours = club?.free_cancellation_hours ?? undefined;
+      const eligibility = evaluateBookingCancellationEligibility({
+        bookingStatus: booking.status,
+        participantStatus: booking.participant_status ?? booking.status,
+        participantCreatedAt: booking.participant_created_at ?? booking.created_at,
+        startsAt: booking.starts_at,
+        freeCancellationHours,
+      });
+
+      return {
+        ...booking,
+        club_name: club?.name ?? "Club",
+        club_city: club?.city ?? "Tunis",
+        court_label: courtsById.get(booking.court_id)?.label ?? "Court",
+        free_cancellation_hours: eligibility.freeCancellationHours,
+        cancellation_eligible: eligibility.eligible,
+        cancellation_block_reason: eligibility.eligible ? undefined : eligibility.reason,
+      };
+    });
   } catch (err) {
     rethrowFrameworkError(err);
     console.warn("[fetchBookingsForPlayer] unexpected error", err);

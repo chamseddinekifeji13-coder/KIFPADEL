@@ -12,35 +12,69 @@ export type OutboxRow = {
   kind: string;
   title: string;
   body: string;
+  retry_count?: number;
 };
 
-export async function processNotificationOutbox(limit = 50): Promise<void> {
+export type ProcessNotificationOutboxResult = {
+  processed: number;
+  sent: number;
+  failed: number;
+  skipped: number;
+  retried: number;
+};
+
+const MAX_OUTBOX_RETRIES = 5;
+const RETRY_DELAY_MINUTES = [5, 15, 30, 60, 120] as const;
+
+export async function processNotificationOutbox(limit = 50): Promise<ProcessNotificationOutboxResult> {
+  const stats: ProcessNotificationOutboxResult = {
+    processed: 0,
+    sent: 0,
+    failed: 0,
+    skipped: 0,
+    retried: 0,
+  };
+
   try {
     const admin = createSupabaseAdminClient();
+    const nowIso = new Date().toISOString();
 
     const { data: rows, error } = await admin
       .from("notification_outbox")
-      .select("id, user_id, channel, kind, title, body")
+      .select("id, user_id, channel, kind, title, body, retry_count")
       .eq("status", "pending")
+      .or(`next_retry_at.is.null,next_retry_at.lte.${nowIso}`)
       .order("created_at", { ascending: true })
       .limit(limit);
 
-    if (error || !rows?.length) {
-      return;
+    if (error) {
+      console.error("[processNotificationOutbox] fetch failed", error.message);
+      return stats;
+    }
+
+    if (!rows?.length) {
+      return stats;
     }
 
     for (const row of rows as OutboxRow[]) {
-      await processOneOutboxRow(admin, row);
+      stats.processed += 1;
+      const outcome = await processOneOutboxRow(admin, row);
+      if (outcome === "sent") stats.sent += 1;
+      else if (outcome === "skipped") stats.skipped += 1;
+      else if (outcome === "retried") stats.retried += 1;
+      else stats.failed += 1;
     }
   } catch (err) {
     console.error("[processNotificationOutbox] error", err);
   }
+
+  return stats;
 }
 
 async function processOneOutboxRow(
   admin: ReturnType<typeof createSupabaseAdminClient>,
   row: OutboxRow,
-): Promise<void> {
+): Promise<"sent" | "skipped" | "failed" | "retried"> {
   const { data: profile } = await admin
     .from("profiles")
     .select("phone_e164")
@@ -62,7 +96,11 @@ async function processOneOutboxRow(
       const template =
         row.kind === "booking_underfilled_cancelled"
           ? process.env.WHATSAPP_BOOKING_CANCELLED_TEMPLATE?.trim() ?? "kifpadel_booking_cancelled"
-          : process.env.WHATSAPP_TOURNAMENT_ALERT_TEMPLATE?.trim() ?? "kifpadel_tournament_alert";
+          : row.kind === "club_event"
+            ? process.env.WHATSAPP_CLUB_EVENT_TEMPLATE?.trim() ??
+              process.env.WHATSAPP_TOURNAMENT_ALERT_TEMPLATE?.trim() ??
+              "kifpadel_tournament_alert"
+            : process.env.WHATSAPP_TOURNAMENT_ALERT_TEMPLATE?.trim() ?? "kifpadel_tournament_alert";
       const wa = await sendWhatsAppTemplate(
         phone,
         template,
@@ -92,7 +130,25 @@ async function processOneOutboxRow(
     }
   }
 
-  const status = ok ? "sent" : errorMessage === "no_phone" || errorMessage === "no_email" ? "skipped" : "failed";
+  const retryCount = Number(row.retry_count ?? 0);
+  let status: "pending" | "sent" | "failed" | "skipped" = ok
+    ? "sent"
+    : errorMessage === "no_phone" || errorMessage === "no_email"
+      ? "skipped"
+      : "failed";
+
+  let nextRetryAt: string | null = null;
+  let newRetryCount = retryCount;
+
+  if (status === "failed") {
+    const nextAttempt = retryCount + 1;
+    if (nextAttempt < MAX_OUTBOX_RETRIES) {
+      status = "pending";
+      newRetryCount = nextAttempt;
+      const delayMin = RETRY_DELAY_MINUTES[Math.min(nextAttempt - 1, RETRY_DELAY_MINUTES.length - 1)];
+      nextRetryAt = new Date(Date.now() + delayMin * 60_000).toISOString();
+    }
+  }
 
   await admin
     .from("notification_outbox")
@@ -100,8 +156,15 @@ async function processOneOutboxRow(
       status,
       error_message: errorMessage,
       sent_at: ok ? new Date().toISOString() : null,
+      retry_count: newRetryCount,
+      next_retry_at: nextRetryAt,
     })
     .eq("id", row.id);
+
+  if (ok) return "sent";
+  if (status === "skipped") return "skipped";
+  if (status === "pending") return "retried";
+  return "failed";
 }
 
 export async function enqueueTournamentAlerts(tournamentId: string): Promise<void> {
@@ -217,7 +280,9 @@ export async function enqueueTournamentAlerts(tournamentId: string): Promise<voi
       return;
     }
 
-    void processNotificationOutbox(100);
+    void processNotificationOutbox(100).catch((err) => {
+      console.error("[notification outbox] inline processing failed", err);
+    });
   } catch (err) {
     console.error("[enqueueTournamentAlerts] unexpected", err);
   }
@@ -294,7 +359,9 @@ export async function enqueueClubEventAlerts(input: {
     if (inserts.length === 0) return;
 
     await admin.from("notification_outbox").insert(inserts);
-    void processNotificationOutbox(100);
+    void processNotificationOutbox(100).catch((err) => {
+      console.error("[notification outbox] inline processing failed", err);
+    });
   } catch (err) {
     console.error("[enqueueClubEventAlerts] unexpected", err);
   }

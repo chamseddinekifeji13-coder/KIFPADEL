@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 
+import { BookingCancelButton } from "@/components/features/bookings/booking-cancel-button";
 import { Card } from "@/components/ui/card";
 import { isLocale, type Locale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/get-dictionary";
@@ -92,7 +93,19 @@ export default async function PlayerBookingsPage({ params, searchParams }: PageP
       ) : (
         <div className="space-y-3">
           {bookings.map((booking) => {
-            const showInviteCta = booking.status === "pending" && booking.id;
+            const showInviteCta =
+              (booking.participant_status ?? booking.status) === "pending" && booking.id;
+            const showCancelCta = booking.cancellation_eligible && booking.id;
+            const cancelBlockHint =
+              booking.cancellation_block_reason === "deadline_passed"
+                ? labels.bookingCancelDeadlinePassed.replace(
+                    "{hours}",
+                    String(booking.free_cancellation_hours ?? 24),
+                  )
+                : booking.cancellation_block_reason === "already_started"
+                  ? labels.bookingCancelAlreadyStarted
+                  : null;
+
             return (
               <Card key={booking.id} className="border-[var(--border)] bg-[var(--surface)] p-4">
                 <div className="flex items-start justify-between gap-3">
@@ -113,7 +126,7 @@ export default async function PlayerBookingsPage({ params, searchParams }: PageP
                   <span
                     className={`rounded-full border px-3 py-1 text-[10px] font-bold uppercase tracking-wider ${statusClasses(booking.status)}`}
                   >
-                    {statusLabel(booking.status, labels)}
+                    {statusLabel(booking.participant_status ?? booking.status, labels)}
                   </span>
                 </div>
 
@@ -131,6 +144,36 @@ export default async function PlayerBookingsPage({ params, searchParams }: PageP
                   >
                     {labels.bookingInvitePartnersCta}
                   </Link>
+                ) : null}
+
+                {showCancelCta ? (
+                  <BookingCancelButton
+                    locale={locale}
+                    bookingId={String(booking.id)}
+                    labels={{
+                      cancelCta: labels.bookingCancelCta,
+                      cancelConfirm: labels.bookingCancelConfirm,
+                      cancelSubmitting: labels.bookingCancelSubmitting,
+                      cancelSuccess: labels.bookingCancelSuccess,
+                      cancelSuccessRefunded: labels.bookingCancelSuccessRefunded,
+                      cancelDeadlineHint: labels.bookingCancelDeadlineHint.replace(
+                        "{hours}",
+                        String(booking.free_cancellation_hours ?? 24),
+                      ),
+                      cancelErrorGeneric: labels.bookingCancelErrorGeneric,
+                    }}
+                    errorByCode={{
+                      CANCELLATION_DEADLINE_PASSED: labels.bookingCancelDeadlinePassed.replace(
+                        "{hours}",
+                        String(booking.free_cancellation_hours ?? 24),
+                      ),
+                      BOOKING_ALREADY_STARTED: labels.bookingCancelAlreadyStarted,
+                    }}
+                  />
+                ) : cancelBlockHint ? (
+                  <p className="mt-3 text-[10px] leading-relaxed text-[var(--foreground-muted)]">
+                    {cancelBlockHint}
+                  </p>
                 ) : null}
               </Card>
             );
