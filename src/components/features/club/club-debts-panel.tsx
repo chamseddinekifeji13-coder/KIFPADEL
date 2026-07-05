@@ -3,7 +3,7 @@
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { settleClubDebtAction } from "@/modules/club-debts/actions";
-import { debtReasonLabel, type ClubDebtRow } from "@/modules/club-debts/repository";
+import { debtReasonLabel, type ClubDebtRow } from "@/modules/club-debts/types";
 import { cn } from "@/lib/utils/cn";
 
 type Props = {

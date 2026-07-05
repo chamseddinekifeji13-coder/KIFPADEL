@@ -46,6 +46,7 @@ import { buildReferralSignUpUrl } from "@/lib/referrals/referral-url";
 import { PlayerDebtsBanner } from "@/components/features/players/player-debts-banner";
 import { fetchPendingDebtsForPlayer } from "@/modules/club-debts/repository";
 import { buildPwaInstallLabels } from "@/lib/pwa/labels";
+import { PwaInstallPanel } from "@/components/features/pwa/pwa-install-panel";
 
 type ProfilePageProps = {
   params: Promise<{ locale: string }>;

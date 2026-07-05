@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { AlertTriangle } from "lucide-react";
-import { debtReasonLabel, type ClubDebtRow } from "@/modules/club-debts/repository";
+import { debtReasonLabel, type ClubDebtRow } from "@/modules/club-debts/types";
 
 type Props = {
   locale: string;

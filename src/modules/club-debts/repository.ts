@@ -1,18 +1,9 @@
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 import { rethrowFrameworkError } from "@/lib/utils/safe-rsc";
+import type { ClubDebtRow } from "@/modules/club-debts/types";
 
-export type ClubDebtRow = {
-  id: string;
-  clubId: string;
-  clubName: string;
-  playerId: string;
-  playerName: string;
-  reason: string;
-  amountCents: number;
-  currency: string;
-  status: string;
-  createdAt: string;
-};
+export type { ClubDebtRow } from "@/modules/club-debts/types";
+export { debtReasonLabel } from "@/modules/club-debts/types";
 
 function mapDebt(
   row: Record<string, unknown>,
@@ -98,12 +89,4 @@ export async function fetchPendingDebtsForClub(clubId: string): Promise<ClubDebt
     rethrowFrameworkError(err);
     return [];
   }
-}
-
-export function debtReasonLabel(reason: string, locale: string): string {
-  const en = locale === "en";
-  if (reason === "no_show") return en ? "No-show" : "Absence (no-show)";
-  if (reason === "late_cancel") return en ? "Late cancellation" : "Annulation tardive";
-  if (reason === "manual") return en ? "Manual charge" : "Saisie manuelle";
-  return reason;
 }
