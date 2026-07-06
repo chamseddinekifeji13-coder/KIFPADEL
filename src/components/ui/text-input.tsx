@@ -43,7 +43,7 @@ export function TextInput({
       defaultValue={defaultValue}
       onChange={onChange}
       className={cn(
-        "h-12 w-full rounded-2xl border border-border bg-surface-elevated px-4 text-base md:text-sm text-foreground placeholder:text-foreground-muted outline-none transition-all focus:border-gold/50 focus:shadow-gold focus:bg-white",
+        "h-12 w-full rounded-2xl border border-border bg-white px-4 text-base md:text-sm text-foreground placeholder:text-foreground-muted outline-none transition-all focus:border-gold/50 focus:shadow-gold",
         className,
       )}
     />

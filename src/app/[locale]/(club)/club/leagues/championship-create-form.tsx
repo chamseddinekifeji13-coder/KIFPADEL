@@ -53,7 +53,7 @@ export function ChampionshipCreateForm({ locale, labels }: Props) {
           required
           value={title}
           onChange={(e) => setTitle(e.target.value)}
-          className="w-full rounded-xl border border-[var(--border)] bg-black/20 px-3 py-2 text-sm text-white"
+          className="w-full rounded-xl border border-[var(--border)] bg-white px-3 py-2 text-sm text-foreground"
         />
       </div>
       <div className="space-y-2">
@@ -62,7 +62,7 @@ export function ChampionshipCreateForm({ locale, labels }: Props) {
           value={description}
           onChange={(e) => setDescription(e.target.value)}
           rows={2}
-          className="w-full rounded-xl border border-[var(--border)] bg-black/20 px-3 py-2 text-sm text-white"
+          className="w-full rounded-xl border border-[var(--border)] bg-white px-3 py-2 text-sm text-foreground"
         />
       </div>
       <div className="space-y-2">
@@ -74,7 +74,7 @@ export function ChampionshipCreateForm({ locale, labels }: Props) {
           value={seasonLabel}
           onChange={(e) => setSeasonLabel(e.target.value)}
           placeholder={labels.leaguesCreateSeasonHint}
-          className="w-full rounded-xl border border-[var(--border)] bg-black/20 px-3 py-2 text-sm text-white"
+          className="w-full rounded-xl border border-[var(--border)] bg-white px-3 py-2 text-sm text-foreground"
         />
       </div>
       <div className="space-y-2">

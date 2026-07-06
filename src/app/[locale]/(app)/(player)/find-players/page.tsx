@@ -168,7 +168,7 @@ export default async function FindPlayersPage({
             defaultValue={q}
             placeholder={labels.findPlayersSearchPlaceholder}
             aria-label={labels.findPlayersSearchLabel}
-            className="min-h-11 w-full rounded-xl border border-[var(--border)] bg-[var(--surface)] py-3 pl-10 pr-4 text-sm text-white shadow-sm transition-all placeholder:text-[var(--foreground-muted)] focus:border-[var(--gold)] focus:outline-none focus:ring-2 focus:ring-[var(--gold)]/20"
+            className="min-h-11 w-full rounded-xl border border-[var(--border)] bg-[var(--surface)] py-3 pl-10 pr-4 text-sm text-foreground shadow-sm transition-all placeholder:text-[var(--foreground-muted)] focus:border-[var(--gold)] focus:outline-none focus:ring-2 focus:ring-[var(--gold)]/20"
           />
         </form>
       </div>

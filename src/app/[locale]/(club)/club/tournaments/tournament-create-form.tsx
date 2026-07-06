@@ -101,7 +101,7 @@ export function TournamentCreateForm({ locale, inviteClubOptions, sponsorOptions
           required
           value={title}
           onChange={(e) => setTitle(e.target.value)}
-          className="w-full rounded-xl border border-[var(--border)] bg-black/20 px-3 py-2 text-sm text-white"
+          className="w-full rounded-xl border border-[var(--border)] bg-white px-3 py-2 text-sm text-foreground"
         />
       </div>
       <div className="space-y-2">
@@ -259,7 +259,7 @@ export function TournamentCreateForm({ locale, inviteClubOptions, sponsorOptions
           value={description}
           onChange={(e) => setDescription(e.target.value)}
           rows={2}
-          className="w-full rounded-xl border border-[var(--border)] bg-black/20 px-3 py-2 text-sm text-white"
+          className="w-full rounded-xl border border-[var(--border)] bg-white px-3 py-2 text-sm text-foreground"
         />
       </div>
       <div className="grid gap-3 sm:grid-cols-2">
@@ -269,7 +269,7 @@ export function TournamentCreateForm({ locale, inviteClubOptions, sponsorOptions
             type="datetime-local"
             value={startsAt}
             onChange={(e) => setStartsAt(e.target.value)}
-            className="w-full rounded-xl border border-[var(--border)] bg-black/20 px-3 py-2 text-sm text-white"
+            className="w-full rounded-xl border border-[var(--border)] bg-white px-3 py-2 text-sm text-foreground"
           />
         </div>
         <div className="space-y-2">
@@ -278,7 +278,7 @@ export function TournamentCreateForm({ locale, inviteClubOptions, sponsorOptions
             type="datetime-local"
             value={endsAt}
             onChange={(e) => setEndsAt(e.target.value)}
-            className="w-full rounded-xl border border-[var(--border)] bg-black/20 px-3 py-2 text-sm text-white"
+            className="w-full rounded-xl border border-[var(--border)] bg-white px-3 py-2 text-sm text-foreground"
           />
         </div>
       </div>
@@ -292,7 +292,7 @@ export function TournamentCreateForm({ locale, inviteClubOptions, sponsorOptions
           min={0}
           value={fee}
           onChange={(e) => setFee(e.target.value)}
-          className="w-full rounded-xl border border-[var(--border)] bg-black/20 px-3 py-2 text-sm text-white"
+          className="w-full rounded-xl border border-[var(--border)] bg-white px-3 py-2 text-sm text-foreground"
         />
       </div>
       <label className="flex items-center gap-2 text-xs text-[var(--foreground-muted)]">

@@ -282,7 +282,7 @@ export function ChampionshipStaffPanel({
           <select
             value={divisionId}
             onChange={(e) => setDivisionId(e.target.value)}
-            className="w-full rounded-xl border border-[var(--border)] bg-black/30 px-3 py-2 text-sm text-white"
+            className="w-full rounded-xl border border-[var(--border)] bg-white px-3 py-2 text-sm text-foreground"
           >
             {divisions.map((d) => (
               <option key={d.id} value={d.id}>
@@ -295,7 +295,7 @@ export function ChampionshipStaffPanel({
               required
               value={homeEntryId}
               onChange={(e) => setHomeEntryId(e.target.value)}
-              className="rounded-xl border border-[var(--border)] bg-black/30 px-3 py-2 text-sm text-white"
+              className="rounded-xl border border-[var(--border)] bg-white px-3 py-2 text-sm text-foreground"
             >
               <option value="">{labels.leaguesRecordHome}</option>
               {divisionEntries.map((e) => (
@@ -308,7 +308,7 @@ export function ChampionshipStaffPanel({
               required
               value={awayEntryId}
               onChange={(e) => setAwayEntryId(e.target.value)}
-              className="rounded-xl border border-[var(--border)] bg-black/30 px-3 py-2 text-sm text-white"
+              className="rounded-xl border border-[var(--border)] bg-white px-3 py-2 text-sm text-foreground"
             >
               <option value="">{labels.leaguesRecordAway}</option>
               {divisionEntries.map((e) => (
@@ -325,7 +325,7 @@ export function ChampionshipStaffPanel({
               required
               value={homeSets}
               onChange={(e) => setHomeSets(e.target.value)}
-              className="rounded-xl border border-[var(--border)] bg-black/30 px-3 py-2 text-sm text-white"
+              className="rounded-xl border border-[var(--border)] bg-white px-3 py-2 text-sm text-foreground"
               aria-label={labels.leaguesRecordSetsHome}
             />
             <input
@@ -334,7 +334,7 @@ export function ChampionshipStaffPanel({
               required
               value={awaySets}
               onChange={(e) => setAwaySets(e.target.value)}
-              className="rounded-xl border border-[var(--border)] bg-black/30 px-3 py-2 text-sm text-white"
+              className="rounded-xl border border-[var(--border)] bg-white px-3 py-2 text-sm text-foreground"
               aria-label={labels.leaguesRecordSetsAway}
             />
           </div>

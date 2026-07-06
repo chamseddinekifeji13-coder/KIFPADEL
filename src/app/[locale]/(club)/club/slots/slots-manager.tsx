@@ -122,7 +122,7 @@ export function SlotsManager({
         <select
           value={filterCourt ?? ""}
           onChange={(e) => setFilterCourt(e.target.value || null)}
-          className="h-8 px-3 pr-8 rounded-lg bg-[var(--surface)] border border-[var(--border)] text-white text-xs font-medium appearance-none cursor-pointer"
+          className="h-8 px-3 pr-8 rounded-lg bg-[var(--surface)] border border-[var(--border)] text-foreground text-xs font-medium appearance-none cursor-pointer"
         >
           <option value="">{labels.slotsAllCourts}</option>
           {courts.map((court) => (
@@ -133,7 +133,7 @@ export function SlotsManager({
         <select
           value={filterStatus ?? ""}
           onChange={(e) => setFilterStatus(e.target.value || null)}
-          className="h-8 px-3 pr-8 rounded-lg bg-[var(--surface)] border border-[var(--border)] text-white text-xs font-medium appearance-none cursor-pointer"
+          className="h-8 px-3 pr-8 rounded-lg bg-[var(--surface)] border border-[var(--border)] text-foreground text-xs font-medium appearance-none cursor-pointer"
         >
           <option value="">{labels.slotsAllStatuses}</option>
           <option value="confirmed">{labels.slotsStatusConfirmed}</option>

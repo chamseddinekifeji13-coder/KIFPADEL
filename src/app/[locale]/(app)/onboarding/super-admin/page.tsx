@@ -86,7 +86,7 @@ export default async function SuperAdminOnboardingPage({
             name="displayName"
             type="text"
             placeholder={isEn ? "Platform Owner" : "Owner Plateforme"}
-            className="h-11 w-full rounded-xl border border-[var(--border)] bg-[var(--background)] px-3 text-sm text-white"
+            className="h-11 w-full rounded-xl border border-[var(--border)] bg-[var(--background)] px-3 text-sm text-foreground"
           />
         </div>
 
@@ -99,7 +99,7 @@ export default async function SuperAdminOnboardingPage({
             name="secret"
             type="password"
             placeholder="********"
-            className="h-11 w-full rounded-xl border border-[var(--border)] bg-[var(--background)] px-3 text-sm text-white"
+            className="h-11 w-full rounded-xl border border-[var(--border)] bg-[var(--background)] px-3 text-sm text-foreground"
           />
         </div>
 

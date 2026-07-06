@@ -52,7 +52,7 @@ export default async function ClubsPage({ params, searchParams }: ClubsPageProps
           name="city"
           defaultValue={city ?? ""}
           placeholder={isEn ? "Filter by city (e.g. Tunis)" : "Filtrer par ville (ex: Tunis)"}
-          className="h-11 rounded-xl border border-[var(--border)] bg-[var(--background)] px-3 text-sm text-white placeholder:text-[var(--foreground-muted)]"
+          className="h-11 rounded-xl border border-[var(--border)] bg-[var(--background)] px-3 text-sm text-foreground placeholder:text-[var(--foreground-muted)]"
         />
         <button
           type="submit"

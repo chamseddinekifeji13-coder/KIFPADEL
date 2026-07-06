@@ -85,7 +85,7 @@ export default async function ClubOnboardingPage({
             name="name"
             type="text"
             placeholder={isEn ? "Kifpadel La Marsa" : "Kifpadel La Marsa"}
-            className="h-11 w-full rounded-xl border border-[var(--border)] bg-[var(--background)] px-3 text-sm text-white"
+            className="h-11 w-full rounded-xl border border-[var(--border)] bg-[var(--background)] px-3 text-sm text-foreground"
           />
         </div>
 
@@ -98,7 +98,7 @@ export default async function ClubOnboardingPage({
             name="city"
             type="text"
             placeholder="Tunis"
-            className="h-11 w-full rounded-xl border border-[var(--border)] bg-[var(--background)] px-3 text-sm text-white"
+            className="h-11 w-full rounded-xl border border-[var(--border)] bg-[var(--background)] px-3 text-sm text-foreground"
           />
         </div>
 
@@ -115,7 +115,7 @@ export default async function ClubOnboardingPage({
                 ? "Street, number, area — for directions to the court"
                 : "Rue, numéro, quartier — pour l’itinéraire jusqu’au terrain"
             }
-            className="w-full rounded-xl border border-[var(--border)] bg-[var(--background)] px-3 py-2 text-sm text-white placeholder:text-[var(--foreground-muted)]"
+            className="w-full rounded-xl border border-[var(--border)] bg-[var(--background)] px-3 py-2 text-sm text-foreground placeholder:text-[var(--foreground-muted)]"
           />
           <p className="text-[11px] text-[var(--foreground-muted)]">
             {isEn
@@ -139,7 +139,7 @@ export default async function ClubOnboardingPage({
               min={0}
               step={1}
               defaultValue={0}
-              className="h-11 w-full rounded-xl border border-[var(--border)] bg-[var(--background)] px-3 text-sm text-white"
+              className="h-11 w-full rounded-xl border border-[var(--border)] bg-[var(--background)] px-3 text-sm text-foreground"
             />
           </div>
           <div className="space-y-1">
@@ -156,7 +156,7 @@ export default async function ClubOnboardingPage({
               min={0}
               step={1}
               defaultValue={0}
-              className="h-11 w-full rounded-xl border border-[var(--border)] bg-[var(--background)] px-3 text-sm text-white"
+              className="h-11 w-full rounded-xl border border-[var(--border)] bg-[var(--background)] px-3 text-sm text-foreground"
             />
           </div>
         </div>
@@ -169,7 +169,7 @@ export default async function ClubOnboardingPage({
             id="contact_name"
             name="contact_name"
             type="text"
-            className="h-11 w-full rounded-xl border border-[var(--border)] bg-[var(--background)] px-3 text-sm text-white"
+            className="h-11 w-full rounded-xl border border-[var(--border)] bg-[var(--background)] px-3 text-sm text-foreground"
           />
         </div>
         <div className="grid gap-3 sm:grid-cols-2">
@@ -181,7 +181,7 @@ export default async function ClubOnboardingPage({
               id="contact_phone"
               name="contact_phone"
               type="tel"
-              className="h-11 w-full rounded-xl border border-[var(--border)] bg-[var(--background)] px-3 text-sm text-white"
+              className="h-11 w-full rounded-xl border border-[var(--border)] bg-[var(--background)] px-3 text-sm text-foreground"
             />
           </div>
           <div className="space-y-1">
@@ -192,7 +192,7 @@ export default async function ClubOnboardingPage({
               id="contact_email"
               name="contact_email"
               type="email"
-              className="h-11 w-full rounded-xl border border-[var(--border)] bg-[var(--background)] px-3 text-sm text-white"
+              className="h-11 w-full rounded-xl border border-[var(--border)] bg-[var(--background)] px-3 text-sm text-foreground"
             />
           </div>
         </div>

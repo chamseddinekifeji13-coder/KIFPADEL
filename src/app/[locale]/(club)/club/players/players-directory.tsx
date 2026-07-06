@@ -103,13 +103,13 @@ export function PlayersDirectory({ players, locale, labels }: PlayersDirectoryPr
             placeholder={labels.playersSearchPlaceholder}
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            className="w-full h-10 pl-10 pr-4 rounded-xl bg-[var(--surface)] border border-[var(--border)] text-white text-sm placeholder:text-[var(--foreground-muted)] focus:outline-none focus:border-[var(--gold)]"
+            className="w-full h-10 pl-10 pr-4 rounded-xl bg-[var(--surface)] border border-[var(--border)] text-foreground text-sm placeholder:text-[var(--foreground-muted)] focus:outline-none focus:border-[var(--gold)]"
           />
         </div>
         <select
           value={sortBy}
           onChange={(e) => setSortBy(e.target.value as "trust" | "bookings" | "recent")}
-          className="h-10 px-3 pr-8 rounded-xl bg-[var(--surface)] border border-[var(--border)] text-white text-sm appearance-none cursor-pointer"
+          className="h-10 px-3 pr-8 rounded-xl bg-[var(--surface)] border border-[var(--border)] text-foreground text-sm appearance-none cursor-pointer"
         >
           <option value="trust">{labels.playersSortTrust}</option>
           <option value="bookings">{labels.playersSortBookings}</option>

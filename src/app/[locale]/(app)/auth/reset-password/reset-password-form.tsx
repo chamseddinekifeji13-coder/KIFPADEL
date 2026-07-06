@@ -119,7 +119,7 @@ export function ResetPasswordForm({ locale }: ResetPasswordFormProps) {
           value={password}
           onChange={(event) => setPassword(event.target.value)}
           placeholder="••••••••"
-          className="h-11 w-full rounded-xl border border-[var(--border)] bg-[var(--background)] px-3 text-sm text-white"
+          className="h-11 w-full rounded-xl border border-[var(--border)] bg-[var(--background)] px-3 text-sm text-foreground"
           autoComplete="new-password"
         />
       </div>
@@ -134,7 +134,7 @@ export function ResetPasswordForm({ locale }: ResetPasswordFormProps) {
           value={confirmPassword}
           onChange={(event) => setConfirmPassword(event.target.value)}
           placeholder="••••••••"
-          className="h-11 w-full rounded-xl border border-[var(--border)] bg-[var(--background)] px-3 text-sm text-white"
+          className="h-11 w-full rounded-xl border border-[var(--border)] bg-[var(--background)] px-3 text-sm text-foreground"
           autoComplete="new-password"
         />
       </div>

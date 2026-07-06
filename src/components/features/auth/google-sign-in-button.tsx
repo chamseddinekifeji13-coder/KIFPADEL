@@ -51,7 +51,7 @@ export function GoogleSignInButton({
   const base =
     variant === "primary"
       ? "h-14 rounded-2xl bg-white text-slate-900 font-black uppercase tracking-widest hover:bg-slate-100 border border-slate-200 shadow-sm"
-      : "h-12 rounded-xl bg-surface-elevated text-white font-bold border border-border hover:border-gold/40";
+      : "h-12 rounded-xl bg-white text-foreground font-bold border border-border hover:border-gold/40";
 
   const handleClick = async () => {
     if (pending) return;

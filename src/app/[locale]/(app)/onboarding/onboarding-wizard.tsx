@@ -311,7 +311,7 @@ function ProfileStep({
             value={displayName}
             onChange={(e) => setDisplayName(e.target.value)}
             placeholder="Ex: Ahmed B."
-            className="w-full h-12 px-4 rounded-xl bg-[var(--background)] border border-[var(--border)] text-white placeholder:text-[var(--foreground-muted)] focus:outline-none focus:border-[var(--gold)] transition-colors"
+            className="w-full h-12 px-4 rounded-xl bg-[var(--background)] border border-[var(--border)] text-foreground placeholder:text-[var(--foreground-muted)] focus:outline-none focus:border-[var(--gold)] transition-colors"
           />
         </div>
 

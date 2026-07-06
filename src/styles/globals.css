@@ -172,6 +172,40 @@ body {
   overscroll-behavior-y: none;
 }
 
+/* Champs de formulaire — texte foncé lisible + autofill navigateur */
+input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="hidden"]):not([type="submit"]):not([type="button"]):not([type="image"]),
+select,
+textarea {
+  color: var(--foreground);
+  caret-color: var(--accent-dark);
+}
+
+input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="hidden"])::placeholder,
+textarea::placeholder {
+  color: var(--foreground-muted);
+  opacity: 1;
+}
+
+input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="hidden"]):not([type="submit"]):not([type="button"]):not([type="image"]).text-white,
+select.text-white,
+textarea.text-white {
+  color: var(--foreground) !important;
+}
+
+input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="hidden"]):-webkit-autofill,
+input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="hidden"]):-webkit-autofill:hover,
+input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="hidden"]):-webkit-autofill:focus,
+textarea:-webkit-autofill,
+textarea:-webkit-autofill:hover,
+textarea:-webkit-autofill:focus,
+select:-webkit-autofill,
+select:-webkit-autofill:hover,
+select:-webkit-autofill:focus {
+  -webkit-text-fill-color: var(--foreground) !important;
+  -webkit-box-shadow: 0 0 0 1000px var(--surface) inset !important;
+  box-shadow: 0 0 0 1000px var(--surface) inset !important;
+}
+
 @supports (-webkit-touch-callout: none) {
   html {
     height: -webkit-fill-available;

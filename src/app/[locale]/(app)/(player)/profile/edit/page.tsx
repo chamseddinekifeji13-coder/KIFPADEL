@@ -98,7 +98,7 @@ export default async function ProfileEditPage({ params, searchParams }: ProfileE
               name="displayName"
               type="text"
               defaultValue={profile.display_name}
-              className="h-11 w-full rounded-xl border border-border bg-surface-elevated px-4 text-sm text-white outline-none transition-all focus:border-gold/50 focus:ring-1 focus:ring-gold/50"
+              className="h-11 w-full rounded-xl border border-border bg-surface-elevated px-4 text-sm text-foreground outline-none transition-all focus:border-gold/50 focus:ring-1 focus:ring-gold/50"
               required
             />
           </div>
@@ -114,7 +114,7 @@ export default async function ProfileEditPage({ params, searchParams }: ProfileE
               type="email"
               defaultValue={user.email ?? ""}
               placeholder={labels.personalInfoMissingEmail}
-              className="h-11 w-full rounded-xl border border-border bg-surface-elevated px-4 text-sm text-white outline-none transition-all focus:border-gold/50 focus:ring-1 focus:ring-gold/50"
+              className="h-11 w-full rounded-xl border border-border bg-surface-elevated px-4 text-sm text-foreground outline-none transition-all focus:border-gold/50 focus:ring-1 focus:ring-gold/50"
               required
             />
           </div>
@@ -130,7 +130,7 @@ export default async function ProfileEditPage({ params, searchParams }: ProfileE
               id="gender"
               name="gender"
               defaultValue={profile.gender ?? ""}
-              className="h-11 w-full rounded-xl border border-border bg-surface-elevated px-4 text-sm text-white outline-none transition-all focus:border-gold/50 focus:ring-1 focus:ring-gold/50"
+              className="h-11 w-full rounded-xl border border-border bg-surface-elevated px-4 text-sm text-foreground outline-none transition-all focus:border-gold/50 focus:ring-1 focus:ring-gold/50"
             >
               <option value="">Non renseigné</option>
               <option value="male">Homme</option>

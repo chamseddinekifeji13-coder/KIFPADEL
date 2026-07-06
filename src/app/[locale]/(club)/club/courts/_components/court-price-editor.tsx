@@ -96,7 +96,7 @@ export function CourtPriceEditor({
             setValue(e.target.value);
             setSaved(false);
           }}
-          className="mt-1 w-full rounded-lg border border-[var(--border)] bg-[var(--surface)] px-3 py-2 text-sm font-medium text-white outline-none ring-[var(--gold)] focus:ring-1"
+          className="mt-1 w-full rounded-lg border border-[var(--border)] bg-[var(--surface)] px-3 py-2 text-sm font-medium text-foreground outline-none ring-[var(--gold)] focus:ring-1"
           aria-invalid={error ? true : undefined}
         />
         <p className="mt-1 text-[10px] text-[var(--foreground-muted)]">{fieldHint}</p>

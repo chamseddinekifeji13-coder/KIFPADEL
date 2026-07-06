@@ -620,7 +620,7 @@ function InputField({
           placeholder={placeholder}
           value={value}
           onChange={(e) => onChange(e.target.value)}
-          className="w-full h-11 pl-10 pr-4 rounded-xl bg-[var(--background)] border border-[var(--border)] text-white text-sm focus:outline-none focus:border-[var(--gold)] transition-colors"
+          className="w-full h-11 pl-10 pr-4 rounded-xl bg-[var(--background)] border border-[var(--border)] text-foreground text-sm focus:outline-none focus:border-[var(--gold)] transition-colors"
         />
       </div>
     </div>
@@ -663,7 +663,7 @@ function NumberField({
             }
             onChange(Math.min(max, Math.max(min, n)));
           }}
-          className="w-full h-11 pl-10 pr-4 rounded-xl bg-[var(--background)] border border-[var(--border)] text-white text-sm focus:outline-none focus:border-[var(--gold)] transition-colors"
+          className="w-full h-11 pl-10 pr-4 rounded-xl bg-[var(--background)] border border-[var(--border)] text-foreground text-sm focus:outline-none focus:border-[var(--gold)] transition-colors"
         />
       </div>
     </div>

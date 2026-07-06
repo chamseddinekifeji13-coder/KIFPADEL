@@ -134,7 +134,7 @@ export function ChampionshipEntriesPanel({
           required
           value={divisionId}
           onChange={(e) => setDivisionId(e.target.value)}
-          className="w-full rounded-xl border border-[var(--border)] bg-black/30 px-3 py-2 text-sm text-white"
+          className="w-full rounded-xl border border-[var(--border)] bg-white px-3 py-2 text-sm text-foreground"
         >
           {divisions.map((d) => (
             <option key={d.id} value={d.id}>
@@ -146,14 +146,14 @@ export function ChampionshipEntriesPanel({
           value={teamName}
           onChange={(e) => setTeamName(e.target.value)}
           placeholder={labels.leaguesDetailTeamNameOptional}
-          className="w-full rounded-xl border border-[var(--border)] bg-black/30 px-3 py-2 text-sm text-white placeholder:text-white/40"
+          className="w-full rounded-xl border border-[var(--border)] bg-white px-3 py-2 text-sm text-foreground placeholder:text-foreground/40"
         />
         <div className="grid gap-3 sm:grid-cols-2">
           <select
             required
             value={player1Id}
             onChange={(e) => setPlayer1Id(e.target.value)}
-            className="rounded-xl border border-[var(--border)] bg-black/30 px-3 py-2 text-sm text-white"
+            className="rounded-xl border border-[var(--border)] bg-white px-3 py-2 text-sm text-foreground"
           >
             <option value="">{labels.leaguesDetailPlayer1}</option>
             {playerOptions.map((p) => (
@@ -166,7 +166,7 @@ export function ChampionshipEntriesPanel({
             required
             value={player2Id}
             onChange={(e) => setPlayer2Id(e.target.value)}
-            className="rounded-xl border border-[var(--border)] bg-black/30 px-3 py-2 text-sm text-white"
+            className="rounded-xl border border-[var(--border)] bg-white px-3 py-2 text-sm text-foreground"
           >
             <option value="">{labels.leaguesDetailPlayer2}</option>
             {playerOptions.map((p) => (

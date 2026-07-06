@@ -86,7 +86,7 @@ export function CourtLabelEditor({
             setValue(e.target.value);
             setSaved(false);
           }}
-          className="w-full rounded-lg border border-[var(--border)] bg-[var(--background)] px-3 py-2 text-sm font-medium text-white outline-none ring-[var(--gold)] focus:ring-1"
+          className="w-full rounded-lg border border-[var(--border)] bg-[var(--background)] px-3 py-2 text-sm font-medium text-foreground outline-none ring-[var(--gold)] focus:ring-1"
           placeholder={labelFieldAria}
           maxLength={120}
           autoComplete="off"
