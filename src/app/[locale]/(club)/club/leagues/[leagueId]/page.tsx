@@ -1,4 +1,4 @@
-import Link from "next/link";
+import { ClubBackLink } from "@/components/layout/club-back-link";
 import { notFound } from "next/navigation";
 import { isLocale, type Locale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/get-dictionary";
@@ -52,11 +52,9 @@ export default async function ClubLeagueDetailPage({ params }: Props) {
 
   return (
     <div className="space-y-6">
-      <Link href={`/${locale}/club/leagues`} className="text-xs font-bold text-[var(--gold)]">
-        ← {labels.navLeagues}
-      </Link>
+      <ClubBackLink href={`/${locale}/club/leagues`} label={labels.navLeagues} />
       <header>
-        <h1 className="text-2xl font-bold text-white">{league.title}</h1>
+        <h1 className="text-2xl font-bold text-foreground">{league.title}</h1>
         <p className="text-sm text-[var(--foreground-muted)] mt-1">
           {league.seasonLabel} · {statusLabel(league.status, labels)}
           {league.description ? ` · ${league.description}` : ""}

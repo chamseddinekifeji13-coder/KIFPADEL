@@ -8,6 +8,7 @@ import { listActiveSponsorsForPublic } from "@/modules/sponsors/repository";
 import { formatTournamentFormatLabel } from "@/domain/rules/tournament-americano";
 import { TournamentCreateForm } from "@/app/[locale]/(club)/club/tournaments/tournament-create-form";
 import Link from "next/link";
+import { ClubBackLink } from "@/components/layout/club-back-link";
 
 type Props = { params: Promise<{ locale: string }> };
 
@@ -36,8 +37,9 @@ export default async function ClubTournamentsPage({ params }: Props) {
 
   return (
     <div className="space-y-8">
+      <ClubBackLink href={`/${locale}/club/dashboard`} label={labels.dashboardTitle} />
       <header>
-        <h1 className="text-2xl font-bold text-white">{labels.tournamentsPageTitle}</h1>
+        <h1 className="text-2xl font-bold text-foreground">{labels.tournamentsPageTitle}</h1>
         <p className="text-sm text-[var(--foreground-muted)] mt-1">{labels.tournamentsPageSubtitle}</p>
       </header>
 
@@ -48,7 +50,7 @@ export default async function ClubTournamentsPage({ params }: Props) {
           sponsorOptions={sponsorOptions}
         />
         <section className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-5 space-y-3">
-          <h2 className="text-sm font-bold text-white">{labels.tournamentsListTitle}</h2>
+          <h2 className="text-sm font-bold text-foreground">{labels.tournamentsListTitle}</h2>
           {tournaments.length === 0 ? (
             <p className="text-sm text-[var(--foreground-muted)]">{labels.tournamentsEmpty}</p>
           ) : (

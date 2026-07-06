@@ -69,6 +69,8 @@
   "tournamentsEmpty": "No tournaments yet. Create one on the left.",
   "navSettings": "Settings",
   "navBackToApp": "Back to app",
+  "navMore": "Menu",
+  "navBackToDashboard": "Back to dashboard",
   "noClubAccessTitle": "Club access required",
   "noClubAccessSubtitle": "No managed club is linked to this account yet.",
   "noClubCreateCta": "Create or link my club",

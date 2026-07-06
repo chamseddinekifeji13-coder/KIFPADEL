@@ -69,6 +69,8 @@
   "tournamentsEmpty": "Aucun tournoi pour l’instant. Créez-en un à gauche.",
   "navSettings": "Paramètres",
   "navBackToApp": "Retour à l'app",
+  "navMore": "Menu",
+  "navBackToDashboard": "Retour au pilotage",
   "noClubAccessTitle": "Accès club requis",
   "noClubAccessSubtitle": "Aucun club géré n'est encore lié à ce compte.",
   "noClubCreateCta": "Créer ou lier mon club",

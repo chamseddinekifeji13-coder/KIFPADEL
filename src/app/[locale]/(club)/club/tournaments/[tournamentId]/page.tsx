@@ -1,4 +1,4 @@
-import Link from "next/link";
+import { ClubBackLink } from "@/components/layout/club-back-link";
 import { notFound } from "next/navigation";
 import { isLocale, type Locale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/get-dictionary";
@@ -30,7 +30,8 @@ export default async function ClubTournamentDetailPage({ params }: Props) {
   const { locale, tournamentId } = await params;
   if (!isLocale(locale)) notFound();
 
-  await getDictionary(locale as Locale);
+  const dictionary = await getDictionary(locale as Locale);
+  const clubLabels = dictionary.club;
 
   const user = await requireUser({ locale, redirectPath: `club/tournaments/${tournamentId}` });
   const managed = await clubService.getManagedClub(user.id);
@@ -68,11 +69,9 @@ export default async function ClubTournamentDetailPage({ params }: Props) {
 
   return (
     <div className="space-y-6">
-      <Link href={`/${locale}/club/tournaments`} className="text-xs font-bold text-[var(--gold)]">
-        ← Tournois
-      </Link>
+      <ClubBackLink href={`/${locale}/club/tournaments`} label={clubLabels.navTournaments} />
       <header>
-        <h1 className="text-2xl font-bold text-white">{tournament.title}</h1>
+        <h1 className="text-2xl font-bold text-foreground">{tournament.title}</h1>
         <p className="text-sm text-[var(--foreground-muted)] mt-1 uppercase tracking-wide">
           {formatTournamentFormatLabel(tournament.format, locale)}
           {tournament.tournamentScope === "interclub" ? " · Inter-clubs" : ""} · {tournament.status}

@@ -39,6 +39,8 @@ export default async function ClubLayout({ children, params }: ClubLayoutProps) 
         managerLabel: dictionary.club.managerLabel,
         mobileClubLabel: dictionary.club.mobileClubLabel,
         backToApp: dictionary.club.navBackToApp,
+        navMore: dictionary.club.navMore,
+        backToDashboard: dictionary.club.navBackToDashboard,
       }}
     >
       {children}

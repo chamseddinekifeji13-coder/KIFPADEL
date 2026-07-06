@@ -1,5 +1,6 @@
 import { notFound } from "next/navigation";
 import Link from "next/link";
+import { ClubBackLink } from "@/components/layout/club-back-link";
 import { isLocale, type Locale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/get-dictionary";
 import { requireUser } from "@/modules/auth/guards/require-user";
@@ -43,15 +44,16 @@ export default async function ClubLeaguesPage({ params }: Props) {
 
   return (
     <div className="space-y-8">
+      <ClubBackLink href={`/${locale}/club/dashboard`} label={clubLabels.dashboardTitle} />
       <header>
-        <h1 className="text-2xl font-bold text-white">{labels.leaguesPageTitle}</h1>
+        <h1 className="text-2xl font-bold text-foreground">{labels.leaguesPageTitle}</h1>
         <p className="text-sm text-[var(--foreground-muted)] mt-1">{labels.leaguesPageSubtitle}</p>
       </header>
 
       <div className="grid gap-8 lg:grid-cols-2">
         <ChampionshipCreateForm locale={locale} labels={labels} />
         <section className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-5 space-y-3">
-          <h2 className="text-sm font-bold text-white">{labels.leaguesListTitle}</h2>
+          <h2 className="text-sm font-bold text-foreground">{labels.leaguesListTitle}</h2>
           {leagues.length === 0 ? (
             <p className="text-sm text-[var(--foreground-muted)]">{labels.leaguesEmpty}</p>
           ) : (
