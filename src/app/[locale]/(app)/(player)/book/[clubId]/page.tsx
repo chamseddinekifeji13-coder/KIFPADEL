@@ -251,15 +251,22 @@ export default async function ClubDetailPage({
                   className={cn(
                     "flex flex-col items-center justify-center min-w-[70px] min-h-[64px] py-3 rounded-xl border-2 transition-all touch-manipulation select-none",
                     isSelected
-                      ? "bg-[var(--gold)]/10 border-[var(--gold)] text-[var(--gold)]"
-                      : "bg-[var(--surface)] border-[var(--border)] text-[var(--foreground-muted)] hover:border-[var(--foreground-muted)]"
+                      ? "bg-accent-muted border-accent text-accent-dark"
+                      : "bg-surface border-border text-foreground-muted hover:border-accent/30"
                   )}
                 >
-                  <span className="text-[10px] uppercase font-bold opacity-70">{weekday}</span>
+                  <span
+                    className={cn(
+                      "text-[10px] uppercase font-bold",
+                      isSelected ? "text-accent-dark/80" : "text-foreground-muted",
+                    )}
+                  >
+                    {weekday}
+                  </span>
                   <span
                     className={cn(
                       "text-lg font-bold",
-                      isSelected ? "text-[var(--gold)]" : "text-white",
+                      isSelected ? "text-accent-dark" : "text-foreground",
                     )}
                   >
                     {dayNum}
@@ -279,7 +286,7 @@ export default async function ClubDetailPage({
           
           <div className="bg-[var(--surface)] rounded-xl p-4 flex gap-3 text-[var(--foreground-muted)] text-sm border border-[var(--border)]">
             <InfoIcon className="h-5 w-5 shrink-0 text-[var(--gold)]" />
-            <p>Toutes les réservations sont pour une durée de <span className="text-white font-bold">{bookingDurationMinutes} minutes</span>.</p>
+            <p>Toutes les réservations sont pour une durée de <span className="text-foreground font-bold">{bookingDurationMinutes} minutes</span>.</p>
           </div>
           
           <TimeContainer 

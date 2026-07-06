@@ -112,7 +112,7 @@ export default async function FindPlayersPage({
       )}
     >
       <header className="space-y-1">
-        <h1 className="text-2xl font-bold tracking-tight text-white">{title}</h1>
+        <h1 className="text-2xl font-bold tracking-tight text-foreground">{title}</h1>
         <p className="text-sm text-[var(--foreground-muted)]">{subtitle}</p>
       </header>
 
@@ -193,7 +193,7 @@ export default async function FindPlayersPage({
         <button
           type="button"
           aria-label={labels.filtersLabel}
-          className="inline-flex min-h-11 items-center gap-1.5 rounded-lg bg-white/10 px-3 text-xs font-bold text-[var(--foreground-muted)]"
+          className="inline-flex min-h-11 items-center gap-1.5 rounded-lg bg-accent-muted px-3 text-xs font-bold text-accent-dark"
         >
           <Filter className="h-3 w-3" aria-hidden="true" />
           {labels.filtersLabel}
@@ -212,17 +212,17 @@ export default async function FindPlayersPage({
               return (
               <div
                 key={player.id}
-                className="flex min-w-[132px] flex-col items-center gap-3 rounded-2xl border border-white/5 bg-surface-elevated p-4 shadow-sm transition-colors hover:border-gold/20 md:min-w-0"
+                className="flex min-w-[132px] flex-col items-center gap-3 rounded-2xl border border-border bg-surface p-4 shadow-sm transition-colors hover:border-gold/20 md:min-w-0"
               >
                 <Avatar
                   src={player.avatar_url}
                   alt={name}
                   fallback={avatarFallback}
                   size="lg"
-                  className="ring-4 ring-gold/10 bg-[var(--surface)] border-[var(--border)]"
+                  className="ring-4 ring-gold/10 bg-surface border-border"
                 />
                 <div className="space-y-1 text-center">
-                  <p className="w-24 truncate text-xs font-bold text-white">
+                  <p className="w-24 truncate text-xs font-bold text-foreground">
                     {name.split(" ")[0]}
                   </p>
                   <Badge

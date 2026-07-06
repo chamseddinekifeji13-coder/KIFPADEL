@@ -53,7 +53,7 @@ export function KifTopUpPanel({ locale, packages, labels }: Props) {
     <div className="space-y-3">
       <div>
         <h2 className="text-sm font-bold text-foreground">{labels.title}</h2>
-        <p className="text-xs text-white/60 mt-1">{labels.subtitle}</p>
+        <p className="text-xs text-foreground-muted mt-1">{labels.subtitle}</p>
       </div>
 
       <div className="grid grid-cols-2 gap-3">
@@ -66,29 +66,29 @@ export function KifTopUpPanel({ locale, packages, labels }: Props) {
               type="button"
               disabled={pending}
               onClick={() => onBuy(pkg.id)}
-              className="rounded-2xl border border-white/15 bg-slate-100 p-4 text-left hover:border-gold/50 hover:bg-gold/5 transition-colors disabled:opacity-50 touch-manipulation"
+              className="rounded-2xl border border-border bg-white p-4 text-left hover:border-gold/50 hover:bg-accent-muted/50 transition-colors disabled:opacity-50 touch-manipulation"
             >
               <p className="text-sm font-bold text-foreground">{label}</p>
-              <p className="text-lg font-black text-gold mt-1">{formatKifAmount(total)}</p>
+              <p className="text-lg font-black text-accent-dark mt-1">{formatKifAmount(total)}</p>
               {pkg.bonusAmount > 0 ? (
-                <p className="text-[10px] text-emerald-300 mt-1">
+                <p className="text-[10px] text-emerald-600 mt-1">
                   +{formatKifAmount(pkg.bonusAmount)} {labels.bonusLabel}
                 </p>
               ) : null}
-              <p className="text-[10px] text-white/50 mt-2">{labels.buyCta}</p>
+              <p className="text-[10px] text-foreground-muted mt-2">{labels.buyCta}</p>
             </button>
           );
         })}
       </div>
 
       {message ? (
-        <p role="status" className="text-sm text-emerald-300">{message}</p>
+        <p role="status" className="text-sm text-emerald-600">{message}</p>
       ) : null}
       {error ? (
-        <p role="alert" className="text-sm text-red-300">{error}</p>
+        <p role="alert" className="text-sm text-red-600">{error}</p>
       ) : null}
       {pending ? (
-        <p className="text-xs text-white/50">{labels.buying}</p>
+        <p className="text-xs text-foreground-muted">{labels.buying}</p>
       ) : null}
     </div>
   );

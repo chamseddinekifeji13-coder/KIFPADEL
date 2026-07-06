@@ -126,7 +126,7 @@ export function PlayersDirectory({ players, locale, labels }: PlayersDirectoryPr
         {filtered.length === 0 && (
           <div className="bg-[var(--surface)] border border-[var(--border)] rounded-2xl p-8 text-center">
             <Search className="h-8 w-8 text-[var(--foreground-muted)] mx-auto mb-3" />
-            <p className="text-white font-medium">{labels.playersNoResults}</p>
+            <p className="text-foreground font-medium">{labels.playersNoResults}</p>
           </div>
         )}
       </div>
@@ -173,14 +173,14 @@ function PlayerRow({
         className="w-full p-4 flex items-center gap-4 hover:bg-[var(--surface-elevated)] transition-colors text-left"
       >
         {/* Avatar */}
-        <div className="h-12 w-12 rounded-full bg-[var(--background)] flex items-center justify-center text-white font-bold text-lg">
+        <div className="h-12 w-12 rounded-full bg-accent-muted flex items-center justify-center text-accent-dark font-bold text-lg">
           {player.name.charAt(0)}
         </div>
 
         {/* Info */}
         <div className="flex-1 min-w-0">
           <div className="flex items-center gap-2">
-            <p className="font-bold text-white truncate">{player.name}</p>
+            <p className="font-bold text-foreground truncate">{player.name}</p>
             <span className={cn("flex items-center gap-1", leagueColors[player.league])}>
               <Crown className="h-3 w-3" />
               <span className="text-[10px] uppercase font-bold">{playerCategoryLabel(player.league)}</span>
@@ -207,14 +207,14 @@ function PlayerRow({
               <Phone className="h-4 w-4 text-[var(--foreground-muted)]" />
               <div>
                 <p className="text-[10px] text-[var(--foreground-muted)] uppercase tracking-wider">{labels.contactLabel}</p>
-                <p className="text-sm font-medium text-white">{player.phone}</p>
+                <p className="text-sm font-medium text-foreground">{player.phone}</p>
               </div>
             </div>
             <div className="flex items-center gap-3 p-3 rounded-xl bg-[var(--background)]">
               <Calendar className="h-4 w-4 text-[var(--foreground-muted)]" />
               <div>
                 <p className="text-[10px] text-[var(--foreground-muted)] uppercase tracking-wider">{labels.lastVisitLabel}</p>
-                <p className="text-sm font-medium text-white">
+                <p className="text-sm font-medium text-foreground">
                   {new Date(player.lastVisit).toLocaleDateString(locale === "en" ? "en-GB" : "fr-FR")}
                 </p>
               </div>
@@ -222,7 +222,7 @@ function PlayerRow({
           </div>
 
           <div className="flex gap-3">
-            <button className="flex-1 h-10 rounded-xl bg-[var(--gold)]/10 text-[var(--gold)] font-bold text-sm hover:bg-[var(--gold)]/20 transition-colors flex items-center justify-center gap-2">
+            <button className="flex-1 h-10 rounded-xl bg-accent-muted text-accent-dark font-bold text-sm hover:bg-accent/15 transition-colors flex items-center justify-center gap-2">
               <Star className="h-4 w-4" />
               {labels.addBonusCta}
             </button>

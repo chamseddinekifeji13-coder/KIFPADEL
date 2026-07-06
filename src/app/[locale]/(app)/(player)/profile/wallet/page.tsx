@@ -30,24 +30,24 @@ export default async function WalletPage({ params }: WalletPageProps) {
 
   return (
     <div className="flex-1 p-4 space-y-6 max-w-lg mx-auto pb-24">
-      <Link href={`/${locale}/profile`} className="text-sm text-sky-400 font-medium">
+      <Link href={`/${locale}/profile`} className="text-sm text-accent font-medium">
         ← {labels.profileTitle}
       </Link>
 
       <header className="space-y-2">
         <div className="flex items-center gap-2">
           <Coins className="h-6 w-6 text-gold" />
-          <h1 className="text-2xl font-bold text-white">{labels.kifWalletTitle}</h1>
+          <h1 className="text-2xl font-bold text-foreground">{labels.kifWalletTitle}</h1>
         </div>
-        <p className="text-sm text-white/60">{labels.kifWalletSubtitle}</p>
+        <p className="text-sm text-foreground-muted">{labels.kifWalletSubtitle}</p>
       </header>
 
-      <Card className="p-5 bg-gold/10 border-gold/30 space-y-1">
-        <p className="text-[10px] uppercase font-bold text-gold/80 tracking-wider">
+      <Card className="p-5 bg-accent-muted border-accent/25 space-y-1">
+        <p className="text-[10px] uppercase font-bold text-accent-dark tracking-wider">
           {labels.kifWalletBalanceLabel}
         </p>
-        <p className="text-3xl font-black text-gold">{formatKifAmount(summary.balance)}</p>
-        <p className="text-xs text-white/50">{labels.kifWalletBalanceHint}</p>
+        <p className="text-3xl font-black text-accent-dark">{formatKifAmount(summary.balance)}</p>
+        <p className="text-xs text-foreground-muted">{labels.kifWalletBalanceHint}</p>
       </Card>
 
       <KifTopUpPanel
@@ -66,9 +66,9 @@ export default async function WalletPage({ params }: WalletPageProps) {
       />
 
       <section className="space-y-3">
-        <h2 className="text-sm font-bold text-white px-1">{labels.kifWalletHistoryTitle}</h2>
+        <h2 className="text-sm font-bold text-foreground px-1">{labels.kifWalletHistoryTitle}</h2>
         {summary.transactions.length === 0 ? (
-          <Card className="p-4 text-sm text-white/60 border-white/10 bg-surface-elevated">
+          <Card className="p-4 text-sm text-foreground-muted border-border bg-surface-elevated">
             {labels.kifWalletHistoryEmpty}
           </Card>
         ) : (
@@ -76,13 +76,13 @@ export default async function WalletPage({ params }: WalletPageProps) {
             {summary.transactions.map((tx) => (
               <Card
                 key={tx.id}
-                className="p-4 border-white/10 bg-surface-elevated flex items-center justify-between gap-3"
+                className="p-4 border-border bg-surface-elevated flex items-center justify-between gap-3"
               >
                 <div className="min-w-0">
-                  <p className="text-sm font-bold text-white truncate">
+                  <p className="text-sm font-bold text-foreground truncate">
                     {tx.description || transactionTypeLabel(tx.type, locale as "fr" | "en")}
                   </p>
-                  <p className="text-[11px] text-white/50">
+                  <p className="text-[11px] text-foreground-muted">
                     {new Date(tx.createdAt).toLocaleString(
                       locale === "en" ? "en-GB" : "fr-FR",
                     )}
@@ -91,13 +91,13 @@ export default async function WalletPage({ params }: WalletPageProps) {
                 <div className="text-right shrink-0">
                   <p
                     className={`text-sm font-black ${
-                      tx.amount >= 0 ? "text-emerald-300" : "text-rose-300"
+                      tx.amount >= 0 ? "text-emerald-600" : "text-rose-600"
                     }`}
                   >
                     {tx.amount >= 0 ? "+" : ""}
                     {formatKifAmount(tx.amount)}
                   </p>
-                  <p className="text-[10px] text-white/40">
+                  <p className="text-[10px] text-foreground-muted">
                     {formatKifAmount(tx.balanceAfter)}
                   </p>
                 </div>

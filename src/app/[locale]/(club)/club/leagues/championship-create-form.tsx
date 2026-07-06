@@ -46,7 +46,7 @@ export function ChampionshipCreateForm({ locale, labels }: Props) {
 
   return (
     <form onSubmit={onSubmit} className="space-y-4 rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-5">
-      <h2 className="text-sm font-bold text-white">{labels.leaguesCreateTitle}</h2>
+      <h2 className="text-sm font-bold text-foreground">{labels.leaguesCreateTitle}</h2>
       <div className="space-y-2">
         <label className="text-[10px] font-bold uppercase text-[var(--foreground-muted)]">Titre</label>
         <input
@@ -91,10 +91,10 @@ export function ChampionshipCreateForm({ locale, labels }: Props) {
             <label
               key={option.value}
               className={cn(
-                "flex cursor-pointer items-center gap-3 rounded-xl border p-3 text-sm text-white",
+                "flex cursor-pointer items-center gap-3 rounded-xl border p-3 text-sm",
                 divisionCount === option.value
-                  ? "border-[var(--gold)] bg-[var(--gold)]/10"
-                  : "border-[var(--border)] bg-black/20",
+                  ? "border-accent bg-accent-muted text-accent-dark font-semibold"
+                  : "border-border bg-white text-foreground",
               )}
             >
               <input
@@ -108,7 +108,7 @@ export function ChampionshipCreateForm({ locale, labels }: Props) {
           ))}
         </div>
       </div>
-      <label className="flex items-center gap-2 text-sm text-white/80">
+      <label className="flex items-center gap-2 text-sm text-foreground-muted">
         <input type="checkbox" checked={openNow} onChange={(e) => setOpenNow(e.target.checked)} />
         {labels.leaguesCreateOpenNow}
       </label>

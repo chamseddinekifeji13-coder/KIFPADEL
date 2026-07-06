@@ -141,7 +141,7 @@ export function NotificationPreferences({ labels }: NotificationPreferencesProps
       <Card className="p-4 border-[var(--gold)]/20 bg-[var(--gold)]/5">
         <div className="flex items-start justify-between gap-4">
           <div className="space-y-1">
-            <h2 className="text-sm font-bold text-white">{labels.notificationAllClubsTitle}</h2>
+            <h2 className="text-sm font-bold text-foreground">{labels.notificationAllClubsTitle}</h2>
             <p className="text-xs leading-5 text-[var(--foreground-muted)]">
               {labels.notificationAllClubsDescription}
             </p>
@@ -166,7 +166,7 @@ export function NotificationPreferences({ labels }: NotificationPreferencesProps
                 <Icon className="h-5 w-5" />
               </div>
               <div className="space-y-1">
-                <h2 className="text-sm font-bold text-white">{title}</h2>
+                <h2 className="text-sm font-bold text-foreground">{title}</h2>
                 <p className="text-xs leading-5 text-[var(--foreground-muted)]">{description}</p>
               </div>
             </div>
@@ -208,13 +208,13 @@ function ToggleSwitch({
       onClick={onToggle}
       className={[
         "mt-1 inline-flex h-8 w-14 shrink-0 items-center rounded-full p-1 transition-colors",
-        "focus:outline-none focus:ring-2 focus:ring-[var(--gold)]/60 focus:ring-offset-2 focus:ring-offset-black",
-        enabled ? "bg-[var(--gold)]" : "bg-slate-700",
+        "focus:outline-none focus:ring-2 focus:ring-gold/60 focus:ring-offset-2 focus:ring-offset-background",
+        enabled ? "bg-accent-dark" : "bg-slate-300",
       ].join(" ")}
     >
       <span
         className={[
-          "h-6 w-6 rounded-full bg-black transition-transform",
+          "h-6 w-6 rounded-full bg-white shadow-sm transition-transform",
           enabled ? "translate-x-6" : "translate-x-0",
         ].join(" ")}
       />

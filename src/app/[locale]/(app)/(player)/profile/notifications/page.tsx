@@ -26,17 +26,17 @@ export default async function ProfileNotificationsPage({
     <div className="flex-1 space-y-5 p-4 pb-24">
       <Link
         href={`/${locale}/profile`}
-        className="inline-flex items-center gap-2 text-sm font-bold text-[var(--foreground-muted)] hover:text-white"
+        className="inline-flex items-center gap-2 text-sm font-bold text-foreground-muted hover:text-accent"
       >
         <ChevronLeft className="h-4 w-4" />
         {labels.accountBackToProfile}
       </Link>
 
       <header className="space-y-2">
-        <p className="text-xs font-bold uppercase tracking-widest text-[var(--gold)]">
+        <p className="text-xs font-bold uppercase tracking-widest text-gold">
           {labels.accountSettingsTitle}
         </p>
-        <h1 className="text-2xl font-black text-white">{labels.notificationsPageTitle}</h1>
+        <h1 className="text-2xl font-black text-foreground">{labels.notificationsPageTitle}</h1>
         <p className="text-sm text-[var(--foreground-muted)]">
           {labels.notificationsPageSubtitle}
         </p>
