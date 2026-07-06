@@ -2,13 +2,22 @@
 
 Kifpadel **recommande** la création de compte via **Google OAuth**, mais accepte aussi l’inscription **email / mot de passe**.
 
+## Flux OAuth (gratuit, domaine Kifpadel)
+
+L’app utilise un **OAuth Google direct** (sans passer par `*.supabase.co` dans l’écran Google) :
+
+1. `www.kifpadel.tn` → Google (`Continuer avec Google`)
+2. Google → `https://www.kifpadel.tn/api/oauth/google/callback`
+3. Kifpadel échange le code, appelle `signInWithIdToken` Supabase, puis redirige vers onboarding / `next`
+
+L’utilisateur voit **`www.kifpadel.tn`** sur l’écran Google (pas l’URL Supabase).
+
 ## Désactiver Google (temporaire)
 
-1. Supabase → **Providers → Google** : désactiver le toggle.
-2. Vercel : `NEXT_PUBLIC_GOOGLE_AUTH_ENABLED=false` (ou ne pas définir la variable).
-3. Les pages connexion / inscription n’affichent plus le bouton Google — **e-mail + mot de passe** uniquement.
+1. Vercel : `NEXT_PUBLIC_GOOGLE_AUTH_ENABLED=false` (ou ne pas définir la variable).
+2. Les pages connexion / inscription n’affichent plus le bouton Google — **e-mail + mot de passe** uniquement.
 
-Pour réactiver plus tard : configurer Client ID/Secret, activer le provider Supabase, puis `NEXT_PUBLIC_GOOGLE_AUTH_ENABLED=true`.
+Pour réactiver : variables ci-dessous + `NEXT_PUBLIC_GOOGLE_AUTH_ENABLED=true`.
 
 ## Côté produit
 
@@ -19,33 +28,47 @@ Pour réactiver plus tard : configurer Client ID/Secret, activer le provider Sup
 
 ## Activer en production (Vercel)
 
-1. Vercel → **Environment Variables** : `NEXT_PUBLIC_GOOGLE_AUTH_ENABLED=true` (Production + Preview).
-2. Redéployer le projet après modification de la variable (un push sur `main` suffit).
-3. Vérifier que le bouton **Continuer avec Google** apparaît sur `/fr/auth/sign-in` et `/fr/auth/sign-up`.
+1. **Environment Variables** (Production + Preview) :
+   - `NEXT_PUBLIC_GOOGLE_AUTH_ENABLED=true`
+   - `GOOGLE_OAUTH_CLIENT_ID` = Client ID Google (même que Supabase → Providers → Google)
+   - `GOOGLE_OAUTH_CLIENT_SECRET` = Client Secret Google (même valeur)
+   - `NEXT_PUBLIC_SITE_URL=https://www.kifpadel.tn`
+2. Redéployer après modification des variables.
+3. Vérifier le bouton **Continuer avec Google** sur `/fr/auth/sign-in` et `/fr/auth/sign-up`.
+
+## Google Cloud Console
+
+1. [Google Cloud Console](https://console.cloud.google.com/) → **APIs & Services** → **Credentials** → client OAuth **Web**.
+2. **Authorized redirect URIs** — ajouter **exactement** :
+   - `https://www.kifpadel.tn/api/oauth/google/callback`
+   - `http://localhost:3000/api/oauth/google/callback` (dev local)
+3. **OAuth consent screen** : nom de l’app **Kifpadel**, logo, domaine `kifpadel.tn`.
+
+L’ancienne URI Supabase (`https://<project>.supabase.co/auth/v1/callback`) n’est **plus nécessaire** pour Google si vous utilisez uniquement ce flux direct.
 
 ## Configuration Supabase
 
-1. Dashboard → **Authentication** → **Providers** → activer **Google**.
-2. Créer des identifiants OAuth dans [Google Cloud Console](https://console.cloud.google.com/).
-3. **URL Configuration** → **Redirect URLs** (ajouter) :
-   - `https://www.kifpadel.tn/**` (recommandé — couvre callback + query)
-   - ou exactement :
-     - `https://www.kifpadel.tn/fr/auth/callback`
-     - `https://www.kifpadel.tn/en/auth/callback`
-4. **Site URL** Supabase : `https://www.kifpadel.tn`
-5. Vercel : `NEXT_PUBLIC_SITE_URL=https://www.kifpadel.tn`
-6. Google Cloud Console → **Authorized redirect URIs** : l’URL callback Supabase
-   (`https://cevnlahwxyikrplufzst.supabase.co/auth/v1/callback`).
+1. **Authentication → Providers → Google** : activé avec le **même** Client ID / Secret.
+2. **URL Configuration → Redirect URLs** : `https://www.kifpadel.tn/**`
+3. **Site URL** : `https://www.kifpadel.tn`
 
-### Erreur 400 sur `/auth/v1/authorize?provider=google`
+`signInWithIdToken` valide le JWT Google côté Supabase — le provider Google doit rester activé.
 
-Vérifier dans Supabase Dashboard :
+### Erreur 400 `redirect_uri_mismatch` (Google)
 
-1. **Authentication → Providers → Google** : activé + Client ID / Secret Google valides
-2. **Authentication → URL Configuration → Redirect URLs** : `https://www.kifpadel.tn/**` présent
-3. **Site URL** = `https://www.kifpadel.tn` (pas l’apex sans www)
+L’URI de redirection Google doit être celle de Kifpadel, pas Supabase :
 
-L’app envoie `redirect_to` sans paramètres (`/fr/auth/callback`) ; la cible `next` est stockée en cookie.
+`https://www.kifpadel.tn/api/oauth/google/callback`
+
+### Erreur `auth_config_error` au clic Google
+
+Vérifier sur Vercel : `GOOGLE_OAUTH_CLIENT_ID`, `GOOGLE_OAUTH_CLIENT_SECRET`, `NEXT_PUBLIC_GOOGLE_AUTH_ENABLED=true`.
+
+### Erreur `callback_failed` après Google
+
+1. Client ID / Secret identiques dans Vercel et Supabase → Providers → Google
+2. Provider Google activé dans Supabase
+3. Logs Vercel : `[google/callback] signInWithIdToken`
 
 ## Combinaison avec WhatsApp OTP
 
