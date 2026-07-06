@@ -66,6 +66,14 @@ export function playerCategoryFullLabel(raw: string | null | undefined): string 
   return `${cat.label} · ${cat.description}`;
 }
 
+/** ELO sport initial aligné sur `sport_rating_for_category()` en base. */
+export function initialSportRatingForCategory(
+  raw: string | null | undefined,
+): number {
+  const id = normalizePlayerCategoryId(raw);
+  return CATEGORY_RATING_FLOORS[id] > 0 ? CATEGORY_RATING_FLOORS[id] : 1100;
+}
+
 export function categoryFromRating(rating: number): PlayerCategoryId {
   if (rating >= CATEGORY_RATING_FLOORS.p1000) return "p1000";
   if (rating >= CATEGORY_RATING_FLOORS.p500) return "p500";

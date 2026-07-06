@@ -48,17 +48,19 @@ import { fetchPendingDebtsForPlayer } from "@/modules/club-debts/repository";
 import { fetchKifWalletSummary } from "@/modules/wallet/repository";
 import { buildPwaInstallLabels } from "@/lib/pwa/labels";
 import { PwaInstallPanel } from "@/components/features/pwa/pwa-install-panel";
+import { FederationLicensePanel } from "@/components/features/players/federation-license-panel";
+import { mapFederationLicenseRow } from "@/modules/federation-license/service";
 
 type ProfilePageProps = {
   params: Promise<{ locale: string }>;
-  searchParams: Promise<{ verified?: string }>;
+  searchParams: Promise<{ verified?: string; licenseSubmitted?: string; licenseError?: string }>;
 };
 
 export const dynamic = "force-dynamic";
 
 export default async function ProfilePage({ params, searchParams }: ProfilePageProps) {
   const { locale } = await params;
-  const { verified } = await searchParams;
+  const { verified, licenseSubmitted, licenseError } = await searchParams;
   if (!isLocale(locale)) notFound();
   const dictionary = await getDictionary(locale);
   const labels = dictionary.player;
@@ -80,10 +82,13 @@ export default async function ProfilePage({ params, searchParams }: ProfilePageP
 
   const { data: phoneRow } = await supabase
     .from("profiles")
-    .select("phone_verified_at")
+    .select(
+      "phone_verified_at, federation_license_number, federation_license_category, federation_license_status, federation_license_submitted_at, federation_license_verified_at, federation_license_rejection_reason, league",
+    )
     .eq("id", user.id)
     .maybeSingle();
   const phoneVerified = Boolean(phoneRow?.phone_verified_at);
+  const federationLicense = mapFederationLicenseRow(phoneRow ?? {});
 
   const [topRivals, bookings, recentTournaments, managedClub, superAdminActor, sponsors, ratingEvents, matchStats, pendingDebts, walletSummary] =
     await Promise.all([
@@ -234,6 +239,32 @@ export default async function ProfilePage({ params, searchParams }: ProfilePageP
         <LeagueProgress 
           sportRating={profile.sport_rating} 
           currentLeague={profile.league} 
+        />
+      </Card>
+
+      <Card className="p-6 bg-[var(--surface)] border-[var(--border)]">
+        <FederationLicensePanel
+          locale={locale}
+          license={federationLicense}
+          defaultCategory={profile.leagueCategory ?? phoneRow?.league ?? "p100"}
+          licenseSubmitted={licenseSubmitted === "1"}
+          licenseError={licenseError ?? null}
+          labels={{
+            title: labels.federationLicenseTitle,
+            subtitle: labels.federationLicenseSubtitle,
+            verifiedBadge: labels.federationLicenseVerifiedBadge,
+            pendingBadge: labels.federationLicensePendingBadge,
+            rejectedBadge: labels.federationLicenseRejectedBadge,
+            numberLabel: labels.federationLicenseNumberLabel,
+            categoryLabel: labels.federationLicenseCategoryLabel,
+            numberPlaceholder: labels.federationLicenseNumberPlaceholder,
+            submitCta: labels.federationLicenseSubmitCta,
+            submitting: labels.federationLicenseSubmitting,
+            pendingHint: labels.federationLicensePendingHint,
+            verifiedHint: labels.federationLicenseVerifiedHint,
+            rejectedHint: labels.federationLicenseRejectedHint,
+            resubmitHint: labels.federationLicenseResubmitHint,
+          }}
         />
       </Card>
 

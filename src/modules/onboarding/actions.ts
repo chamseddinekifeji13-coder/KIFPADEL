@@ -1,9 +1,10 @@
 "use server";
 
 import { redirect } from "next/navigation";
-import { normalizePlayerCategoryId } from "@/domain/rules/player-category";
+import { normalizePlayerCategoryId, initialSportRatingForCategory } from "@/domain/rules/player-category";
 import { createSupabaseAdminClient } from "@/lib/supabase/admin";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
+import { submitFederationLicense } from "@/modules/federation-license/service";
 
 export async function completeOnboardingAction(formData: FormData) {
   const locale = String(formData.get("locale") ?? "fr");
@@ -12,6 +13,8 @@ export async function completeOnboardingAction(formData: FormData) {
   const phone = String(formData.get("phone") ?? "").trim();
   const rawLevel = String(formData.get("level") ?? "p25");
   const rawGender = String(formData.get("gender") ?? "").trim();
+  const federationLicenseNumber = String(formData.get("federationLicenseNumber") ?? "").trim();
+  const hasFederationLicense = String(formData.get("hasFederationLicense") ?? "") === "1";
   const gender =
     rawGender === "male" || rawGender === "female" ? rawGender : null;
 
@@ -50,6 +53,7 @@ export async function completeOnboardingAction(formData: FormData) {
   trustScore += levelBonuses[normalizedLevel] || 0;
 
   const league = normalizePlayerCategoryId(normalizedLevel);
+  const sportRating = initialSportRatingForCategory(league);
 
   if (!displayName) {
     redirect(`/${locale}/onboarding?error=missing_name`);
@@ -60,6 +64,7 @@ export async function completeOnboardingAction(formData: FormData) {
     city,
     phone,
     league,
+    sport_rating: sportRating,
     trust_score: trustScore,
     verification_level: phoneVerified ? 2 : 1,
     gender,
@@ -70,6 +75,7 @@ export async function completeOnboardingAction(formData: FormData) {
     city,
     phone,
     league,
+    sport_rating: sportRating,
     trust_score: trustScore,
     gender,
   };
@@ -131,6 +137,18 @@ export async function completeOnboardingAction(formData: FormData) {
     if (insertError) {
       console.error("Onboarding insert error:", insertError);
       redirect(`/${locale}/onboarding?error=update_failed`);
+    }
+  }
+
+  if (hasFederationLicense && federationLicenseNumber.length >= 4) {
+    const licenseResult = await submitFederationLicense(
+      user.id,
+      federationLicenseNumber,
+      league,
+    );
+    if (!licenseResult.ok) {
+      console.error("Onboarding federation license error:", licenseResult.code, licenseResult.error);
+      redirect(`/${locale}/onboarding?error=license_submit_failed`);
     }
   }
 

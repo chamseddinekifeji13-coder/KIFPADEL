@@ -114,6 +114,10 @@ export type AdminPlayerRow = {
   suspension_reason: string | null;
   global_role: string | null;
   created_at: string | null;
+  federation_license_number: string | null;
+  federation_license_category: string | null;
+  federation_license_status: string | null;
+  federation_license_submitted_at: string | null;
 };
 
 export async function fetchAdminPlayersList(params: {
@@ -129,7 +133,7 @@ export async function fetchAdminPlayersList(params: {
     let qb = supabase
       .from("profiles")
       .select(
-        "id,display_name,email,phone,main_club_id,league,sport_rating,trust_score,reliability_status,suspended_at,suspension_reason,global_role,created_at",
+        "id,display_name,email,phone,main_club_id,league,sport_rating,trust_score,reliability_status,suspended_at,suspension_reason,global_role,created_at,federation_license_number,federation_license_category,federation_license_status,federation_license_submitted_at",
       )
       .order("created_at", { ascending: false })
       .limit(limit);

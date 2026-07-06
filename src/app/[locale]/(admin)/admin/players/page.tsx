@@ -16,7 +16,11 @@ import {
   adminReactivatePlayerAction,
   adminSuspendPlayerAction,
 } from "@/modules/admin/actions/moderation";
-import { playerCategoryFullLabel } from "@/domain/rules/player-category";
+import {
+  adminApproveFederationLicenseAction,
+  adminRejectFederationLicenseAction,
+} from "@/modules/admin/actions/federation-license";
+import { playerCategoryFullLabel, PLAYER_CATEGORIES } from "@/domain/rules/player-category";
 import { fetchAdminPlayersList } from "@/modules/admin/repository";
 
 type AdminPlayersPageProps = {
@@ -37,6 +41,12 @@ export default async function AdminPlayersPage({ params, searchParams }: AdminPl
 
   const { q } = await searchParams;
   const players = await fetchAdminPlayersList({ search: q ?? null, limit: 80 });
+  const sortedPlayers = [...players].sort((a, b) => {
+    const aPending = a.federation_license_status === "pending" ? 1 : 0;
+    const bPending = b.federation_license_status === "pending" ? 1 : 0;
+    return bPending - aPending;
+  });
+  const pendingLicenseCount = players.filter((p) => p.federation_license_status === "pending").length;
 
   return (
     <div className="space-y-6">
@@ -64,12 +74,21 @@ export default async function AdminPlayersPage({ params, searchParams }: AdminPl
             Rechercher
           </button>
         </form>
+
+        {pendingLicenseCount > 0 ? (
+          <p className="text-sm font-medium text-amber-800 bg-amber-50 border border-amber-100 rounded-lg px-4 py-2">
+            {pendingLicenseCount} licence{pendingLicenseCount > 1 ? "s" : ""} fédérale
+            {pendingLicenseCount > 1 ? "s" : ""} en attente de validation.
+          </p>
+        ) : null}
       </header>
 
       <div className="grid gap-4">
-        {players.map((p) => {
+        {sortedPlayers.map((p) => {
           const suspended = Boolean(p.suspended_at);
           const isSuperAdmin = String(p.global_role ?? "").toLowerCase() === "super_admin";
+          const licensePending = p.federation_license_status === "pending";
+          const licenseVerified = p.federation_license_status === "verified";
 
           return (
             <article key={p.id} className={adminCardClassName}>
@@ -86,6 +105,12 @@ export default async function AdminPlayersPage({ params, searchParams }: AdminPl
                     )}
                     {isSuperAdmin ? (
                       <Badge variant="secondary" className="bg-amber-100 text-amber-900">Super admin</Badge>
+                    ) : null}
+                    {licensePending ? (
+                      <Badge className="bg-amber-100 text-amber-900 hover:bg-amber-100">Licence en attente</Badge>
+                    ) : null}
+                    {licenseVerified ? (
+                      <Badge className="bg-sky-100 text-sky-900 hover:bg-sky-100">Licence validée</Badge>
                     ) : null}
                   </div>
 
@@ -116,6 +141,18 @@ export default async function AdminPlayersPage({ params, searchParams }: AdminPl
                       <dt className="text-[10px] font-bold uppercase tracking-wider text-slate-400">Fiabilité</dt>
                       <dd className="text-slate-800">{p.reliability_status ?? "—"}</dd>
                     </div>
+                    {p.federation_license_number ? (
+                      <div className="sm:col-span-2">
+                        <dt className="text-[10px] font-bold uppercase tracking-wider text-slate-400">Licence fédérale</dt>
+                        <dd className="text-slate-800">
+                          {p.federation_license_number}
+                          {p.federation_license_category
+                            ? ` · ${playerCategoryFullLabel(p.federation_license_category)}`
+                            : ""}
+                          {p.federation_license_status ? ` · ${p.federation_license_status}` : ""}
+                        </dd>
+                      </div>
+                    ) : null}
                   </dl>
 
                   {p.suspension_reason ? (
@@ -126,6 +163,54 @@ export default async function AdminPlayersPage({ params, searchParams }: AdminPl
                 </div>
 
                 <div className="flex flex-col gap-3 w-full lg:w-[300px] shrink-0 border-t lg:border-t-0 lg:border-l border-slate-100 pt-4 lg:pt-0 lg:pl-5">
+                  {licensePending ? (
+                    <div className="space-y-3 pb-3 border-b border-slate-100">
+                      <p className="text-[10px] font-bold uppercase tracking-wider text-amber-700">
+                        Valider la licence
+                      </p>
+                      <form action={adminApproveFederationLicenseAction} className="space-y-2">
+                        <input type="hidden" name="locale" value={locale} />
+                        <input type="hidden" name="player_id" value={p.id} />
+                        <label className="text-[10px] font-bold uppercase tracking-wider text-slate-500">
+                          Catégorie confirmée
+                        </label>
+                        <select
+                          name="category"
+                          defaultValue={p.federation_license_category ?? "p100"}
+                          className={adminInputClassName}
+                        >
+                          {PLAYER_CATEGORIES.map((c) => (
+                            <option key={c.id} value={c.id}>
+                              {c.label} · {c.description}
+                            </option>
+                          ))}
+                        </select>
+                        <button
+                          type="submit"
+                          className="w-full h-10 rounded-lg bg-emerald-600 text-white text-sm font-bold hover:bg-emerald-700"
+                        >
+                          Valider la licence
+                        </button>
+                      </form>
+                      <form action={adminRejectFederationLicenseAction} className="space-y-2">
+                        <input type="hidden" name="locale" value={locale} />
+                        <input type="hidden" name="player_id" value={p.id} />
+                        <textarea
+                          name="reason"
+                          required
+                          placeholder="Motif du refus"
+                          className={adminTextareaClassName}
+                        />
+                        <button
+                          type="submit"
+                          className="w-full h-10 rounded-lg bg-amber-600 text-white text-sm font-bold hover:bg-amber-700"
+                        >
+                          Refuser
+                        </button>
+                      </form>
+                    </div>
+                  ) : null}
+
                   {!suspended ? (
                     <form action={adminSuspendPlayerAction} className="space-y-2">
                       <input type="hidden" name="locale" value={locale} />
@@ -180,7 +265,7 @@ export default async function AdminPlayersPage({ params, searchParams }: AdminPl
         })}
       </div>
 
-      {players.length === 0 ? (
+      {sortedPlayers.length === 0 ? (
         <p className="text-sm text-slate-500 text-center py-8">Aucun joueur trouvé.</p>
       ) : null}
 

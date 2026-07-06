@@ -28,6 +28,8 @@ const ONBOARDING_ERROR_MESSAGES: Record<string, string> = {
   missing_name: "Indique un nom d'affichage (au moins 2 caractères).",
   phone_not_verified:
     "Confirme ton numéro de téléphone avant de terminer l'onboarding.",
+  license_submit_failed:
+    "Impossible d'enregistrer ta licence. Vérifie le numéro ou réessaie depuis ton profil.",
 };
 
 type OnboardingWizardProps = {
@@ -81,6 +83,8 @@ export function OnboardingWizard({
     ? (ONBOARDING_ERROR_MESSAGES[initialUrlError] ?? decodeURIComponent(initialUrlError))
     : null;
   const [level, setLevel] = useState("");
+  const [hasFederationLicense, setHasFederationLicense] = useState(false);
+  const [federationLicenseNumber, setFederationLicenseNumber] = useState("");
   const [gender, setGender] = useState<"" | "male" | "female">(
     initialGender === "male" || initialGender === "female" ? initialGender : "",
   );
@@ -93,7 +97,11 @@ export function OnboardingWizard({
     switch (step) {
       case "profile": return displayName.length >= 2 && city.length > 0 && (gender === "male" || gender === "female");
       case "phone": return phoneVerified;
-      case "level": return level.length > 0;
+      case "level":
+        return (
+          level.length > 0 &&
+          (!hasFederationLicense || federationLicenseNumber.trim().length >= 4)
+        );
       case "trust": return true;
       default: return false;
     }
@@ -126,6 +134,10 @@ export function OnboardingWizard({
     }
     formData.append("level", level);
     formData.append("gender", gender);
+    if (hasFederationLicense) {
+      formData.append("hasFederationLicense", "1");
+      formData.append("federationLicenseNumber", federationLicenseNumber.trim());
+    }
     
     // We don't catch here because redirect() throws a special error that Next.js needs to catch
     try {
@@ -210,6 +222,10 @@ export function OnboardingWizard({
             level={level}
             setLevel={setLevel}
             levels={LEVELS}
+            hasFederationLicense={hasFederationLicense}
+            setHasFederationLicense={setHasFederationLicense}
+            federationLicenseNumber={federationLicenseNumber}
+            setFederationLicenseNumber={setFederationLicenseNumber}
           />
         )}
 
@@ -380,10 +396,18 @@ function LevelStep({
   level,
   setLevel,
   levels,
+  hasFederationLicense,
+  setHasFederationLicense,
+  federationLicenseNumber,
+  setFederationLicenseNumber,
 }: {
   level: string;
   setLevel: (v: string) => void;
   levels: { id: string; label: string; description: string }[];
+  hasFederationLicense: boolean;
+  setHasFederationLicense: (v: boolean) => void;
+  federationLicenseNumber: string;
+  setFederationLicenseNumber: (v: string) => void;
 }) {
   return (
     <div className="space-y-6">
@@ -401,6 +425,7 @@ function LevelStep({
         {levels.map((l) => (
           <button
             key={l.id}
+            type="button"
             onClick={() => setLevel(l.id)}
             className={cn(
               "w-full p-4 rounded-xl text-left transition-all",
@@ -415,6 +440,39 @@ function LevelStep({
             <p className="text-xs text-[var(--foreground-muted)] mt-0.5">{l.description}</p>
           </button>
         ))}
+      </div>
+
+      <div className="rounded-xl border border-[var(--border)] bg-[var(--background)] p-4 space-y-3">
+        <label className="flex items-start gap-3 cursor-pointer">
+          <input
+            type="checkbox"
+            checked={hasFederationLicense}
+            onChange={(e) => setHasFederationLicense(e.target.checked)}
+            className="mt-1 h-4 w-4 rounded border-[var(--border)]"
+          />
+          <span>
+            <span className="text-sm font-bold text-white block">J&apos;ai une licence fédérale</span>
+            <span className="text-xs text-[var(--foreground-muted)]">
+              Indique ton numéro de licence — un admin validera ton classement officiel.
+            </span>
+          </span>
+        </label>
+
+        {hasFederationLicense ? (
+          <div className="space-y-2 pl-7">
+            <label className="text-xs font-bold uppercase tracking-wider text-[var(--foreground-muted)]">
+              Numéro de licence
+            </label>
+            <input
+              type="text"
+              value={federationLicenseNumber}
+              onChange={(e) => setFederationLicenseNumber(e.target.value)}
+              placeholder="Ex. 12345678"
+              className="w-full h-11 px-4 rounded-xl bg-[var(--surface)] border border-[var(--border)] text-white"
+              minLength={4}
+            />
+          </div>
+        ) : null}
       </div>
     </div>
   );
