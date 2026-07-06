@@ -61,14 +61,14 @@ export function ClubShell({ children, locale, clubName, navLabels, uiLabels }: C
         {/* Logo / Club Header */}
         <div className="p-6 border-b border-[var(--border)]">
           <div className="flex items-center gap-3">
-            <div className="h-10 w-10 rounded-xl bg-[var(--gold)] flex items-center justify-center">
-              <Building2 className="h-5 w-5 text-black" />
+            <div className="h-10 w-10 rounded-xl bg-gold flex items-center justify-center">
+              <Building2 className="h-5 w-5 text-foreground" />
             </div>
             <div>
               <p className="text-[10px] uppercase tracking-widest text-[var(--foreground-muted)] font-medium">
                 {uiLabels.managerLabel}
               </p>
-              <p className="text-sm font-bold text-white truncate">{clubName}</p>
+              <p className="text-sm font-bold text-foreground truncate">{clubName}</p>
             </div>
           </div>
         </div>
@@ -88,7 +88,7 @@ export function ClubShell({ children, locale, clubName, navLabels, uiLabels }: C
                   "flex items-center gap-3 px-4 py-3 rounded-xl transition-all text-sm font-medium",
                   active
                     ? "bg-[var(--gold)]/10 text-[var(--gold)] border border-[var(--gold)]/20"
-                    : "text-[var(--foreground-muted)] hover:text-white hover:bg-[var(--surface-elevated)]",
+                    : "text-[var(--foreground-muted)] hover:text-foreground hover:bg-[var(--surface-elevated)]",
                   isIncidents && !active && "text-[var(--warning)]"
                 )}
               >
@@ -108,7 +108,7 @@ export function ClubShell({ children, locale, clubName, navLabels, uiLabels }: C
         <div className="p-4 border-t border-[var(--border)]">
           <Link
             href={`/${locale}`}
-            className="flex items-center gap-3 px-4 py-3 rounded-xl text-[var(--foreground-muted)] hover:text-white hover:bg-[var(--surface-elevated)] transition-all text-sm font-medium"
+            className="flex items-center gap-3 px-4 py-3 rounded-xl text-[var(--foreground-muted)] hover:text-foreground hover:bg-[var(--surface-elevated)] transition-all text-sm font-medium"
           >
             <LogOut className="h-5 w-5" />
             {uiLabels.backToApp}
@@ -121,13 +121,13 @@ export function ClubShell({ children, locale, clubName, navLabels, uiLabels }: C
         <div className="flex items-center justify-between p-4">
           <div className="flex items-center gap-3">
             <div className="h-8 w-8 rounded-lg bg-[var(--gold)] flex items-center justify-center">
-              <Building2 className="h-4 w-4 text-black" />
+              <Building2 className="h-4 w-4 text-white" />
             </div>
             <div>
               <p className="text-[9px] uppercase tracking-widest text-[var(--foreground-muted)] font-medium">
                 {uiLabels.mobileClubLabel}
               </p>
-              <p className="text-sm font-bold text-white">{clubName}</p>
+              <p className="text-sm font-bold text-foreground">{clubName}</p>
             </div>
           </div>
         </div>

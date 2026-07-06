@@ -94,7 +94,7 @@ export function PwaInstallPanel({ labels, variant = "card", className }: Props) 
       onClick={onInstallClick}
       disabled={pending}
       className={cn(
-        "tap-target inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-[var(--gold)] px-4 py-3 text-sm font-bold text-black transition-opacity touch-manipulation disabled:opacity-60",
+        "tap-target inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-[var(--gold)] px-4 py-3 text-sm font-bold text-white transition-opacity touch-manipulation disabled:opacity-60",
         variant === "compact" && "min-h-11 rounded-2xl text-xs font-black uppercase tracking-widest",
       )}
     >
@@ -117,7 +117,7 @@ export function PwaInstallPanel({ labels, variant = "card", className }: Props) 
               <Smartphone className="h-5 w-5" aria-hidden />
             </div>
             <div className="min-w-0 space-y-1">
-              <h3 className="text-sm font-bold text-white">{labels.installAppTitle}</h3>
+              <h3 className="text-sm font-bold text-foreground">{labels.installAppTitle}</h3>
               <p className="text-xs text-[var(--foreground-muted)]">{labels.installAppSubtitle}</p>
             </div>
           </div>
@@ -145,7 +145,7 @@ export function PwaInstallPanel({ labels, variant = "card", className }: Props) 
         <button
           type="button"
           onClick={() => setIosGuideOpen(false)}
-          className="tap-target mt-6 w-full min-h-11 rounded-xl border border-white/15 bg-white/5 text-sm font-bold text-white touch-manipulation"
+          className="tap-target mt-6 w-full min-h-11 rounded-xl border border-white/15 bg-slate-100 text-sm font-bold text-foreground touch-manipulation"
         >
           {labels.installAppClose}
         </button>
@@ -160,7 +160,7 @@ export function PwaInstallPanel({ labels, variant = "card", className }: Props) 
         <button
           type="button"
           onClick={() => setAndroidGuideOpen(false)}
-          className="tap-target mt-6 w-full min-h-11 rounded-xl border border-white/15 bg-white/5 text-sm font-bold text-white touch-manipulation"
+          className="tap-target mt-6 w-full min-h-11 rounded-xl border border-white/15 bg-slate-100 text-sm font-bold text-foreground touch-manipulation"
         >
           {labels.installAppClose}
         </button>

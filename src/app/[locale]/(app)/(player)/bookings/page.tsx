@@ -78,7 +78,7 @@ export default async function PlayerBookingsPage({ params, searchParams }: PageP
           <div className="flex gap-2">
             <Link
               href={`/${locale}/book`}
-              className="inline-flex h-10 items-center rounded-xl bg-[var(--gold)] px-3 text-xs font-bold text-black hover:bg-[var(--gold-dark)]"
+              className="inline-flex h-10 items-center rounded-xl bg-[var(--gold)] px-3 text-xs font-bold text-white hover:bg-[var(--gold-dark)]"
             >
               {labels.bookCourtCta}
             </Link>
@@ -140,7 +140,7 @@ export default async function PlayerBookingsPage({ params, searchParams }: PageP
                 {showInviteCta ? (
                   <Link
                     href={bookingInvitesPath(locale, String(booking.id))}
-                    className="mt-3 inline-flex min-h-[40px] w-full items-center justify-center rounded-xl bg-[var(--gold)] text-[10px] font-black uppercase tracking-widest text-black"
+                    className="mt-3 inline-flex min-h-[40px] w-full items-center justify-center rounded-xl bg-[var(--gold)] text-[10px] font-black uppercase tracking-widest text-white"
                   >
                     {labels.bookingInvitePartnersCta}
                   </Link>

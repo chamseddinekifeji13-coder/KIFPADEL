@@ -273,7 +273,7 @@ export function SignUpWizard({
                     "tap-target min-h-12 rounded-2xl border-2 px-4 text-sm font-bold transition-colors touch-manipulation",
                     gender === value
                       ? "border-[var(--gold)] bg-[var(--gold)]/15 text-[var(--gold)]"
-                      : "border-[var(--border)] bg-[var(--surface-elevated)] text-white hover:border-[var(--gold)]/40",
+                      : "border-[var(--border)] bg-[var(--surface-elevated)] text-foreground hover:border-[var(--gold)]/40",
                   )}
                 >
                   {value === "male" ? labels.genderMale : labels.genderFemale}
@@ -325,7 +325,7 @@ export function SignUpWizard({
               type="button"
               onClick={() => goToStep(1)}
               disabled={pending}
-              className="tap-target inline-flex min-h-12 flex-1 items-center justify-center gap-2 rounded-2xl border border-[var(--border)] text-sm font-bold text-white touch-manipulation"
+              className="tap-target inline-flex min-h-12 flex-1 items-center justify-center gap-2 rounded-2xl border border-[var(--border)] text-sm font-bold text-foreground touch-manipulation"
             >
               <ChevronLeft className="h-4 w-4" aria-hidden />
               {labels.signUpBackCta}

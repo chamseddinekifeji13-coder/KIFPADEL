@@ -234,7 +234,7 @@ export function OnboardingWizard({
           <button
             onClick={handleComplete}
             disabled={loading}
-            className="flex-1 h-12 rounded-xl bg-[var(--gold)] text-black font-bold text-sm hover:bg-[var(--gold-dark)] transition-colors flex items-center justify-center gap-2 disabled:opacity-50"
+            className="flex-1 h-12 rounded-xl bg-[var(--gold)] text-white font-bold text-sm hover:bg-[var(--gold-dark)] transition-colors flex items-center justify-center gap-2 disabled:opacity-50"
           >
             {loading ? "Création..." : (
               <>
@@ -247,7 +247,7 @@ export function OnboardingWizard({
           <button
             onClick={handleNext}
             disabled={!canContinue()}
-            className="flex-1 h-12 rounded-xl bg-[var(--gold)] text-black font-bold text-sm hover:bg-[var(--gold-dark)] transition-colors flex items-center justify-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed"
+            className="flex-1 h-12 rounded-xl bg-[var(--gold)] text-white font-bold text-sm hover:bg-[var(--gold-dark)] transition-colors flex items-center justify-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed"
           >
             Continuer
             <ChevronRight className="h-4 w-4" />
@@ -326,7 +326,7 @@ function ProfileStep({
               className={cn(
                 "h-11 rounded-xl text-sm font-bold transition-all",
                 gender === "male"
-                  ? "bg-[var(--gold)] text-black"
+                  ? "bg-[var(--gold)] text-white"
                   : "bg-[var(--background)] border border-[var(--border)] text-[var(--foreground-muted)] hover:border-[var(--gold)]/40",
               )}
             >
@@ -338,7 +338,7 @@ function ProfileStep({
               className={cn(
                 "h-11 rounded-xl text-sm font-bold transition-all",
                 gender === "female"
-                  ? "bg-[var(--gold)] text-black"
+                  ? "bg-[var(--gold)] text-white"
                   : "bg-[var(--background)] border border-[var(--border)] text-[var(--foreground-muted)] hover:border-[var(--gold)]/40",
               )}
             >
@@ -360,7 +360,7 @@ function ProfileStep({
                 className={cn(
                   "h-10 px-4 rounded-xl text-sm font-medium transition-all flex items-center justify-center gap-2",
                   city === c
-                    ? "bg-[var(--gold)] text-black"
+                    ? "bg-[var(--gold)] text-white"
                     : "bg-[var(--background)] border border-[var(--border)] text-[var(--foreground-muted)] hover:text-white hover:border-[var(--gold)]/30"
                 )}
               >

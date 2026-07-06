@@ -25,12 +25,12 @@ export function SectionTitle({
   return (
     <div className={cn("flex items-center gap-3", className)}>
       {icon && (
-        <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-gold/10 text-gold shadow-sm ring-1 ring-gold/20">
+        <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-ball-muted text-ball-dark shadow-sm ring-1 ring-ball/30">
           {icon}
         </div>
       )}
       <div className="space-y-0.5">
-        <Heading className={cn("text-sm font-black uppercase tracking-[0.15em] text-white", titleClassName)}>
+        <Heading className={cn("text-sm font-black uppercase tracking-[0.15em] text-foreground", titleClassName)}>
           {title}
         </Heading>
         {subtitle && (

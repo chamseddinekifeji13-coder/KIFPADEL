@@ -31,7 +31,7 @@ export default function Error({
         <button
           type="button"
           onClick={() => reset()}
-          className="inline-flex items-center rounded-xl bg-[var(--gold)] px-5 py-2.5 text-sm font-bold text-black transition-colors hover:bg-[var(--gold-dark)]"
+          className="inline-flex items-center rounded-xl bg-[var(--gold)] px-5 py-2.5 text-sm font-bold text-white transition-colors hover:bg-[var(--gold-dark)]"
         >
           Réessayer
         </button>

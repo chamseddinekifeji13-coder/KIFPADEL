@@ -148,7 +148,7 @@ export function ResetPasswordForm({ locale }: ResetPasswordFormProps) {
       <button
         type="submit"
         disabled={loading}
-        className="h-11 w-full rounded-xl bg-[var(--gold)] text-sm font-bold text-black transition-colors hover:bg-[var(--gold-dark)] disabled:opacity-60"
+        className="h-11 w-full rounded-xl bg-[var(--gold)] text-sm font-bold text-white transition-colors hover:bg-[var(--gold-dark)] disabled:opacity-60"
       >
         {loading
           ? locale === "en" ? "Updating..." : "Mise à jour..."

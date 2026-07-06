@@ -179,10 +179,10 @@ export function MatchChatPanel({
   const dateLocale = locale === "en" ? "en-GB" : "fr-FR";
 
   return (
-    <section className="rounded-2xl border border-white/10 bg-surface-elevated overflow-hidden">
-      <div className="flex items-center gap-2 border-b border-white/10 px-4 py-3">
+    <section className="rounded-2xl border border-border bg-surface-elevated overflow-hidden">
+      <div className="flex items-center gap-2 border-b border-border px-4 py-3">
         <MessageCircle className="h-4 w-4 text-[var(--gold)]" />
-        <h2 className="text-sm font-bold text-white">{labels.title}</h2>
+        <h2 className="text-sm font-bold text-foreground">{labels.title}</h2>
       </div>
 
       <div
@@ -212,7 +212,7 @@ export function MatchChatPanel({
                     "max-w-[85%] rounded-2xl px-3 py-2 text-sm whitespace-pre-wrap break-words",
                     isMine
                       ? "bg-[var(--gold)]/20 text-white rounded-br-md"
-                      : "bg-white/10 text-white/90 rounded-bl-md",
+                      : "bg-slate-100 text-white/90 rounded-bl-md",
                   )}
                 >
                   {message.body}
@@ -223,7 +223,7 @@ export function MatchChatPanel({
         )}
       </div>
 
-      <div className="border-t border-white/10 p-3 space-y-2">
+      <div className="border-t border-border p-3 space-y-2">
         {error ? <p className="text-xs text-rose-400">{error}</p> : null}
         {readOnly ? (
           <p className="text-xs text-white/50 text-center py-1">{labels.readOnlyHint}</p>
@@ -241,7 +241,7 @@ export function MatchChatPanel({
                 void onSend();
               }
             }}
-            className="flex-1 h-11 rounded-xl border border-white/10 bg-black/20 px-3 text-base md:text-sm text-white placeholder:text-white/40 focus:outline-none focus:border-[var(--gold)]/50 touch-manipulation"
+            className="flex-1 h-11 rounded-xl border border-border bg-black/20 px-3 text-base md:text-sm text-white placeholder:text-white/40 focus:outline-none focus:border-[var(--gold)]/50 touch-manipulation"
           />
           <button
             type="button"
@@ -250,8 +250,8 @@ export function MatchChatPanel({
             className={cn(
               "tap-target flex h-11 w-11 shrink-0 items-center justify-center rounded-xl",
               pending || !draft.trim()
-                ? "bg-white/10 text-white/40"
-                : "bg-[var(--gold)] text-black hover:bg-[var(--gold-light)]",
+                ? "bg-slate-100 text-white/40"
+                : "bg-[var(--gold)] text-white hover:bg-[var(--gold-light)]",
             )}
             aria-label={labels.sendAria}
           >

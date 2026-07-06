@@ -107,7 +107,7 @@ export function FindPlayersBookingInviteBanner({
 
   return (
     <div className="rounded-2xl border border-[var(--gold)]/30 bg-[var(--gold)]/5 px-4 py-3 text-sm">
-      <p className="font-bold text-white">
+      <p className="font-bold text-foreground">
         {isEn ? "Court booking invite" : "Invitation créneau"}
         {totalPendingInvites > 1 ? (
           <span className="ml-2 text-[11px] font-bold text-[var(--gold)]">

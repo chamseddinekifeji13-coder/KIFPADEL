@@ -97,7 +97,7 @@ export function SignInForm({ locale, safeNext, forgotPasswordHref, labels }: Sig
         </div>
         <Button
           type="submit"
-          className="w-full min-h-[56px] h-14 rounded-2xl bg-gold text-black font-black uppercase tracking-widest touch-manipulation"
+          className="w-full min-h-[56px] h-14 rounded-2xl bg-gold text-white font-black uppercase tracking-widest touch-manipulation"
           disabled={pending}
         >
           {pending ? labels.signInSubmitting : labels.signInCta}

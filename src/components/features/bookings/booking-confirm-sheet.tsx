@@ -97,14 +97,14 @@ export function BookingConfirmSheet({
         <div className="max-w-lg mx-auto p-6 sm:p-8 space-y-6 sm:space-y-8">
           {/* Handle */}
           <div className="flex justify-center -mt-2">
-            <div className="h-1.5 w-16 bg-white/10 rounded-full" />
+            <div className="h-1.5 w-16 bg-slate-100 rounded-full" />
           </div>
 
           {/* Header */}
           <div className="flex items-center justify-between">
             <h2
               id="booking-confirm-title"
-              className="text-xl font-black text-white uppercase tracking-tight"
+              className="text-xl font-black text-foreground uppercase tracking-tight"
             >
               {isSuccess ? "Succès" : isError ? "Erreur" : "Réservation"}
             </h2>
@@ -112,7 +112,7 @@ export function BookingConfirmSheet({
               <button
                 onClick={onClose}
                 title="Fermer"
-                className="p-2 rounded-full hover:bg-white/5 transition-colors"
+                className="p-2 rounded-full hover:bg-slate-100 transition-colors"
               >
                 <X className="h-6 w-6 text-foreground-muted" />
               </button>
@@ -126,7 +126,7 @@ export function BookingConfirmSheet({
                 <CheckCircle2 className="h-10 w-10 text-emerald-400" />
               </div>
               <div className="text-center space-y-2">
-                <p className="text-2xl font-black text-white uppercase tracking-tight">C&apos;est confirmé !</p>
+                <p className="text-2xl font-black text-foreground uppercase tracking-tight">C&apos;est confirmé !</p>
                 <p className="text-sm text-foreground-muted mt-2 max-w-[280px]">
                   {paymentMethod === "wallet"
                     ? "Jetons KIF débités — votre place est confirmée immédiatement."
@@ -153,7 +153,7 @@ export function BookingConfirmSheet({
               
               <button
                 onClick={onClose}
-                className="w-full mt-6 bg-surface-elevated hover:bg-surface text-white h-14 rounded-2xl text-sm font-black uppercase tracking-widest transition-all border border-white/5"
+                className="w-full mt-6 bg-surface-elevated hover:bg-surface text-foreground h-14 rounded-2xl text-sm font-black uppercase tracking-widest transition-all border border-border"
               >
                 Fermer
               </button>
@@ -164,14 +164,14 @@ export function BookingConfirmSheet({
           {!isSuccess && !isError && (
             <>
               {/* Booking Details */}
-              <div className="bg-surface-elevated/50 border border-white/5 rounded-3xl p-6 space-y-5">
+              <div className="bg-surface-elevated/50 border border-border rounded-3xl p-6 space-y-5">
                 <div className="flex items-center gap-4">
                   <div className="h-10 w-10 rounded-xl bg-gold/10 flex items-center justify-center border border-gold/20">
                     <MapPin className="h-5 w-5 text-gold" />
                   </div>
                   <div>
                     <p className="text-[10px] uppercase font-bold text-foreground-muted tracking-widest">Club</p>
-                    <p className="text-sm font-black text-white">{clubName}</p>
+                    <p className="text-sm font-black text-foreground">{clubName}</p>
                   </div>
                 </div>
                 
@@ -181,7 +181,7 @@ export function BookingConfirmSheet({
                   </div>
                   <div>
                     <p className="text-[10px] uppercase font-bold text-foreground-muted tracking-widest">Date & Heure</p>
-                    <p className="text-sm font-black text-white capitalize">{formattedDate} @ {time} {courtName && `(${courtName})`}</p>
+                    <p className="text-sm font-black text-foreground capitalize">{formattedDate} @ {time} {courtName && `(${courtName})`}</p>
                   </div>
                 </div>
 
@@ -197,7 +197,7 @@ export function BookingConfirmSheet({
                   </div>
                   <div>
                     <p className="text-[10px] uppercase font-bold text-foreground-muted tracking-widest">Paiement</p>
-                    <p className="text-sm font-black text-white">
+                    <p className="text-sm font-black text-foreground">
                       {paymentMethod === "wallet"
                         ? "Jetons KIF — débit immédiat"
                         : paymentMethod === "online"
@@ -209,13 +209,13 @@ export function BookingConfirmSheet({
               </div>
 
               {/* Price Summary */}
-              <div className="rounded-3xl border border-white/10 bg-black/10 px-4 py-4 space-y-3">
+              <div className="rounded-3xl border border-border bg-black/10 px-4 py-4 space-y-3">
                 {baseSlotPrice !== undefined ? (
                   <div className="flex items-center justify-between text-sm">
                     <span className="font-bold text-foreground-muted uppercase tracking-widest text-[10px]">
                       Votre part (créneau)
                     </span>
-                    <span className="font-bold text-white">{baseSlotPrice} DT</span>
+                    <span className="font-bold text-foreground">{baseSlotPrice} DT</span>
                   </div>
                 ) : null}
                 {racketQty > 0 && racketFee > 0 ? (
@@ -223,12 +223,12 @@ export function BookingConfirmSheet({
                     <span className="font-bold text-foreground-muted uppercase tracking-widest text-[10px]">
                       Location raquette (1)
                     </span>
-                    <span className="font-bold text-white">{racketFee} DT</span>
+                    <span className="font-bold text-foreground">{racketFee} DT</span>
                   </div>
                 ) : null}
-                <div className="flex items-center justify-between pt-1 border-t border-white/10">
+                <div className="flex items-center justify-between pt-1 border-t border-border">
                   <span className="text-sm font-bold text-foreground-muted uppercase tracking-widest">Votre total</span>
-                  <span className="text-3xl font-black text-white">
+                  <span className="text-3xl font-black text-foreground">
                     {price} <span className="text-gold">DT</span>
                   </span>
                 </div>
@@ -248,7 +248,7 @@ export function BookingConfirmSheet({
                   if (!isLoading) handleConfirm();
                 }}
                 disabled={isLoading}
-                className="w-full min-h-[56px] bg-gold hover:bg-gold-light disabled:opacity-50 text-black h-16 rounded-2xl text-sm font-black uppercase tracking-widest flex items-center justify-center gap-3 transition-all active:scale-95 shadow-gold touch-manipulation cursor-pointer select-none"
+                className="w-full min-h-[56px] bg-gold hover:bg-gold-light disabled:opacity-50 text-white h-16 rounded-2xl text-sm font-black uppercase tracking-widest flex items-center justify-center gap-3 transition-all active:scale-95 shadow-gold touch-manipulation cursor-pointer select-none"
               >
                 {isLoading ? (
                   <>

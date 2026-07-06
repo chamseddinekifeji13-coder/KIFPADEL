@@ -179,7 +179,7 @@ export function BookingCourtInviteButton({
           "relative z-10 inline-flex min-h-[44px] shrink-0 items-center justify-center text-[10px] font-black uppercase tracking-widest px-4 py-2 rounded-xl transition-all touch-manipulation select-none",
         alreadyInvited
           ? "border border-emerald-500/40 bg-emerald-500/10 text-emerald-300 cursor-not-allowed"
-          : "text-black bg-gold hover:bg-gold-light active:scale-95 shadow-gold",
+          : "text-white bg-gold hover:bg-gold-light active:scale-95 shadow-gold",
         pending && "opacity-50",
         disabled && !alreadyInvited && "opacity-40 cursor-not-allowed",
       )}

@@ -118,7 +118,7 @@ export function ProfileAvatarUploader({
 
       <div className="flex-1 space-y-3 text-center sm:text-left">
         <div>
-          <p className="font-bold text-white">{labels.title}</p>
+          <p className="font-bold text-foreground">{labels.title}</p>
           <p className="mt-1 text-xs text-[var(--foreground-muted)]">{labels.subtitle}</p>
         </div>
 
@@ -152,7 +152,7 @@ export function ProfileAvatarUploader({
             type="button"
             disabled={uploading}
             onClick={handleSelfieClick}
-            className="inline-flex h-11 flex-1 items-center justify-center gap-2 rounded-xl bg-[var(--gold)] px-4 text-sm font-bold text-black hover:bg-[var(--gold-dark)] disabled:opacity-50"
+            className="inline-flex h-11 flex-1 items-center justify-center gap-2 rounded-xl bg-[var(--gold)] px-4 text-sm font-bold text-white hover:bg-[var(--gold-dark)] disabled:opacity-50"
           >
             <Camera className="h-4 w-4" />
             {labels.selfieCta}

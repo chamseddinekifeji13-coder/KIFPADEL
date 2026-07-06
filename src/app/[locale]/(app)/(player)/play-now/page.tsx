@@ -168,7 +168,7 @@ export default async function PlayNowPage({ params, searchParams }: PlayNowPageP
   return (
     <div className="flex-1 space-y-8">
       <header className="space-y-2 text-left">
-        <h1 className="text-4xl font-black tracking-tighter text-white uppercase leading-none">
+        <h1 className="text-4xl font-black tracking-tighter text-foreground uppercase leading-none">
           {pageTitle}
         </h1>
         <p className="text-sm text-foreground-muted max-w-sm font-medium">
@@ -178,13 +178,13 @@ export default async function PlayNowPage({ params, searchParams }: PlayNowPageP
 
       {!isSignedIn ? (
         <div
-          className="rounded-2xl border border-gold/25 bg-gold/10 px-4 py-3 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3"
+          className="rounded-2xl border border-accent/20 bg-accent-muted px-4 py-3 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3"
           role="status"
         >
-          <p className="text-sm text-white/90">{labels.playNowSignInToJoin}</p>
+          <p className="text-sm font-medium text-accent-dark">{labels.playNowSignInToJoin}</p>
           <Link
             href={`/${locale}/auth/sign-in?next=/${locale}/play-now`}
-            className="inline-flex min-h-11 items-center justify-center rounded-xl bg-gold px-5 text-sm font-bold text-black touch-manipulation shrink-0"
+            className="inline-flex min-h-11 items-center justify-center rounded-xl bg-accent-dark px-5 text-sm font-bold text-white hover:bg-accent touch-manipulation shrink-0"
           >
             {labels.playNowSignInCta}
           </Link>

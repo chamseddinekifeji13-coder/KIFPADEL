@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 
+import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 
@@ -87,8 +88,8 @@ export default async function LocaleHomePage({ params }: LocaleHomeProps) {
           </div>
           <div className="space-y-0.5">
             <p className="text-[10px] font-black text-gold uppercase tracking-[0.3em]">Tunisia</p>
-            <h1 className="text-2xl font-black tracking-tighter text-white uppercase leading-none">
-              KIF<span className="text-gold-gradient bg-gold-gradient bg-clip-text text-transparent">PADEL</span>
+            <h1 className="text-2xl font-black tracking-tighter text-foreground uppercase leading-none">
+              KIF<span className="text-ball-gradient">PADEL</span>
             </h1>
           </div>
         </div>
@@ -113,36 +114,43 @@ export default async function LocaleHomePage({ params }: LocaleHomeProps) {
         )}
       </header>
 
-      {/* Main Section - Premium Dark */}
-      <section className="relative overflow-hidden rounded-[2rem] bg-surface-elevated/40 p-8 text-white sm:p-16 group">
-        {/* Subtle Gold accent */}
-        <div className="absolute -top-24 -right-24 w-96 h-96 bg-gold rounded-full blur-[120px] opacity-[0.03] group-hover:opacity-[0.08] transition-opacity duration-1000" />
-        
-        <div className="relative flex max-w-2xl flex-col items-start space-y-10 text-left">
-          <div className="inline-flex items-center gap-2 rounded-full bg-gold/10 px-4 py-2 text-[9px] font-black uppercase tracking-[0.3em] text-gold animate-slide-up">
+      {/* Hero avec photo terrain */}
+      <section className="relative overflow-hidden rounded-[2.5rem] min-h-[300px] sm:min-h-[360px] shadow-premium">
+        <Image
+          src="/images/hero-padel.jpg"
+          alt={isEn ? "Padel court" : "Terrain de padel"}
+          fill
+          priority
+          className="object-cover"
+          sizes="(max-width: 768px) 100vw, 1024px"
+        />
+        <div
+          className="absolute inset-0 bg-gradient-to-r from-slate-900/90 via-slate-800/70 to-slate-900/25"
+          aria-hidden
+        />
+        <div className="relative z-10 flex min-h-[300px] sm:min-h-[360px] max-w-2xl flex-col justify-center items-start space-y-8 p-8 sm:p-12 text-left">
+          <div className="inline-flex items-center gap-2 rounded-full bg-ball-muted/90 px-4 py-2 text-[9px] font-black uppercase tracking-[0.3em] text-ball-dark backdrop-blur-sm border border-ball/40 animate-slide-up">
             <Sparkles className="h-3 w-3" />
-            {isEn ? "Elite Padel Platform" : "Plateforme Elite"}
+            {isEn ? "Padel in Tunisia" : "Padel en Tunisie"}
           </div>
-          
-          <div className="space-y-6 animate-slide-up">
-            <h2 className="text-4xl font-black tracking-tight text-balance sm:text-5xl uppercase leading-[1.1]">
-              {isEn
-                ? "The ultimate Padel experience"
-                : "L'expérience Padel ultime"}
+
+          <div className="space-y-4 animate-slide-up">
+            <h2 className="text-3xl font-black tracking-tight text-balance sm:text-5xl uppercase leading-[1.08] text-white">
+              {isEn ? "Book. Play. Connect." : "Réserve. Joue. Connecte."}
             </h2>
-            <p className="text-sm text-foreground-muted text-balance max-w-md font-medium leading-relaxed">
+            <p className="text-sm text-slate-200 text-balance max-w-md font-medium leading-relaxed">
               {isEn
-                ? "Join the largest community of padel players in Tunisia. Book courts in seconds and find the perfect match."
-                : "Rejoignez l'élite du padel en Tunisie. Réservez vos terrains en quelques secondes et trouvez des partenaires à votre niveau."}
+                ? "Courts, open matches and players near you — in a few taps."
+                : "Terrains, matchs ouverts et joueurs près de chez vous — en quelques clics."}
             </p>
           </div>
 
           {!user && (
             <Link
               href={`/${locale}/auth/sign-up`}
-              className="group relative flex h-14 items-center justify-center gap-3 rounded-2xl bg-gold px-10 text-[10px] font-black uppercase tracking-[0.2em] text-black transition-all hover:shadow-gold-strong active:scale-[0.98] animate-slide-up"
+              className="group relative flex h-14 items-center justify-center gap-3 rounded-2xl bg-white px-10 text-[10px] font-black uppercase tracking-[0.2em] text-sky-700 transition-all hover:bg-sky-50 hover:shadow-gold-strong active:scale-[0.98] animate-slide-up"
             >
-              {isEn ? "Start Playing" : "Rejoindre l'aventure"}
+              {isEn ? "Start Playing" : "Commencer"}
               <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
             </Link>
           )}
@@ -173,23 +181,23 @@ export default async function LocaleHomePage({ params }: LocaleHomeProps) {
       <div className="grid grid-cols-2 gap-6">
         <Link
           href={`/${locale}/clubs`}
-          className="flex flex-col items-center justify-center gap-4 rounded-[2rem] bg-surface-elevated border border-white/5 p-8 transition-all hover:shadow-gold-strong hover:border-gold/30 group active:scale-95"
+          className="flex flex-col items-center justify-center gap-4 rounded-[2rem] bg-surface border border-border p-8 transition-all hover:shadow-gold-strong hover:border-gold/30 group active:scale-95"
         >
-          <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-gold/5 text-gold group-hover:bg-gold group-hover:text-black transition-all">
+          <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-accent-muted text-gold group-hover:bg-gold group-hover:text-white transition-all">
             <Building2 className="h-7 w-7" />
           </div>
-          <span className="text-[10px] font-black text-white uppercase tracking-widest">
+          <span className="text-[10px] font-black text-foreground uppercase tracking-widest">
             {isEn ? "Clubs" : "Explorer"}
           </span>
         </Link>
         <Link
           href={`/${locale}/find-players`}
-          className="flex flex-col items-center justify-center gap-4 rounded-[2rem] bg-surface-elevated border border-white/5 p-8 transition-all hover:shadow-gold-strong hover:border-gold/30 group active:scale-95"
+          className="flex flex-col items-center justify-center gap-4 rounded-[2rem] bg-surface border border-border p-8 transition-all hover:shadow-gold-strong hover:border-gold/30 group active:scale-95"
         >
-          <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-gold/5 text-gold group-hover:bg-gold group-hover:text-black transition-all">
+          <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-accent-muted text-gold group-hover:bg-gold group-hover:text-white transition-all">
             <Search className="h-7 w-7" />
           </div>
-          <span className="text-[10px] font-black text-white uppercase tracking-widest">
+          <span className="text-[10px] font-black text-foreground uppercase tracking-widest">
             {isEn ? "Players" : "Joueurs"}
           </span>
         </Link>

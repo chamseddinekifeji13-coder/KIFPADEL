@@ -34,7 +34,7 @@ export function TimeSlotGrid({ slots, selectedSlot, onSelect }: TimeSlotGridProp
               slot.isAvailable
                 ? selectedSlot === slot.id
                   ? "bg-[var(--gold)]/10 border-[var(--gold)] text-[var(--gold)] scale-[1.02]"
-                  : "bg-[var(--surface)] border-[var(--border)] text-white [@media(hover:hover)]:hover:border-[var(--foreground-muted)] active:border-[var(--gold)]/60 active:scale-[0.98]"
+                  : "bg-[var(--surface)] border-[var(--border)] text-foreground [@media(hover:hover)]:hover:border-[var(--foreground-muted)] active:border-[var(--gold)]/60 active:scale-[0.98]"
                 : "bg-[var(--background)] border-[var(--border)] text-[var(--foreground-muted)] cursor-not-allowed opacity-40",
             )}
           >

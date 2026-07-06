@@ -39,7 +39,7 @@ export function ProfileSettingsList({ locale }: ProfileSettingsListProps) {
           >
             <div className="flex items-center gap-3">
               <item.icon className="h-4 w-4 text-[var(--foreground-muted)] group-hover:text-[var(--gold)] transition-colors" />
-              <span className="text-sm font-medium text-white">{item.label}</span>
+              <span className="text-sm font-medium text-foreground">{item.label}</span>
             </div>
             <ChevronRight className="h-4 w-4 text-[var(--foreground-muted)]" />
           </Link>

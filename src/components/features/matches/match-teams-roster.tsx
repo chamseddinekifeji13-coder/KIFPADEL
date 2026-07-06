@@ -38,7 +38,7 @@ function TeamColumn({
   return (
     <div className="rounded-xl border border-[var(--border)] bg-[var(--background)] p-3 space-y-2">
       <div className="flex items-center justify-between gap-2">
-        <p className="text-xs font-bold uppercase tracking-wider text-white">{label}</p>
+        <p className="text-xs font-bold uppercase tracking-wider text-foreground">{label}</p>
         <span className="text-[10px] font-bold text-[var(--foreground-muted)]">
           {players.length} / {SLOTS_PER_TEAM}
         </span>
@@ -71,7 +71,7 @@ function TeamColumn({
                     <p
                       className={cn(
                         "text-xs font-bold truncate",
-                        isViewer ? "text-[var(--gold)]" : "text-white",
+                        isViewer ? "text-[var(--gold)]" : "text-foreground",
                       )}
                     >
                       {player.displayName}
@@ -101,8 +101,8 @@ export function MatchTeamsRoster({ locale, participants, viewerId, className }: 
   const teamB = participants.filter((p) => p.team === "B");
 
   return (
-    <section className={cn("rounded-2xl border border-white/10 p-4 space-y-3 bg-surface-elevated", className)}>
-      <h2 className="text-sm font-bold text-white">
+    <section className={cn("rounded-2xl border border-border p-4 space-y-3 bg-surface-elevated", className)}>
+      <h2 className="text-sm font-bold text-foreground">
         {isEn ? "Teams & players" : "Équipes & joueurs"}
       </h2>
       <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">

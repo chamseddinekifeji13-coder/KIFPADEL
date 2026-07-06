@@ -101,11 +101,11 @@ export function SelfieCaptureModal({
     <div className="fixed inset-0 z-50 flex items-end justify-center bg-black/80 p-4 sm:items-center">
       <div className="w-full max-w-md overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--surface)] shadow-2xl">
         <div className="flex items-center justify-between border-b border-[var(--border)] px-4 py-3">
-          <p className="font-bold text-white">{labels.title}</p>
+          <p className="font-bold text-foreground">{labels.title}</p>
           <button
             type="button"
             onClick={onCancel}
-            className="rounded-lg p-1.5 text-[var(--foreground-muted)] hover:bg-white/10 hover:text-white"
+            className="rounded-lg p-1.5 text-[var(--foreground-muted)] hover:bg-slate-100 hover:text-foreground"
             aria-label={labels.cancel}
           >
             <X className="h-4 w-4" />
@@ -136,7 +136,7 @@ export function SelfieCaptureModal({
           <button
             type="button"
             onClick={onCancel}
-            className="h-11 flex-1 rounded-xl border border-[var(--border)] text-sm font-bold text-white hover:bg-white/5"
+            className="h-11 flex-1 rounded-xl border border-[var(--border)] text-sm font-bold text-foreground hover:bg-slate-100"
           >
             {labels.cancel}
           </button>
@@ -144,7 +144,7 @@ export function SelfieCaptureModal({
             type="button"
             onClick={handleCapture}
             disabled={starting || Boolean(cameraError)}
-            className="inline-flex h-11 flex-1 items-center justify-center gap-2 rounded-xl bg-[var(--gold)] text-sm font-bold text-black hover:bg-[var(--gold-dark)] disabled:opacity-50"
+            className="inline-flex h-11 flex-1 items-center justify-center gap-2 rounded-xl bg-[var(--gold)] text-sm font-bold text-white hover:bg-[var(--gold-dark)] disabled:opacity-50"
           >
             <Camera className="h-4 w-4" />
             {labels.capture}

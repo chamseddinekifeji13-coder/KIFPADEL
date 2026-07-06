@@ -215,7 +215,7 @@ export function BookingSplitInvitesPanel({
           <Users className="h-5 w-5 text-[var(--gold)]" />
         </div>
         <div>
-          <h2 className="text-sm font-bold text-white">
+          <h2 className="text-sm font-bold text-foreground">
             {isEn ? "Shared payment" : "Paiement partagé"}
           </h2>
           <p className="text-xs text-[var(--foreground-muted)] mt-1 leading-relaxed">
@@ -266,7 +266,7 @@ export function BookingSplitInvitesPanel({
           onClick={() => void shareFirstLink()}
           className={cn(
             "tap-target w-full min-h-[48px] rounded-xl px-4 py-2 text-sm font-black uppercase tracking-wide",
-            pending ? "bg-white/10 text-white/50" : "bg-[var(--gold)] text-black",
+            pending ? "bg-slate-100 text-white/50" : "bg-[var(--gold)] text-white",
           )}
         >
           {pending
@@ -286,7 +286,7 @@ export function BookingSplitInvitesPanel({
           onClick={() => void goToPlayersWithInvite(nextUnsharedInvite)}
           className={cn(
             "tap-target w-full min-h-[48px] rounded-xl px-4 py-2 text-sm font-black uppercase tracking-wide",
-            pending ? "bg-white/10 text-white/50" : "bg-[var(--gold)] text-black",
+            pending ? "bg-slate-100 text-white/50" : "bg-[var(--gold)] text-white",
           )}
         >
           {pending
@@ -310,7 +310,7 @@ export function BookingSplitInvitesPanel({
                   isNext ? "border-[var(--gold)]/60 ring-1 ring-[var(--gold)]/30" : "border-[var(--border)]",
                 )}
               >
-                <p className="text-xs font-bold text-white">
+                <p className="text-xs font-bold text-foreground">
                   {isEn ? "Seat" : "Place"} {invite.seatIndex} · {invite.sharePrice || sharePrice} DT
                 </p>
                 <button
@@ -321,7 +321,7 @@ export function BookingSplitInvitesPanel({
                     "tap-target w-full min-h-[44px] rounded-xl text-[10px] font-black uppercase tracking-widest transition-all",
                     invited
                       ? "border border-emerald-500/40 text-emerald-300 bg-emerald-500/10 cursor-not-allowed"
-                      : "bg-[var(--gold)] text-black hover:opacity-90 active:scale-[0.98]",
+                      : "bg-[var(--gold)] text-white hover:opacity-90 active:scale-[0.98]",
                     pending && "opacity-50",
                   )}
                 >

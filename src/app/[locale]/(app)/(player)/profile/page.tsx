@@ -152,17 +152,15 @@ export default async function ProfilePage({ params, searchParams }: ProfilePageP
 
 
       {/* Virtual Member Card */}
-      <section className="relative overflow-hidden rounded-[2rem] bg-[var(--surface)] border border-[var(--gold)]/20 p-5 sm:p-6 flex flex-col gap-4 text-white shadow-2xl shadow-black/20 group min-h-[240px]">
-        {/* Abstract Background Design */}
-        <div className="absolute top-0 right-0 w-64 h-64 bg-[var(--gold)] rounded-full blur-[90px] opacity-10 -mr-20 -mt-20 group-hover:opacity-20 transition-opacity" />
-        <div className="absolute bottom-0 left-0 w-48 h-48 bg-white rounded-full blur-[70px] opacity-5 -ml-20 -mb-20" />
+      <section className="relative overflow-hidden rounded-[2rem] bg-gradient-to-br from-white to-sky-muted border border-sky-200/60 p-5 sm:p-6 flex flex-col gap-4 text-foreground shadow-premium group min-h-[240px]">
+        <div className="absolute top-0 right-0 w-48 h-48 bg-sky-400 rounded-full blur-[80px] opacity-20 -mr-16 -mt-16" aria-hidden />
         
         <div className="relative flex justify-between items-start">
           <div className="space-y-4">
             <div className="flex items-center gap-3">
               <Link
                 href={`/${locale}/profile/edit`}
-                className="rounded-full ring-2 ring-white/20 transition-opacity hover:opacity-90"
+                className="rounded-full ring-2 ring-gold/20 transition-opacity hover:opacity-90"
                 aria-label={labels.profileAvatarTitle}
               >
                 <Avatar
@@ -170,55 +168,55 @@ export default async function ProfilePage({ params, searchParams }: ProfilePageP
                   alt={profile.display_name}
                   fallback={profile.display_name.charAt(0)}
                   size="lg"
-                  className="h-14 w-14 border-2 border-white/20 bg-white/10"
+                  className="h-14 w-14 border-2 border-white bg-white shadow-sm"
                 />
               </Link>
-              <div className="h-8 w-8 bg-white/10 rounded-lg backdrop-blur-md flex items-center justify-center border border-white/10">
+              <div className="h-8 w-8 bg-white rounded-lg flex items-center justify-center border border-border shadow-sm text-gold">
                 <CreditCard className="h-4 w-4" />
               </div>
             </div>
             <div>
-              <p className="text-[10px] uppercase tracking-[0.2em] font-bold text-slate-400">{labels.profileCardRoleLabel}</p>
-              <h2 className="text-xl font-bold">{profile.display_name}</h2>
+              <p className="text-[10px] uppercase tracking-[0.2em] font-bold text-foreground-muted">{labels.profileCardRoleLabel}</p>
+              <h2 className="text-xl font-bold text-foreground">{profile.display_name}</h2>
             </div>
           </div>
           <Badge
             variant={
               playerCategoryBadgeVariant(profile.leagueCategory ?? profile.league) as BadgeProps["variant"]
             }
-            className="border-white/20 backdrop-blur-sm px-4 py-1.5 uppercase tracking-wider"
+            className="border-gold/20 px-4 py-1.5 uppercase tracking-wider"
           >
             {profile.league}
           </Badge>
         </div>
 
         <div className="relative grid grid-cols-2 gap-2">
-          <div className="rounded-xl border border-white/10 bg-white/5 px-3 py-2">
-            <p className="text-[10px] uppercase tracking-widest text-slate-500 font-bold">{labels.profileCardIdLabel}</p>
-            <p className="text-sm font-bold text-white">KIF-2026</p>
+          <div className="rounded-xl border border-border bg-white/80 px-3 py-2">
+            <p className="text-[10px] uppercase tracking-widest text-foreground-muted font-bold">{labels.profileCardIdLabel}</p>
+            <p className="text-sm font-bold text-foreground">KIF-2026</p>
           </div>
-          <div className="rounded-xl border border-emerald-400/20 bg-emerald-500/10 px-3 py-2">
-            <p className="text-[10px] uppercase tracking-widest text-emerald-300/70 font-bold">{labels.reliabilityLabel}</p>
-            <p className="text-sm font-bold text-emerald-300">{profile.trust_score}/100</p>
+          <div className="rounded-xl border border-sky-200 bg-sky-50 px-3 py-2">
+            <p className="text-[10px] uppercase tracking-widest text-sky-700/80 font-bold">{labels.reliabilityLabel}</p>
+            <p className="text-sm font-bold text-sky-800">{profile.trust_score}/100</p>
           </div>
         </div>
 
         <div className="relative">
           <div className="space-y-1">
-            <p className="text-[10px] uppercase tracking-widest text-slate-500 font-bold">
+            <p className="text-[10px] uppercase tracking-widest text-foreground-muted font-bold">
               {labels.reliabilityLabel}
             </p>
-            <div className="flex items-center gap-1.5 text-emerald-400">
+            <div className="flex items-center gap-1.5 text-sky-600">
               <ShieldCheck className="h-4 w-4" />
               <span className="text-sm font-bold uppercase tracking-wide">{profile.reliability_status}</span>
             </div>
-            <p className="text-xs text-slate-400 font-medium">Trust {profile.trust_score}/100</p>
+            <p className="text-xs text-foreground-muted font-medium">Trust {profile.trust_score}/100</p>
             {profile.gender ? (
-              <p className="text-xs text-slate-400 font-medium">
+              <p className="text-xs text-foreground-muted font-medium">
                 Genre · {profile.gender === "male" ? "Homme" : "Femme"}
               </p>
             ) : (
-              <p className="text-xs text-amber-400/90 font-medium">
+              <p className="text-xs text-amber-600 font-medium">
                 Genre non renseigné — nécessaire pour certains matchs
               </p>
             )}

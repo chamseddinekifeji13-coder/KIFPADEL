@@ -30,14 +30,14 @@ export function LegalDocumentLayout({
       <header className="space-y-3">
         <Link
           href={backHref}
-          className="inline-flex items-center gap-2 text-sm font-bold text-[var(--foreground-muted)] hover:text-white"
+          className="inline-flex items-center gap-2 text-sm font-bold text-[var(--foreground-muted)] hover:text-foreground"
         >
           <ArrowLeft className="h-4 w-4" />
           {backLabel}
         </Link>
         <div className="space-y-1">
           <p className="text-[10px] font-black uppercase tracking-widest text-[var(--gold)]">{versionLabel}</p>
-          <h1 className="text-2xl font-black text-white">{title}</h1>
+          <h1 className="text-2xl font-black text-foreground">{title}</h1>
           <p className="text-sm text-[var(--foreground-muted)] leading-relaxed">{subtitle}</p>
         </div>
       </header>
@@ -48,7 +48,7 @@ export function LegalDocumentLayout({
             key={section.title}
             className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-5 space-y-2"
           >
-            <h2 className="text-sm font-bold text-white">{section.title}</h2>
+            <h2 className="text-sm font-bold text-foreground">{section.title}</h2>
             <p className="text-sm text-[var(--foreground-muted)] leading-relaxed whitespace-pre-line">
               {section.body}
             </p>

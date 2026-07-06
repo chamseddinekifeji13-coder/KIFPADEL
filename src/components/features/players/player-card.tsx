@@ -39,7 +39,7 @@ export function PlayerCard({ locale, player, bookingInvite, bookingInviteDisable
   const avatarFallback = displayName.trim().charAt(0).toUpperCase() || "?";
 
   return (
-    <Card className="p-4 flex items-center gap-4 border-white/5 bg-surface-elevated hover:shadow-gold-strong transition-all duration-500 touch-manipulation">
+    <Card className="p-4 flex items-center gap-4 border-border bg-surface-elevated hover:shadow-gold-strong transition-all duration-500 touch-manipulation">
       <Avatar
         src={player.avatar_url}
         alt={displayName}
@@ -50,7 +50,7 @@ export function PlayerCard({ locale, player, bookingInvite, bookingInviteDisable
 
       <div className="flex-1 min-w-0">
         <div className="flex items-center gap-2">
-          <h3 className="font-bold text-white truncate tracking-tight">
+          <h3 className="font-bold text-foreground truncate tracking-tight">
             {player.display_name || "Joueur"}
           </h3>
           <Badge

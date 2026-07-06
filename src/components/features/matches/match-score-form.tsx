@@ -140,7 +140,7 @@ export function MatchScoreForm({
             placeholder="A"
             value={set.a}
             onChange={(e) => updateSet(index, "a", e.target.value)}
-            className="h-10 w-14 rounded-lg border border-[var(--border)] bg-[var(--background)] text-center text-sm text-white"
+            className="h-10 w-14 rounded-lg border border-[var(--border)] bg-[var(--background)] text-center text-sm text-foreground"
           />
           <span className="text-[var(--foreground-muted)]">-</span>
           <input
@@ -151,7 +151,7 @@ export function MatchScoreForm({
             placeholder="B"
             value={set.b}
             onChange={(e) => updateSet(index, "b", e.target.value)}
-            className="h-10 w-14 rounded-lg border border-[var(--border)] bg-[var(--background)] text-center text-sm text-white"
+            className="h-10 w-14 rounded-lg border border-[var(--border)] bg-[var(--background)] text-center text-sm text-foreground"
           />
         </div>
       ))}
@@ -189,7 +189,7 @@ export function MatchScoreForm({
             Par joueur : l&apos;équipe gagnante gagne des points, l&apos;équipe perdante en perd.
           </p>
           {trustPreviewLabel ? (
-            <p className="text-[10px] text-emerald-400/90 border-t border-white/10 pt-2">
+            <p className="text-[10px] text-emerald-400/90 border-t border-border pt-2">
               {trustPreviewLabel}
             </p>
           ) : null}
@@ -205,8 +205,8 @@ export function MatchScoreForm({
         className={cn(
           "tap-target w-full min-h-[44px] rounded-xl px-4 py-2 text-xs font-bold",
           pending || parsedSets.length === 0
-            ? "bg-white/10 text-white/50"
-            : "bg-[var(--gold)] text-black hover:bg-[var(--gold-light)]",
+            ? "bg-slate-100 text-white/50"
+            : "bg-[var(--gold)] text-white hover:bg-[var(--gold-light)]",
         )}
       >
         {pending ? "Enregistrement…" : "Valider le score"}

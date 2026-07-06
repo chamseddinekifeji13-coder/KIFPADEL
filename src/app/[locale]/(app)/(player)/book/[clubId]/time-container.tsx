@@ -300,7 +300,7 @@ export function TimeContainer({
                   if (canReserve) handleBookingClick();
                 }}
                 disabled={!canReserve}
-                className="flex-1 min-h-[48px] bg-[var(--gold)] hover:bg-[var(--gold-dark)] disabled:bg-[var(--border)] disabled:text-[var(--foreground-muted)] text-black h-12 rounded-xl text-sm font-bold flex items-center justify-center gap-2 transition-all active:scale-95 disabled:active:scale-100 touch-manipulation cursor-pointer select-none"
+                className="flex-1 min-h-[48px] bg-[var(--gold)] hover:bg-[var(--gold-dark)] disabled:bg-[var(--border)] disabled:text-[var(--foreground-muted)] text-white h-12 rounded-xl text-sm font-bold flex items-center justify-center gap-2 transition-all active:scale-95 disabled:active:scale-100 touch-manipulation cursor-pointer select-none"
               >
                 {locale === "en" ? "Book" : "Réserver"} • {totalPrice} DT
                 <ChevronRight className="h-4 w-4" />

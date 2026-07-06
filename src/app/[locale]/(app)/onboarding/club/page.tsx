@@ -210,7 +210,7 @@ export default async function ClubOnboardingPage({
 
         <button
           type="submit"
-          className="h-11 w-full rounded-xl bg-[var(--gold)] text-sm font-bold text-black transition-colors hover:bg-[var(--gold-dark)]"
+          className="h-11 w-full rounded-xl bg-[var(--gold)] text-sm font-bold text-white transition-colors hover:bg-[var(--gold-dark)]"
         >
           {isEn ? "Create my club" : "Créer mon club"}
         </button>

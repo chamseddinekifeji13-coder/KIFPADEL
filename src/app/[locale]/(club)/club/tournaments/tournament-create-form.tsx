@@ -305,7 +305,7 @@ export function TournamentCreateForm({ locale, inviteClubOptions, sponsorOptions
         disabled={pending}
         className={cn(
           "w-full rounded-xl py-3 text-sm font-bold transition-colors",
-          pending ? "bg-white/10 text-white/40" : "bg-[var(--gold)] text-black hover:bg-[var(--gold-dark)]",
+          pending ? "bg-white/10 text-white/40" : "bg-[var(--gold)] text-white hover:bg-[var(--gold-dark)]",
         )}
       >
         {pending ? "Création…" : "Créer le tournoi"}

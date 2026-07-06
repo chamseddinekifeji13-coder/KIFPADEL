@@ -41,17 +41,17 @@ export function ClubCard({
 
   return (
     <Card className="p-0 overflow-hidden hover:shadow-xl hover:shadow-gold/10 transition-all group bg-surface border-gold/10 rounded-[2rem]">
-      <div className="relative aspect-video bg-black overflow-hidden">
+      <div className="relative aspect-video bg-slate-200 overflow-hidden">
         {club.logo_url ? (
           <Image
             src={club.logo_url}
             alt={club.name}
             fill
-            className="object-cover opacity-80"
+            className="object-cover"
             sizes="(max-width: 768px) 100vw, 400px"
           />
         ) : (
-          <div className="w-full h-full flex items-center justify-center bg-black text-gold/30">
+          <div className="w-full h-full flex items-center justify-center bg-gradient-to-br from-slate-200 to-sky-100 text-sky-400/50">
             <Laptop className="h-12 w-12" />
           </div>
         )}
@@ -59,7 +59,7 @@ export function ClubCard({
           {club.type && (
             <Badge
               variant="secondary"
-              className="bg-black/60 text-white backdrop-blur-md border border-white/10"
+              className="bg-black/60 text-white backdrop-blur-md border border-border"
             >
               {club.type}
             </Badge>
@@ -76,7 +76,7 @@ export function ClubCard({
       <div className="p-5 space-y-4">
         <div className="flex justify-between items-start gap-4">
           <div className="space-y-1 min-w-0">
-            <h3 className="font-bold text-white text-lg line-clamp-1">{club.name}</h3>
+            <h3 className="font-bold text-foreground text-lg line-clamp-1">{club.name}</h3>
             <div className="flex items-center gap-1.5 text-xs text-white/50">
               <MapPin className="h-3.5 w-3.5 text-gold/60 shrink-0" />
               <span>{club.city}, Tunisie</span>
@@ -99,7 +99,7 @@ export function ClubCard({
         <Link
           href={bookHref}
           prefetch={true}
-          className="tap-target flex w-full min-h-[48px] items-center justify-center py-3.5 bg-gold hover:bg-gold-light active:bg-gold-dark text-black rounded-xl text-sm font-bold shadow-lg shadow-gold/10"
+          className="tap-target flex w-full min-h-[48px] items-center justify-center py-3.5 bg-gold hover:bg-gold-light active:bg-gold-dark text-white rounded-xl text-sm font-bold shadow-lg shadow-gold/10"
         >
           Réserver un terrain
         </Link>

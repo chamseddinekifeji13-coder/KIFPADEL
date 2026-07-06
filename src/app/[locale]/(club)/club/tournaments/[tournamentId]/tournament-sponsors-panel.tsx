@@ -146,7 +146,7 @@ export function TournamentSponsorsPanel({
             onClick={onSave}
             className={cn(
               "rounded-xl px-4 py-2 text-xs font-bold",
-              pending ? "bg-white/10 text-white/40" : "bg-[var(--gold)] text-black",
+              pending ? "bg-white/10 text-white/40" : "bg-[var(--gold)] text-white",
             )}
           >
             {pending ? "Enregistrement…" : "Enregistrer les sponsors"}

@@ -30,7 +30,7 @@ export function Dialog({ isOpen, onClose, title, children, className }: DialogPr
     <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 animate-fade-in">
       {/* Backdrop */}
       <div 
-        className="absolute inset-0 bg-black/60 backdrop-blur-sm" 
+        className="absolute inset-0 bg-slate-900/40 backdrop-blur-sm" 
         onClick={onClose}
       />
       
@@ -40,7 +40,7 @@ export function Dialog({ isOpen, onClose, title, children, className }: DialogPr
         className
       )}>
         {/* Header */}
-        <div className="flex items-center justify-between p-6 border-b border-white/5">
+        <div className="flex items-center justify-between p-6 border-b border-border">
           {title && (
             <h2 className="text-xl font-bold text-gold uppercase tracking-wider">
               {title}
@@ -49,7 +49,7 @@ export function Dialog({ isOpen, onClose, title, children, className }: DialogPr
           <button 
             onClick={onClose}
             aria-label="Fermer"
-            className="p-2 rounded-full hover:bg-white/5 text-foreground-muted hover:text-white transition-colors"
+            className="p-2 rounded-full hover:bg-slate-100 text-foreground-muted hover:text-foreground transition-colors"
           >
             <X className="h-5 w-5" />
           </button>

@@ -106,7 +106,7 @@ export function PaymentMethodSelector({
                     : "text-[var(--gold)]"
                   : isLight
                     ? "text-slate-900"
-                    : "text-white",
+                    : "text-foreground",
               )}
             >
               {isEn ? "KIF tokens" : "Jetons KIF"}
@@ -196,7 +196,7 @@ export function PaymentMethodSelector({
                       : "text-[var(--foreground-muted)]"
                     : isLight
                       ? "text-slate-900"
-                      : "text-white",
+                      : "text-foreground",
               )}
             >
               {isEn ? "Pay at club" : "Payer sur place"}

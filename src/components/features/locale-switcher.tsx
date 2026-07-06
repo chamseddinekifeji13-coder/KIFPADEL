@@ -39,7 +39,7 @@ export function LocaleSwitcher({ currentLocale }: LocaleSwitcherProps) {
               "tap-target inline-flex min-h-11 min-w-11 items-center justify-center rounded-full border px-3 py-2 text-center transition-colors touch-manipulation",
               isActive
                 ? "border-[var(--gold)] bg-[var(--gold)]/10 text-[var(--gold)]"
-                : "border-transparent text-[var(--foreground-muted)] [@media(hover:hover)]:hover:text-white active:text-white active:bg-white/5",
+                : "border-transparent text-[var(--foreground-muted)] [@media(hover:hover)]:hover:text-foreground active:text-foreground active:bg-slate-100",
             )}
           >
             {locale.toUpperCase()}

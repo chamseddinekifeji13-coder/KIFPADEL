@@ -12,15 +12,15 @@ type IntentCardProps = {
 
 export function IntentCard({ href, title, description, icon: Icon, variant = "primary" }: IntentCardProps) {
   const variants = {
-    primary: "bg-surface-elevated hover:bg-surface hover:shadow-gold-strong border-white/5",
-    secondary: "bg-gold text-black hover:bg-gold-light shadow-gold",
-    accent: "bg-surface-elevated hover:bg-gold/10"
+    primary: "bg-surface border-border hover:border-gold/30 hover:shadow-gold-strong",
+    secondary: "bg-surface border-gold/35 hover:border-gold hover:shadow-gold-strong",
+    accent: "bg-surface-elevated border-border hover:bg-accent-muted hover:border-gold/30",
   };
 
   const iconColors = {
-    primary: "bg-gold/10 text-gold",
-    secondary: "bg-black/10 text-black",
-    accent: "bg-gold/10 text-gold"
+    primary: "bg-ball-muted text-ball-dark",
+    secondary: "bg-accent-muted text-accent-dark",
+    accent: "bg-accent-muted text-gold",
   };
 
   return (
@@ -36,16 +36,16 @@ export function IntentCard({ href, title, description, icon: Icon, variant = "pr
       </div>
       
       <div className="flex-1 space-y-1 text-left">
-        <h3 className={cn("text-lg font-black uppercase tracking-tight", variant === "secondary" ? "text-black" : "text-white group-hover:text-gold transition-colors")}>
+        <h3 className={cn("text-lg font-black uppercase tracking-tight", variant === "secondary" ? "text-accent-dark group-hover:text-accent" : "text-foreground group-hover:text-gold transition-colors")}>
           {title}
         </h3>
-        <p className={cn("text-xs leading-relaxed font-medium line-clamp-2", variant === "secondary" ? "text-black/70" : "text-muted group-hover:text-white/80 transition-colors")}>
+        <p className={cn("text-xs leading-relaxed font-medium line-clamp-2", variant === "secondary" ? "text-foreground-muted" : "text-muted group-hover:text-foreground/80 transition-colors")}>
           {description}
         </p>
       </div>
 
-      <div className={cn("mt-2 h-10 w-10 flex items-center justify-center rounded-full transition-all", variant === "secondary" ? "bg-black/10 group-hover:bg-black/20" : "bg-[var(--gold)]/10 group-hover:bg-[var(--gold)] group-hover:text-black text-[var(--gold)]")}>
-        <ChevronRight className={cn("h-5 w-5 transition-transform group-hover:translate-x-0.5", variant === "secondary" ? "text-black" : "text-[var(--gold)] group-hover:text-black")} />
+      <div className={cn("mt-2 h-10 w-10 flex items-center justify-center rounded-full transition-all", variant === "secondary" ? "bg-accent-muted group-hover:bg-accent-dark group-hover:text-white text-accent-dark" : "bg-accent-muted group-hover:bg-gold group-hover:text-white text-gold")}>
+        <ChevronRight className={cn("h-5 w-5 transition-transform group-hover:translate-x-0.5", variant === "secondary" ? "text-accent-dark group-hover:text-white" : "text-gold group-hover:text-white")} />
       </div>
     </Link>
   );

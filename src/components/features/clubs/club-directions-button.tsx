@@ -33,7 +33,7 @@ export function ClubDirectionsButton({
       className={cn(
         "inline-flex items-center justify-center gap-2 rounded-xl px-4 py-3 text-sm font-bold transition-colors",
         variant === "primary" &&
-          "bg-sky-600 text-white hover:bg-sky-700",
+          "bg-sky-600 text-foreground hover:bg-sky-700",
         variant === "outline" &&
           "border border-slate-200 bg-white text-slate-800 hover:bg-slate-50",
         className,

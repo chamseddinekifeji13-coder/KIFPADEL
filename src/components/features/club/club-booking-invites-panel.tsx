@@ -131,7 +131,7 @@ export function ClubBookingInvitesPanel({ locale, clubName, slot, existingInvite
       <div className="flex items-start gap-2">
         <UserPlus className="h-4 w-4 text-[var(--gold)] mt-0.5 shrink-0" />
         <div>
-          <p className="text-xs font-bold text-white">
+          <p className="text-xs font-bold text-foreground">
             Inviter des joueurs · {slot.court} · {slot.time}–{slot.endTime}
           </p>
           <p className="text-[10px] text-[var(--foreground-muted)] mt-1 leading-relaxed">
@@ -149,7 +149,7 @@ export function ClubBookingInvitesPanel({ locale, clubName, slot, existingInvite
           onClick={() => void generate()}
           className={cn(
             "tap-target w-full min-h-[40px] rounded-lg px-3 py-2 text-xs font-bold",
-            pending ? "bg-white/10 text-white/50" : "bg-[var(--gold)] text-black",
+            pending ? "bg-slate-100 text-white/50" : "bg-[var(--gold)] text-white",
           )}
         >
           {pending
@@ -176,7 +176,7 @@ export function ClubBookingInvitesPanel({ locale, clubName, slot, existingInvite
               key={invite.inviteId}
               className="rounded-lg border border-[var(--border)] bg-[var(--background)]/60 p-2 space-y-1"
             >
-              <p className="text-[10px] font-bold text-white">
+              <p className="text-[10px] font-bold text-foreground">
                 Place {invite.seatIndex} · {invite.sharePrice || slot.sharePrice} DT
               </p>
               {invite.url ? (

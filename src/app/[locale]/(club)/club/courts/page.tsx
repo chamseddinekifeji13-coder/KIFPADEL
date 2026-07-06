@@ -44,7 +44,7 @@ export default async function ClubCourtsPage({ params }: ClubCourtsPageProps) {
         <p className="mt-2 text-sm text-[var(--foreground-muted)]">{labels.noClubAccessSubtitle}</p>
         <Link
           href={`/${locale}/clubs/new`}
-          className="mt-5 inline-flex h-11 items-center justify-center rounded-xl bg-[var(--gold)] px-5 text-sm font-bold text-black transition-colors hover:bg-[var(--gold-dark)]"
+          className="mt-5 inline-flex h-11 items-center justify-center rounded-xl bg-[var(--gold)] px-5 text-sm font-bold text-white transition-colors hover:bg-[var(--gold-dark)]"
         >
           {labels.noClubCreateCta}
         </Link>

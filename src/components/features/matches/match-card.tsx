@@ -60,7 +60,7 @@ export function MatchCard({ match, locale = "fr", matchTypeUi, chatMessageCount,
   const detailHref = `/${locale}/matches/${match.id}`;
 
   return (
-    <Card className="p-0 overflow-hidden hover:shadow-gold-strong transition-shadow duration-200 group bg-surface rounded-3xl border-white/5">
+    <Card className="p-0 overflow-hidden hover:shadow-gold-strong transition-shadow duration-200 group bg-surface rounded-3xl border-border">
       <Link
         href={detailHref}
         prefetch={true}
@@ -73,7 +73,7 @@ export function MatchCard({ match, locale = "fr", matchTypeUi, chatMessageCount,
         />
 
         <div
-          className="relative z-10 bg-black/40 p-5 flex flex-col items-center justify-center min-w-[100px] text-white overflow-hidden group-hover:bg-white/5 transition-colors"
+          className="relative z-10 bg-black/40 p-5 flex flex-col items-center justify-center min-w-[100px] text-white overflow-hidden group-hover:bg-slate-100 transition-colors"
         >
           <div
             className="pointer-events-none absolute top-0 right-0 w-20 h-20 bg-[var(--gold)] rounded-full blur-3xl opacity-20 -mr-10 -mt-10"
@@ -83,7 +83,7 @@ export function MatchCard({ match, locale = "fr", matchTypeUi, chatMessageCount,
           <span className="text-[10px] uppercase font-black tracking-widest text-[var(--gold)]/80 mb-1">
             {dateWeekday}
           </span>
-          <span className="text-3xl font-black tracking-tighter leading-none mb-1 text-white">
+          <span className="text-3xl font-black tracking-tighter leading-none mb-1 text-foreground">
             {dateDay}
           </span>
           <span className="text-[10px] font-bold text-white/50">{formattedTime}</span>
@@ -93,7 +93,7 @@ export function MatchCard({ match, locale = "fr", matchTypeUi, chatMessageCount,
           <div className="space-y-3 text-left">
             <div className="flex justify-between items-start gap-2">
               <div className="space-y-0.5 min-w-0">
-                <h3 className="font-bold text-white group-hover:text-[var(--gold)] transition-colors line-clamp-1">
+                <h3 className="font-bold text-foreground group-hover:text-[var(--gold)] transition-colors line-clamp-1">
                   {match.clubName ?? "Club"}
                 </h3>
                 <div className="flex items-center gap-1 text-[10px] text-white/50 font-medium">
@@ -103,7 +103,7 @@ export function MatchCard({ match, locale = "fr", matchTypeUi, chatMessageCount,
                 <Badge
                   variant="secondary"
                   title={matchTypeUi.titleByType[match.match_gender_type]}
-                  className="mt-1 rounded-md bg-white/10 text-[10px] font-bold text-white/70 border-0 normal-case leading-snug text-left max-w-[220px] whitespace-normal"
+                  className="mt-1 rounded-md bg-slate-100 text-[10px] font-bold text-white/70 border-0 normal-case leading-snug text-left max-w-[220px] whitespace-normal"
                 >
                   {matchTypeUi.labelByType[match.match_gender_type] ?? match.match_gender_type}
                 </Badge>
@@ -114,7 +114,7 @@ export function MatchCard({ match, locale = "fr", matchTypeUi, chatMessageCount,
                   "shrink-0 rounded-lg",
                   slotsLeft > 0
                     ? "bg-[var(--gold)]/20 text-[var(--gold)] border-0"
-                    : "bg-white/10 text-white/50 border-0",
+                    : "bg-slate-100 text-white/50 border-0",
                 )}
               >
                 {slotsLeft > 0 ? `${slotsLeft} dispos` : "Complet"}
@@ -136,7 +136,7 @@ export function MatchCard({ match, locale = "fr", matchTypeUi, chatMessageCount,
                 <span className="text-white/50">Remplissage</span>
                 <span className="text-[var(--gold)]">{playerCount} / 4</span>
               </div>
-              <div className="h-1.5 w-full bg-white/5 rounded-full overflow-hidden">
+              <div className="h-1.5 w-full bg-slate-100 rounded-full overflow-hidden">
                 <div
                   className={cn(
                     "h-full rounded-full transition-all duration-1000 shadow-sm shadow-[var(--gold)]/20",
@@ -155,15 +155,15 @@ export function MatchCard({ match, locale = "fr", matchTypeUi, chatMessageCount,
             </div>
           </div>
 
-          <div className="pt-3 flex justify-between items-center border-t border-white/5 gap-2">
+          <div className="pt-3 flex justify-between items-center border-t border-border gap-2">
             <div className="flex items-baseline gap-1 min-w-0">
-              <span className="text-lg font-black text-white">{pricePerPlayer}</span>
+              <span className="text-lg font-black text-foreground">{pricePerPlayer}</span>
               <span className="text-[10px] font-bold text-white/50 uppercase tracking-wider">
                 DT / pers
               </span>
             </div>
             <span
-              className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[var(--gold)]/10 text-[var(--gold)] group-hover:bg-[var(--gold)] group-hover:text-black transition-all"
+              className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[var(--gold)]/10 text-[var(--gold)] group-hover:bg-[var(--gold)] group-hover:text-white transition-all"
               aria-hidden="true"
             >
               <ChevronRight className="h-5 w-5" />
@@ -172,7 +172,7 @@ export function MatchCard({ match, locale = "fr", matchTypeUi, chatMessageCount,
         </div>
       </Link>
 
-      <div className="border-t border-white/5 p-3 bg-black/20">
+      <div className="border-t border-border p-3 bg-black/20">
         <ClubDirectionsButton
           club={{
             name: match.clubName,
@@ -180,7 +180,7 @@ export function MatchCard({ match, locale = "fr", matchTypeUi, chatMessageCount,
             address: match.clubAddress ?? undefined,
           }}
           label="Itinéraire"
-          className="w-full border-white/15 bg-transparent text-white py-2.5 text-xs hover:bg-white/10"
+          className="w-full border-white/15 bg-transparent text-foreground py-2.5 text-xs hover:bg-slate-100"
         />
       </div>
     </Card>

@@ -13,15 +13,15 @@ type ButtonProps = Readonly<{
 
 const variants: Record<ButtonVariant, string> = {
   primary:
-    "bg-gold text-black shadow-gold hover:bg-gold-light active:scale-95",
+    "bg-accent-dark text-white shadow-gold hover:bg-accent active:scale-95",
   secondary:
-    "bg-surface-elevated text-white border border-gold/30 hover:bg-surface hover:border-gold/50 active:scale-95",
+    "bg-surface-elevated text-foreground border border-border hover:bg-slate-100 hover:border-gold/40 active:scale-95",
   outline:
-    "bg-transparent text-gold border border-gold/50 hover:bg-gold/10 hover:shadow-gold active:scale-95",
-  ghost: 
-    "bg-transparent text-foreground-muted hover:text-white hover:bg-white/5",
+    "bg-transparent text-gold border border-gold/50 hover:bg-accent-muted hover:shadow-gold active:scale-95",
+  ghost:
+    "bg-transparent text-foreground-muted hover:text-foreground hover:bg-slate-100",
   glass:
-    "glass-gold text-gold hover:bg-gold hover:text-black active:scale-95",
+    "glass-gold text-gold hover:bg-gold hover:text-white active:scale-95",
 };
 
 export function Button({

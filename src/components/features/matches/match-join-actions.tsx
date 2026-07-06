@@ -122,7 +122,7 @@ function TeamChoiceCard({
         <span
           className={cn(
             "text-xs font-bold uppercase tracking-wider",
-            selected ? "text-[var(--gold)]" : "text-white",
+            selected ? "text-[var(--gold)]" : "text-foreground",
           )}
         >
           {title}
@@ -141,7 +141,7 @@ function TeamChoiceCard({
               size="sm"
               className="h-6 w-6 border-[var(--border)] bg-[var(--surface-elevated)] shrink-0"
             />
-            <p className="text-xs font-medium text-white truncate flex-1">{player.displayName}</p>
+            <p className="text-xs font-medium text-foreground truncate flex-1">{player.displayName}</p>
             {player.participationPhase === "pending" ? (
               <span className="text-[9px] font-bold uppercase text-amber-300/90 shrink-0">
                 {isEn ? "pending" : "attente"}
@@ -415,7 +415,7 @@ export function MatchJoinActions({
       )}
     >
       <div className="space-y-1">
-        <p className="text-sm font-bold text-white">
+        <p className="text-sm font-bold text-foreground">
           {isPending ? labels.participationPendingTitle : labels.joinTitle}
         </p>
         <p className="text-xs text-[var(--foreground-muted)]">
@@ -502,7 +502,7 @@ export function MatchJoinActions({
               "w-full rounded-xl border-2 p-4 text-left transition-colors touch-manipulation",
               commitmentChecked
                 ? "border-[var(--gold)] bg-[var(--gold)]/10"
-                : "border-white/20 bg-white/5 hover:border-white/35",
+                : "border-white/20 bg-slate-100 hover:border-white/35",
             )}
             aria-pressed={commitmentChecked}
           >
@@ -511,7 +511,7 @@ export function MatchJoinActions({
                 className={cn(
                   "mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded border-2",
                   commitmentChecked
-                    ? "border-[var(--gold)] bg-[var(--gold)] text-black"
+                    ? "border-[var(--gold)] bg-[var(--gold)] text-white"
                     : "border-white/40 bg-transparent",
                 )}
                 aria-hidden="true"
@@ -541,7 +541,7 @@ export function MatchJoinActions({
               type="button"
               disabled={pending || !readyToConfirm}
               onClick={onConfirm}
-              className="flex-1 min-w-[140px] min-h-11 rounded-xl bg-[var(--gold)] text-black text-sm font-bold disabled:opacity-40 disabled:cursor-not-allowed touch-manipulation"
+              className="flex-1 min-w-[140px] min-h-11 rounded-xl bg-[var(--gold)] text-white text-sm font-bold disabled:opacity-40 disabled:cursor-not-allowed touch-manipulation"
             >
               {pending
                 ? isJoining
@@ -558,7 +558,7 @@ export function MatchJoinActions({
                 type="button"
                 disabled={pending}
                 onClick={onDecline}
-                className="flex-1 min-w-[120px] min-h-11 rounded-xl border border-white/20 bg-white/5 text-white text-sm font-bold disabled:opacity-40 touch-manipulation"
+                className="flex-1 min-w-[120px] min-h-11 rounded-xl border border-white/20 bg-slate-100 text-foreground text-sm font-bold disabled:opacity-40 touch-manipulation"
               >
                 {pending ? labels.declining : labels.declineParticipation}
               </button>

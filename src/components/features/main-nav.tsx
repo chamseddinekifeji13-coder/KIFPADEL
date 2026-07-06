@@ -65,7 +65,7 @@ export function MainNav({ locale, labels }: MainNavProps) {
                 "tap-target relative z-10 flex flex-col items-center justify-center gap-1.5 min-h-[56px] min-w-[68px] rounded-2xl group touch-manipulation",
                 active
                   ? "text-gold"
-                  : "text-foreground-muted [@media(hover:hover)]:hover:text-white active:text-white",
+                  : "text-foreground-muted [@media(hover:hover)]:hover:text-foreground active:text-foreground",
               )}
             >
               <div
@@ -73,7 +73,7 @@ export function MainNav({ locale, labels }: MainNavProps) {
                   "p-2.5 rounded-xl transition-[background-color,transform,border-color] duration-150",
                   active
                     ? "bg-gold/10 scale-110 shadow-gold/20 border border-gold/20"
-                    : "[@media(hover:hover)]:group-hover:bg-white/5 group-active:bg-white/10",
+                    : "[@media(hover:hover)]:group-hover:bg-slate-100 group-active:bg-slate-200",
                 )}
               >
                 <Icon
@@ -92,7 +92,7 @@ export function MainNav({ locale, labels }: MainNavProps) {
               {active && (
                 <div
                   aria-hidden="true"
-                  className="absolute -bottom-1 h-1 w-4 bg-gold rounded-full shadow-gold"
+                  className="absolute -bottom-1 h-1 w-4 bg-ball rounded-full shadow-sm"
                 />
               )}
             </Link>

@@ -565,7 +565,7 @@ export function ClubSettingsForm({ initialSettings, locale }: ClubSettingsFormPr
             "w-full h-12 rounded-xl font-bold text-sm flex items-center justify-center gap-2 transition-all",
             saved
               ? "bg-[var(--success)] text-white"
-              : "bg-[var(--gold)] text-black hover:bg-[var(--gold-dark)]",
+              : "bg-[var(--gold)] text-white hover:bg-[var(--gold-dark)]",
           )}
         >
           {saving ? (

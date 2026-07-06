@@ -52,7 +52,7 @@ export function KifTopUpPanel({ locale, packages, labels }: Props) {
   return (
     <div className="space-y-3">
       <div>
-        <h2 className="text-sm font-bold text-white">{labels.title}</h2>
+        <h2 className="text-sm font-bold text-foreground">{labels.title}</h2>
         <p className="text-xs text-white/60 mt-1">{labels.subtitle}</p>
       </div>
 
@@ -66,9 +66,9 @@ export function KifTopUpPanel({ locale, packages, labels }: Props) {
               type="button"
               disabled={pending}
               onClick={() => onBuy(pkg.id)}
-              className="rounded-2xl border border-white/15 bg-white/5 p-4 text-left hover:border-gold/50 hover:bg-gold/5 transition-colors disabled:opacity-50 touch-manipulation"
+              className="rounded-2xl border border-white/15 bg-slate-100 p-4 text-left hover:border-gold/50 hover:bg-gold/5 transition-colors disabled:opacity-50 touch-manipulation"
             >
-              <p className="text-sm font-bold text-white">{label}</p>
+              <p className="text-sm font-bold text-foreground">{label}</p>
               <p className="text-lg font-black text-gold mt-1">{formatKifAmount(total)}</p>
               {pkg.bonusAmount > 0 ? (
                 <p className="text-[10px] text-emerald-300 mt-1">

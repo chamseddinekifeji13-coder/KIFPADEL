@@ -25,7 +25,7 @@ export function TopRivals({ rivals }: TopRivalsProps) {
               key={`${rival.name}-${index}`}
               className="flex items-center gap-2 group cursor-default"
             >
-              <span className="text-sm font-bold text-white group-hover:text-gold transition-colors">
+              <span className="text-sm font-bold text-foreground group-hover:text-gold transition-colors">
                 {rival.name}
               </span>
               <span className="text-sm font-black text-gold">

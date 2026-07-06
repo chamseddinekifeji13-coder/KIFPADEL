@@ -196,7 +196,7 @@ export function ChampionshipStaffPanel({
             type="button"
             disabled={pending}
             onClick={() => runStatus("registration_open")}
-            className="rounded-xl bg-[var(--gold)] px-4 py-2 text-xs font-bold text-black"
+            className="rounded-xl bg-[var(--gold)] px-4 py-2 text-xs font-bold text-white"
           >
             {labels.leaguesDetailOpenRegistration}
           </button>
@@ -206,7 +206,7 @@ export function ChampionshipStaffPanel({
             type="button"
             disabled={pending || totalTeams < 2}
             onClick={() => runStatus("active")}
-            className="rounded-xl bg-emerald-500 px-4 py-2 text-xs font-bold text-black disabled:opacity-50"
+            className="rounded-xl bg-emerald-500 px-4 py-2 text-xs font-bold text-white disabled:opacity-50"
             title={totalTeams < 2 ? labels.leaguesDetailStartSeasonBlocked : undefined}
           >
             {labels.leaguesDetailStartSeason}
@@ -341,7 +341,7 @@ export function ChampionshipStaffPanel({
           <button
             type="submit"
             disabled={pending}
-            className="w-full rounded-xl bg-[var(--gold)] py-2 text-sm font-bold text-black"
+            className="w-full rounded-xl bg-[var(--gold)] py-2 text-sm font-bold text-white"
           >
             {pending ? labels.leaguesRecordPending : labels.leaguesRecordCta}
           </button>

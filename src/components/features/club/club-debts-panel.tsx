@@ -36,9 +36,9 @@ export function ClubDebtsPanel({ locale, debts, labels }: Props) {
   };
 
   return (
-    <section className="rounded-3xl border border-[var(--border)] bg-[var(--surface)] shadow-xl shadow-black/10 overflow-hidden">
+    <section className="rounded-3xl border border-[var(--border)] bg-[var(--surface)] shadow-xl shadow-slate-200/80 overflow-hidden">
       <div className="p-4 border-b border-[var(--border)]">
-        <h2 className="font-bold text-white text-sm">{labels.title}</h2>
+        <h2 className="font-bold text-foreground text-sm">{labels.title}</h2>
         <p className="text-[10px] text-[var(--foreground-muted)] mt-0.5">
           {debts.length} {locale === "en" ? "pending" : "en attente"}
         </p>
@@ -51,7 +51,7 @@ export function ClubDebtsPanel({ locale, debts, labels }: Props) {
           {debts.map((debt) => (
             <li key={debt.id} className="p-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
               <div className="min-w-0">
-                <p className="font-medium text-white text-sm truncate">{debt.playerName}</p>
+                <p className="font-medium text-foreground text-sm truncate">{debt.playerName}</p>
                 <p className="text-[11px] text-[var(--foreground-muted)]">
                   {debtReasonLabel(debt.reason, locale)} ·{" "}
                   {(debt.amountCents / 100).toFixed(2)} {debt.currency}
@@ -65,7 +65,7 @@ export function ClubDebtsPanel({ locale, debts, labels }: Props) {
                   className={cn(
                     "rounded-xl px-3 py-2 text-[10px] font-bold uppercase tracking-wider",
                     pendingId === debt.id
-                      ? "bg-white/5 text-white/40"
+                      ? "bg-slate-100 text-white/40"
                       : "bg-emerald-500/15 text-emerald-400 hover:bg-emerald-500/25",
                   )}
                 >
@@ -78,8 +78,8 @@ export function ClubDebtsPanel({ locale, debts, labels }: Props) {
                   className={cn(
                     "rounded-xl px-3 py-2 text-[10px] font-bold uppercase tracking-wider",
                     pendingId === debt.id
-                      ? "bg-white/5 text-white/40"
-                      : "bg-white/10 text-white/70 hover:bg-white/15",
+                      ? "bg-slate-100 text-white/40"
+                      : "bg-slate-100 text-white/70 hover:bg-white/15",
                   )}
                 >
                   {labels.waive}

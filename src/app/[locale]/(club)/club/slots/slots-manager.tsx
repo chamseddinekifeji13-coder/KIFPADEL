@@ -101,7 +101,7 @@ export function SlotsManager({
               className={cn(
                 "flex flex-col items-center px-4 py-3 rounded-xl transition-all min-w-[60px]",
                 isSelected
-                  ? "bg-[var(--gold)] text-black"
+                  ? "bg-[var(--gold)] text-white"
                   : "bg-[var(--surface)] border border-[var(--border)] text-[var(--foreground-muted)] hover:border-[var(--gold)]/30"
               )}
             >

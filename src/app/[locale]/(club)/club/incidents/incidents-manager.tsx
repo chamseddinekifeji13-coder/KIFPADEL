@@ -83,7 +83,7 @@ export function IncidentsManager({ incidents, locale }: IncidentsManagerProps) {
             className={cn(
               "px-4 py-2 rounded-lg text-sm font-medium transition-colors",
               filter === tab
-                ? "bg-[var(--gold)] text-black"
+                ? "bg-[var(--gold)] text-white"
                 : "bg-[var(--surface)] border border-[var(--border)] text-[var(--foreground-muted)] hover:text-white"
             )}
           >

@@ -22,7 +22,7 @@ export default function NotFound() {
         <div className="flex flex-col gap-2 sm:flex-row sm:justify-center">
           <Link
             href={base}
-            className="inline-flex items-center justify-center rounded-xl bg-[var(--gold)] px-6 py-3 text-sm font-bold text-black transition-all hover:bg-[var(--gold-dark)] active:scale-95 shadow-lg shadow-[var(--gold)]/10"
+            className="inline-flex items-center justify-center rounded-xl bg-[var(--gold)] px-6 py-3 text-sm font-bold text-white transition-all hover:bg-[var(--gold-dark)] active:scale-95 shadow-lg shadow-[var(--gold)]/10"
           >
             Accueil
           </Link>

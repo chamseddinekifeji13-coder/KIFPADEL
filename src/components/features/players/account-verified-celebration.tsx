@@ -21,13 +21,13 @@ export function AccountVerifiedCelebration({ locale, labels }: AccountVerifiedCe
   return (
     <div
       role="status"
-      className="relative overflow-hidden rounded-2xl border border-[var(--gold)]/30 bg-gradient-to-br from-[var(--gold)]/15 via-[var(--surface)] to-[var(--success)]/10 p-5 shadow-xl shadow-black/20"
+      className="relative overflow-hidden rounded-2xl border border-[var(--gold)]/30 bg-gradient-to-br from-[var(--gold)]/15 via-[var(--surface)] to-[var(--success)]/10 p-5 shadow-xl shadow-slate-300/60"
     >
       <button
         type="button"
         onClick={dismiss}
         aria-label={labels.dismiss}
-        className="absolute right-3 top-3 rounded-lg p-1.5 text-[var(--foreground-muted)] hover:bg-white/10 hover:text-white transition-colors"
+        className="absolute right-3 top-3 rounded-lg p-1.5 text-[var(--foreground-muted)] hover:bg-slate-100 hover:text-foreground transition-colors"
       >
         <X className="h-4 w-4" />
       </button>
@@ -37,7 +37,7 @@ export function AccountVerifiedCelebration({ locale, labels }: AccountVerifiedCe
           <Trophy className="h-6 w-6 text-[var(--gold)]" />
         </div>
         <div className="space-y-2 min-w-0">
-          <p className="text-lg font-bold text-white leading-snug">{labels.title}</p>
+          <p className="text-lg font-bold text-foreground leading-snug">{labels.title}</p>
           <p className="text-sm text-[var(--foreground-muted)] leading-relaxed">{labels.body}</p>
         </div>
       </div>
@@ -45,7 +45,7 @@ export function AccountVerifiedCelebration({ locale, labels }: AccountVerifiedCe
       <div className="mt-5 flex flex-col gap-2 sm:flex-row sm:flex-wrap">
         <Link
           href={`/${locale}/book`}
-          className="inline-flex h-11 flex-1 items-center justify-center gap-2 rounded-xl bg-[var(--gold)] px-4 text-sm font-bold text-black hover:bg-[var(--gold-dark)] transition-colors"
+          className="inline-flex h-11 flex-1 items-center justify-center gap-2 rounded-xl bg-[var(--gold)] px-4 text-sm font-bold text-white hover:bg-[var(--gold-dark)] transition-colors"
         >
           <Calendar className="h-4 w-4" />
           {labels.ctaBook}
@@ -59,7 +59,7 @@ export function AccountVerifiedCelebration({ locale, labels }: AccountVerifiedCe
         </Link>
         <Link
           href={`/${locale}/play-now`}
-          className="inline-flex h-11 flex-1 items-center justify-center gap-2 rounded-xl border border-white/10 bg-white/5 px-4 text-sm font-bold text-white hover:bg-white/10 transition-colors"
+          className="inline-flex h-11 flex-1 items-center justify-center gap-2 rounded-xl border border-border bg-slate-100 px-4 text-sm font-bold text-foreground hover:bg-slate-100 transition-colors"
         >
           <Swords className="h-4 w-4" />
           {labels.ctaPlayNow}
@@ -69,7 +69,7 @@ export function AccountVerifiedCelebration({ locale, labels }: AccountVerifiedCe
       <button
         type="button"
         onClick={dismiss}
-        className="mt-3 w-full text-center text-xs font-medium text-[var(--foreground-muted)] hover:text-white transition-colors"
+        className="mt-3 w-full text-center text-xs font-medium text-[var(--foreground-muted)] hover:text-foreground transition-colors"
       >
         {labels.dismiss}
       </button>

@@ -37,7 +37,7 @@ export default async function AdminLayout({
         <div className="max-w-7xl mx-auto flex justify-between items-center flex-wrap gap-3">
           <h1 className="font-black tracking-tighter text-xl">
             KIF<span className="text-gold">PADEL</span>{" "}
-            <span className="text-xs uppercase bg-gold text-black px-2 py-0.5 rounded ml-2">{a.badge}</span>
+            <span className="text-xs uppercase bg-gold text-white px-2 py-0.5 rounded ml-2">{a.badge}</span>
           </h1>
           <nav className="flex flex-wrap gap-4 md:gap-6 text-sm font-bold items-center">
             <a href={`/${locale}/admin`} className="hover:text-gold transition-colors">

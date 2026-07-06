@@ -116,7 +116,7 @@ export function ChampionshipCreateForm({ locale, labels }: Props) {
       <button
         type="submit"
         disabled={pending}
-        className="w-full rounded-xl bg-[var(--gold)] py-3 text-sm font-bold text-black disabled:opacity-60"
+        className="w-full rounded-xl bg-[var(--gold)] py-3 text-sm font-bold text-white disabled:opacity-60"
       >
         {pending ? labels.leaguesCreatePending : labels.leaguesCreateCta}
       </button>

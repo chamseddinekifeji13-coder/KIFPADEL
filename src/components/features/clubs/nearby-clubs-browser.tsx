@@ -234,8 +234,8 @@ export function NearbyClubsBrowser({ clubs, locale }: NearbyClubsBrowserProps) {
             onClick={() => setSelectedCity(city)}
             className={`inline-flex min-h-11 items-center whitespace-nowrap rounded-full px-4 text-xs font-bold transition-all border ${
               isSelected
-                ? "bg-gold text-black border-gold shadow-gold"
-                : "bg-surface-elevated text-foreground-muted border-white/5 hover:border-gold/30 hover:text-white"
+                ? "bg-gold text-white border-gold shadow-gold"
+                : "bg-surface-elevated text-foreground-muted border-border hover:border-gold/30 hover:text-foreground"
             }`}
           >
             {city}
@@ -249,7 +249,7 @@ export function NearbyClubsBrowser({ clubs, locale }: NearbyClubsBrowserProps) {
         <button
           type="button"
           onClick={handleLocateMe}
-          className="inline-flex items-center gap-2 rounded-full bg-gold px-4 py-2 text-[10px] font-black uppercase tracking-widest text-black hover:bg-gold-light active:scale-95 shadow-gold transition-all"
+          className="inline-flex items-center gap-2 rounded-full bg-gold px-4 py-2 text-[10px] font-black uppercase tracking-widest text-white hover:bg-gold-light active:scale-95 shadow-gold transition-all"
           disabled={loadingGeo}
         >
           <LocateFixed className="h-3 w-3" />
@@ -285,7 +285,7 @@ export function NearbyClubsBrowser({ clubs, locale }: NearbyClubsBrowserProps) {
             <button
               type="button"
               onClick={handleLocateMe}
-              className="inline-flex items-center rounded-xl border border-white/10 bg-surface px-4 py-2 text-[10px] font-black uppercase tracking-widest text-amber-400 hover:bg-white/5 transition-all"
+              className="inline-flex items-center rounded-xl border border-border bg-surface px-4 py-2 text-[10px] font-black uppercase tracking-widest text-amber-400 hover:bg-slate-100 transition-all"
             >
               {locale === "en" ? "Retry" : "Réessayer"}
             </button>

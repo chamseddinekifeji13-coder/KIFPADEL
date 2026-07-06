@@ -234,7 +234,7 @@ export function TournamentStaffPanel({
             className={cn(
               "rounded-xl px-4 py-2 text-xs font-bold",
               canGenerateSchedule && !pending
-                ? "bg-[var(--gold)] text-black"
+                ? "bg-[var(--gold)] text-white"
                 : "bg-white/5 text-white/40",
             )}
           >
@@ -274,7 +274,7 @@ export function TournamentStaffPanel({
                 className={cn(
                   "rounded-xl px-4 py-2 text-xs font-bold",
                   pending === null
-                    ? "bg-[var(--gold)] text-black"
+                    ? "bg-[var(--gold)] text-white"
                     : "bg-white/5 text-white/40",
                 )}
               >

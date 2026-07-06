@@ -34,6 +34,18 @@ export function AuthPageShell({
 
   return (
     <div className="mx-auto flex w-full max-w-md flex-col gap-6 pb-8 animate-fade-in">
+      <div className="relative h-32 w-full overflow-hidden rounded-2xl shadow-premium sm:h-36">
+        <Image
+          src="/images/hero-padel.jpg"
+          alt=""
+          fill
+          className="object-cover"
+          sizes="(max-width: 448px) 100vw, 448px"
+          priority
+        />
+        <div className="absolute inset-0 bg-gradient-to-t from-white via-white/30 to-transparent" aria-hidden />
+      </div>
+
       {backHref ? (
         <Link
           href={backHref}
@@ -49,8 +61,8 @@ export function AuthPageShell({
           <Image src="/icons/icon.svg" alt="Kifpadel" width={64} height={64} className="h-full w-full object-contain" />
         </div>
         <div className="space-y-2">
-          <p className="text-[10px] font-black uppercase tracking-[0.35em] text-[var(--gold)]">Kifpadel</p>
-          <h1 className="text-2xl font-black uppercase tracking-tight text-white">{title}</h1>
+          <p className="text-[10px] font-black uppercase tracking-[0.35em] text-ball-dark">Kifpadel</p>
+          <h1 className="text-2xl font-black uppercase tracking-tight text-foreground">{title}</h1>
           <p className="text-sm leading-relaxed text-[var(--foreground-muted)]">{subtitle}</p>
         </div>
       </header>
@@ -77,9 +89,9 @@ export function AuthPageShell({
                 <div
                   className={cn(
                     "flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-xs font-black",
-                    active && "bg-[var(--gold)] text-black",
-                    done && "bg-[var(--gold)]/20 text-[var(--gold)]",
-                    !active && !done && "bg-white/5 text-[var(--foreground-muted)]",
+                    active && "bg-[var(--gold)] text-white",
+                    done && !active && "bg-accent-muted text-gold",
+                    !active && !done && "bg-slate-100 text-[var(--foreground-muted)]",
                   )}
                 >
                   {stepNumber}
@@ -87,7 +99,7 @@ export function AuthPageShell({
                 <span
                   className={cn(
                     "hidden text-[10px] font-bold uppercase tracking-wider sm:inline",
-                    active ? "text-white" : "text-[var(--foreground-muted)]",
+                    active ? "text-foreground" : "text-[var(--foreground-muted)]",
                   )}
                 >
                   {label}

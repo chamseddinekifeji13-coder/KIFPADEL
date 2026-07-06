@@ -48,7 +48,7 @@ export function AdminDeleteAccountForm({
       />
       <button
         type="submit"
-        className="w-full h-9 rounded-lg bg-red-800 text-white text-xs font-bold hover:bg-red-900 transition-colors"
+        className="w-full h-9 rounded-lg bg-red-800 text-foreground text-xs font-bold hover:bg-red-900 transition-colors"
       >
         {buttonLabel}
       </button>

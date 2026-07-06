@@ -27,7 +27,7 @@ export function InvitePlayerButton({
     <Link
       href={`/${locale}/matches/create?${q.toString()}`}
       prefetch={false}
-      className="relative z-10 inline-flex min-h-[44px] shrink-0 items-center justify-center text-[10px] font-black uppercase tracking-widest text-black px-4 py-2 rounded-xl bg-gold hover:bg-gold-light active:scale-95 transition-all shadow-gold touch-manipulation select-none"
+      className="relative z-10 inline-flex min-h-[44px] shrink-0 items-center justify-center text-[10px] font-black uppercase tracking-widest text-white px-4 py-2 rounded-xl bg-gold hover:bg-gold-light active:scale-95 transition-all shadow-gold touch-manipulation select-none"
     >
       {label}
     </Link>

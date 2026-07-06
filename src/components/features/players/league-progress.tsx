@@ -31,11 +31,11 @@ export function LeagueProgress({ sportRating, currentLeague }: LeagueProgressPro
         <span className="text-[10px] font-black text-foreground-muted uppercase tracking-widest">
           {progress.isMaxTier ? "P1000" : `Vers ${progress.nextTierLabel ?? "suivante"}`}
         </span>
-        <span className="text-sm font-bold text-white">
+        <span className="text-sm font-bold text-foreground">
           {sportRating} <span className="text-gold font-black">ELO sport</span>
         </span>
       </div>
-      <div className="h-2 w-full bg-surface-elevated border border-white/5 rounded-full overflow-hidden shadow-inner">
+      <div className="h-2 w-full bg-surface-elevated border border-border rounded-full overflow-hidden shadow-inner">
         <div
           className={cn(
             "h-full rounded-full transition-all duration-1000 ease-out shadow-gold",

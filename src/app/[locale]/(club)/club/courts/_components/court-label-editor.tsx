@@ -108,7 +108,7 @@ export function CourtLabelEditor({
       <button
         type="submit"
         disabled={pending || unchanged || trimmed.length === 0}
-        className="inline-flex h-9 shrink-0 items-center justify-center rounded-lg bg-[var(--gold)] px-4 text-xs font-bold text-black transition-colors hover:bg-[var(--gold-dark)] disabled:cursor-not-allowed disabled:opacity-40"
+        className="inline-flex h-9 shrink-0 items-center justify-center rounded-lg bg-[var(--gold)] px-4 text-xs font-bold text-white transition-colors hover:bg-[var(--gold-dark)] disabled:cursor-not-allowed disabled:opacity-40"
       >
         {pending ? (
           <>

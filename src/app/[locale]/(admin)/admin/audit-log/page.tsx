@@ -182,7 +182,7 @@ export default async function AdminAuditLogPage({ params, searchParams }: Props)
               className="h-9 rounded-lg border border-slate-200 px-2 text-xs w-full"
             />
           </div>
-          <button type="submit" className="h-9 px-4 rounded-xl bg-gold text-black text-xs font-bold">
+          <button type="submit" className="h-9 px-4 rounded-xl bg-gold text-white text-xs font-bold">
             Filtrer
           </button>
         </form>

@@ -181,7 +181,7 @@ export function PhoneVerificationForm({
           <Phone className="h-5 w-5 text-[var(--gold)]" />
         </div>
         <div>
-          <h2 className="font-bold text-white">{labels.title}</h2>
+          <h2 className="font-bold text-foreground">{labels.title}</h2>
           <p className="text-xs text-[var(--foreground-muted)]">{labels.subtitle}</p>
         </div>
       </div>
@@ -194,7 +194,7 @@ export function PhoneVerificationForm({
                 <Trophy className="h-5 w-5 text-[var(--gold)]" />
               </div>
               <div className="space-y-2">
-                <p className="font-bold text-white leading-snug">
+                <p className="font-bold text-foreground leading-snug">
                   {labels.verifiedCelebrationTitle ?? labels.verifiedTitle}
                 </p>
                 {labels.verifiedCelebrationBody ? (
@@ -232,7 +232,7 @@ export function PhoneVerificationForm({
               {labels.phoneLabel}
             </label>
             <div className="flex gap-2">
-              <div className="h-12 px-4 rounded-xl bg-[var(--background)] border border-[var(--border)] flex items-center text-white font-medium">
+              <div className="h-12 px-4 rounded-xl bg-[var(--background)] border border-[var(--border)] flex items-center text-foreground font-medium">
                 +216
               </div>
               <input
@@ -241,7 +241,7 @@ export function PhoneVerificationForm({
                 onChange={(e) => setPhone(e.target.value.replace(/\D/g, "").slice(0, 8))}
                 placeholder="22 123 456"
                 disabled={usesOtp && codeSent}
-                className="flex-1 h-12 px-4 rounded-xl bg-[var(--background)] border border-[var(--border)] text-white placeholder:text-[var(--foreground-muted)] focus:outline-none focus:border-[var(--gold)] transition-colors disabled:opacity-50"
+                className="flex-1 h-12 px-4 rounded-xl bg-[var(--background)] border border-[var(--border)] text-foreground placeholder:text-[var(--foreground-muted)] focus:outline-none focus:border-[var(--gold)] transition-colors disabled:opacity-50"
               />
             </div>
           </div>
@@ -251,7 +251,7 @@ export function PhoneVerificationForm({
               type="button"
               onClick={handleConfirmInstant}
               disabled={phone.length < 8 || loading}
-              className="w-full h-12 rounded-xl bg-[var(--gold)] text-black font-bold text-sm hover:bg-[var(--gold-dark)] transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+              className="w-full h-12 rounded-xl bg-[var(--gold)] text-white font-bold text-sm hover:bg-[var(--gold-dark)] transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
             >
               {loading ? labels.confirming : labels.confirmPhone}
             </button>
@@ -260,7 +260,7 @@ export function PhoneVerificationForm({
               type="button"
               onClick={handleSendCode}
               disabled={phone.length < 8 || loading}
-              className="w-full h-12 rounded-xl bg-[var(--gold)] text-black font-bold text-sm hover:bg-[var(--gold-dark)] transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+              className="w-full h-12 rounded-xl bg-[var(--gold)] text-white font-bold text-sm hover:bg-[var(--gold-dark)] transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
             >
               {loading ? labels.sending : labels.sendCode}
             </button>
@@ -279,7 +279,7 @@ export function PhoneVerificationForm({
                 value={verificationCode}
                 onChange={(e) => setVerificationCode(e.target.value.replace(/\D/g, "").slice(0, 6))}
                 placeholder={labels.codePlaceholder}
-                className="w-full h-12 px-4 rounded-xl bg-[var(--background)] border border-[var(--border)] text-white text-center text-2xl tracking-[0.5em] placeholder:text-[var(--foreground-muted)] placeholder:text-base placeholder:tracking-normal focus:outline-none focus:border-[var(--gold)] transition-colors"
+                className="w-full h-12 px-4 rounded-xl bg-[var(--background)] border border-[var(--border)] text-foreground text-center text-2xl tracking-[0.5em] placeholder:text-[var(--foreground-muted)] placeholder:text-base placeholder:tracking-normal focus:outline-none focus:border-[var(--gold)] transition-colors"
               />
               <button
                 type="button"
@@ -302,7 +302,7 @@ export function PhoneVerificationForm({
                   type="button"
                   onClick={handleChangePhone}
                   disabled={loading}
-                  className="w-full text-xs text-[var(--foreground-muted)] hover:text-white disabled:opacity-50"
+                  className="w-full text-xs text-[var(--foreground-muted)] hover:text-foreground disabled:opacity-50"
                 >
                   {labels.changePhone}
                 </button>

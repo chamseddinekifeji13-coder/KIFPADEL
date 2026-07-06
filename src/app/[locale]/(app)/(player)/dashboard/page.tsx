@@ -139,7 +139,7 @@ export default async function PlayerDashboardPage({ params }: { params: Promise<
           <div className="w-full max-w-sm space-y-6">
             <h3 className="text-[10px] font-black text-foreground-muted uppercase tracking-[0.3em] text-center lg:text-left mb-6">Actions</h3>
             <div className="grid grid-cols-2 gap-4">
-              <Link href={`/${locale}/play-now`} className="flex flex-col items-center gap-4 p-6 glass-gold rounded-[2rem] hover:bg-gold hover:text-black transition-all group active:scale-95 shadow-lg">
+              <Link href={`/${locale}/play-now`} className="flex flex-col items-center gap-4 p-6 glass-gold rounded-[2rem] hover:bg-gold hover:text-white transition-all group active:scale-95 shadow-lg">
                 <Trophy className="h-8 w-8" />
                 <span className="text-[11px] font-black uppercase tracking-widest">Jouer</span>
               </Link>

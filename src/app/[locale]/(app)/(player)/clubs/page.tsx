@@ -56,7 +56,7 @@ export default async function ClubsPage({ params, searchParams }: ClubsPageProps
         />
         <button
           type="submit"
-          className="h-11 rounded-xl bg-[var(--gold)] px-4 text-sm font-bold text-black transition-colors hover:bg-[var(--gold-dark)]"
+          className="h-11 rounded-xl bg-[var(--gold)] px-4 text-sm font-bold text-white transition-colors hover:bg-[var(--gold-dark)]"
         >
           {isEn ? "Search" : "Rechercher"}
         </button>

@@ -55,7 +55,7 @@ export function RatingHistoryPanel({ locale, events, stats }: Props) {
                       minute: "2-digit",
                     })}
                   </p>
-                  <p className="text-sm text-white">
+                  <p className="text-sm text-foreground">
                     {event.oldRating} → <span className="font-bold">{event.newRating}</span> ELO
                   </p>
                 </div>
@@ -111,7 +111,7 @@ function StatChip({
           accent === "gold" && "text-[var(--gold)]",
           accent === "success" && "text-emerald-300",
           accent === "danger" && "text-rose-300",
-          !accent && "text-white",
+          !accent && "text-foreground",
         )}
       >
         {value}

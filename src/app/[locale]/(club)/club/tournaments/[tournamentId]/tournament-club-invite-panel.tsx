@@ -63,7 +63,7 @@ export function TournamentClubInvitePanel({
           onClick={() => respond("accepted")}
           className={cn(
             "rounded-xl px-4 py-2 text-xs font-bold",
-            pending ? "bg-white/10 text-white/40" : "bg-[var(--gold)] text-black",
+            pending ? "bg-white/10 text-white/40" : "bg-[var(--gold)] text-white",
           )}
         >
           Accepter

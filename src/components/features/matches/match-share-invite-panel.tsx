@@ -33,7 +33,7 @@ export function MatchShareInvitePanel({ locale, matchId, clubName, spotsLeft }: 
       <div className="flex items-start gap-2">
         <Users className="h-5 w-5 text-[var(--gold)] shrink-0 mt-0.5" />
         <div>
-          <p className="text-sm font-bold text-white">
+          <p className="text-sm font-bold text-foreground">
             {isEn ? "Complete your match" : "Complétez votre match"}
           </p>
           <p className="text-xs text-[var(--foreground-muted)] mt-1 leading-relaxed">
@@ -46,7 +46,7 @@ export function MatchShareInvitePanel({ locale, matchId, clubName, spotsLeft }: 
       <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
         <Link
           href={findPlayersHref}
-          className="inline-flex min-h-[44px] items-center justify-center rounded-xl bg-[var(--gold)] text-[10px] font-black uppercase tracking-widest text-black"
+          className="inline-flex min-h-[44px] items-center justify-center rounded-xl bg-[var(--gold)] text-[10px] font-black uppercase tracking-widest text-white"
         >
           {isEn ? "Find players" : "Trouver des joueurs"}
         </Link>

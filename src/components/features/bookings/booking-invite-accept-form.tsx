@@ -134,7 +134,7 @@ export function BookingInviteAcceptForm({
         type="button"
         disabled={pending || !paymentMethod}
         onClick={() => void onAccept()}
-        className="tap-target w-full min-h-[48px] rounded-xl bg-[var(--gold)] text-black text-sm font-bold disabled:opacity-50"
+        className="tap-target w-full min-h-[48px] rounded-xl bg-[var(--gold)] text-white text-sm font-bold disabled:opacity-50"
       >
         {pending
           ? locale === "en"

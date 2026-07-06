@@ -78,7 +78,7 @@ export function ReferralSharePanel({
   return (
     <div
       className={cn(
-        "relative overflow-hidden rounded-2xl border border-[var(--gold)]/25 bg-gradient-to-br from-[var(--gold)]/10 via-[var(--surface)] to-[var(--surface-elevated)] p-5 shadow-lg shadow-black/10",
+        "relative overflow-hidden rounded-2xl border border-[var(--gold)]/25 bg-gradient-to-br from-[var(--gold)]/10 via-[var(--surface)] to-[var(--surface-elevated)] p-5 shadow-lg shadow-slate-200/80",
         className,
       )}
     >
@@ -87,12 +87,12 @@ export function ReferralSharePanel({
           <Users className="h-5 w-5 text-[var(--gold)]" />
         </div>
         <div className="min-w-0 space-y-1">
-          <h2 className="text-base font-bold text-white">{labels.title}</h2>
+          <h2 className="text-base font-bold text-foreground">{labels.title}</h2>
           <p className="text-xs text-[var(--foreground-muted)] leading-relaxed">{labels.subtitle}</p>
         </div>
       </div>
 
-      <div className="mt-4 rounded-xl border border-white/5 bg-black/20 p-4">
+      <div className="mt-4 rounded-xl border border-border bg-black/20 p-4">
         <p className="text-[10px] font-bold uppercase tracking-widest text-[var(--gold)] mb-2">
           {labels.previewTitle}
         </p>
@@ -106,7 +106,7 @@ export function ReferralSharePanel({
         <button
           type="button"
           onClick={() => void onCopy()}
-          className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-[var(--gold)] px-4 text-xs font-black uppercase tracking-wider text-black hover:bg-[var(--gold-light)] transition-colors"
+          className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-[var(--gold)] px-4 text-xs font-black uppercase tracking-wider text-white hover:bg-[var(--gold-light)] transition-colors"
         >
           <Copy className="h-4 w-4" />
           {labels.copyCta}
@@ -123,7 +123,7 @@ export function ReferralSharePanel({
           type="button"
           disabled={pending}
           onClick={() => void onShare()}
-          className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border border-white/10 bg-white/5 px-4 text-xs font-black uppercase tracking-wider text-white hover:bg-white/10 transition-colors disabled:opacity-50"
+          className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border border-border bg-slate-100 px-4 text-xs font-black uppercase tracking-wider text-foreground hover:bg-slate-100 transition-colors disabled:opacity-50"
         >
           <Share2 className="h-4 w-4" />
           {pending ? "…" : labels.shareCta}

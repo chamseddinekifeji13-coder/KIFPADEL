@@ -182,7 +182,7 @@ export function ChampionshipEntriesPanel({
         <button
           type="submit"
           disabled={pending || playerOptions.length === 0}
-          className="w-full rounded-xl bg-[var(--gold)] py-2 text-sm font-bold text-black disabled:opacity-50"
+          className="w-full rounded-xl bg-[var(--gold)] py-2 text-sm font-bold text-white disabled:opacity-50"
         >
           {pending ? labels.leaguesDetailAddTeamPending : labels.leaguesDetailAddTeamCta}
         </button>

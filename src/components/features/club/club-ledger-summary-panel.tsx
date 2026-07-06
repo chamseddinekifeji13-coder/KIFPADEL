@@ -23,10 +23,10 @@ export function ClubLedgerSummaryPanel({ locale, summary, labels, playersHref }:
   const isEn = locale === "en";
 
   return (
-    <section className="rounded-3xl border border-[var(--border)] bg-[var(--surface)] shadow-xl shadow-black/10 overflow-hidden">
+    <section className="rounded-3xl border border-[var(--border)] bg-[var(--surface)] shadow-xl shadow-slate-200/80 overflow-hidden">
       <div className="p-4 border-b border-[var(--border)] flex flex-wrap items-start justify-between gap-3">
         <div>
-          <h2 className="font-bold text-white text-sm">{labels.title}</h2>
+          <h2 className="font-bold text-foreground text-sm">{labels.title}</h2>
           <p className="text-[10px] text-[var(--foreground-muted)] mt-0.5">{labels.subtitle}</p>
         </div>
         <p className="text-2xl font-black text-[var(--gold)]">{formatKifAmount(summary.totalCredits)}</p>
@@ -39,7 +39,7 @@ export function ClubLedgerSummaryPanel({ locale, summary, labels, playersHref }:
           { label: labels.tournaments, value: summary.tournamentCredits },
         ].map((item) => (
           <div key={item.label} className="bg-[var(--surface)] p-3 text-center">
-            <p className="text-sm font-bold text-white">{formatKifAmount(item.value)}</p>
+            <p className="text-sm font-bold text-foreground">{formatKifAmount(item.value)}</p>
             <p className="text-[9px] uppercase tracking-wider text-[var(--foreground-muted)] mt-1">
               {item.label}
             </p>
@@ -61,7 +61,7 @@ export function ClubLedgerSummaryPanel({ locale, summary, labels, playersHref }:
                 className="flex items-center justify-between gap-3 text-xs border-b border-[var(--border)] pb-2 last:border-0 last:pb-0"
               >
                 <div className="min-w-0">
-                  <p className="font-semibold text-white truncate">
+                  <p className="font-semibold text-foreground truncate">
                     {ledgerTypeLabel(entry.type, locale)}
                   </p>
                   <p className="text-[10px] text-[var(--foreground-muted)] truncate">

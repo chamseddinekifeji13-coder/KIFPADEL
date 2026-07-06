@@ -68,7 +68,7 @@ export function ClubAlertSubscribe({
           <Bell className="h-5 w-5" />
         </div>
         <div className="min-w-0 flex-1 space-y-1">
-          <h2 className="text-sm font-bold text-white">{labels.title}</h2>
+          <h2 className="text-sm font-bold text-foreground">{labels.title}</h2>
           <p className="text-xs leading-5 text-[var(--foreground-muted)]">{labels.description}</p>
         </div>
         {allClubsAlerts ? (
@@ -84,8 +84,8 @@ export function ClubAlertSubscribe({
               "mt-1 shrink-0 inline-flex min-h-11 items-center gap-1.5 rounded-lg px-3 py-2 text-xs font-bold transition-colors touch-manipulation",
               "focus:outline-none focus:ring-2 focus:ring-[var(--gold)]/60 focus:ring-offset-2 focus:ring-offset-black",
               effectivelySubscribed
-                ? "border border-[var(--border)] bg-[var(--surface-elevated)] text-white hover:bg-white/5"
-                : "bg-[var(--gold)] text-black hover:bg-[var(--gold-light)]",
+                ? "border border-[var(--border)] bg-[var(--surface-elevated)] text-foreground hover:bg-slate-100"
+                : "bg-[var(--gold)] text-white hover:bg-[var(--gold-light)]",
               pending ? "opacity-70" : "",
             ].join(" ")}
           >

@@ -1,33 +1,49 @@
 @import "tailwindcss";
 
 :root {
-  /* Premium Dark Theme - Deep Black & Vibrant Gold */
-  --background: #000000;
-  --background-elevated: #080808;
-  --foreground: #ffffff;
-  --foreground-muted: #999999;
-  --surface: #0c0c0c;
-  --surface-elevated: #151515;
-  --border: rgba(255, 255, 255, 0.1);
-  
-  /* Brand Colors - Vibrant Gold */
-  --gold: oklch(0.85 0.2 90);
-  --gold-light: oklch(0.9 0.15 90);
-  --gold-dark: oklch(0.7 0.25 90);
-  --gold-glow: oklch(0.85 0.2 90 / 0.15);
-  --gold-gradient: linear-gradient(135deg, oklch(0.85 0.2 90) 0%, oklch(0.9 0.15 90) 50%, oklch(0.7 0.25 90) 100%);
-  
-  /* Status Colors */
+  /* Sport Light — blanc chaud, bleu électrique, slate doux (pas de vert / noir pur) */
+  --background: #f4f7fb;
+  --background-elevated: #ffffff;
+  --foreground: #1e293b;
+  --foreground-muted: #64748b;
+  --surface: #ffffff;
+  --surface-elevated: #f1f5f9;
+  --border: #e2e8f0;
+
+  /* Accent — bleu court moderne (aligné icône Kifpadel) */
+  --accent: #0284c7;
+  --accent-light: #38bdf8;
+  --accent-dark: #0369a1;
+  --accent-muted: #e0f2fe;
+  --accent-glow: rgb(2 132 199 / 0.2);
+  --accent-gradient: linear-gradient(135deg, #38bdf8 0%, #0284c7 55%, #0369a1 100%);
+
+  /* Touche balle de tennis — jaune-vert fluo (accents, badges, logo) */
+  --ball: #cce635;
+  --ball-light: #ddf55a;
+  --ball-dark: #a8c420;
+  --ball-muted: #f3fadc;
+  --ball-gradient: linear-gradient(135deg, #eef9a8 0%, #cce635 45%, #b8d42a 100%);
+
+  /* Alias legacy — boutons & liens = bleu */
+  --gold: var(--accent);
+  --gold-light: var(--accent-light);
+  --gold-dark: var(--accent-dark);
+  --gold-glow: var(--accent-glow);
+  --gold-gradient: var(--accent-gradient);
+
+  --sky: #38bdf8;
+  --sky-muted: #e0f2fe;
+
   --success: #10b981;
-  --success-muted: #064e3b;
+  --success-muted: #d1fae5;
   --warning: #f59e0b;
-  --warning-muted: #78350f;
+  --warning-muted: #fef3c7;
   --danger: #ef4444;
-  --danger-muted: #7f1d1d;
-  
-  /* Legacy compatibility */
-  --primary: var(--gold);
-  --primary-strong: var(--gold-dark);
+  --danger-muted: #fee2e2;
+
+  --primary: var(--accent);
+  --primary-strong: var(--accent-dark);
 }
 
 @theme inline {
@@ -37,35 +53,54 @@
   --color-gold: var(--gold);
   --color-gold-light: var(--gold-light);
   --color-gold-dark: var(--gold-dark);
+  --color-accent: var(--accent);
+  --color-accent-light: var(--accent-light);
+  --color-accent-dark: var(--accent-dark);
+  --color-accent-muted: var(--accent-muted);
+  --color-ball: var(--ball);
+  --color-ball-light: var(--ball-light);
+  --color-ball-dark: var(--ball-dark);
+  --color-ball-muted: var(--ball-muted);
   --color-surface: var(--surface);
   --color-surface-elevated: var(--surface-elevated);
   --color-border: var(--border);
   --color-muted: var(--foreground-muted);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
-  
-  --shadow-gold: 0 4px 20px -5px rgba(212, 175, 55, 0.2);
-  --shadow-gold-strong: 0 10px 40px -10px rgba(212, 175, 55, 0.4);
-  --shadow-premium: 0 20px 40px -10px rgba(0, 0, 0, 0.8);
+
+  --shadow-gold: 0 4px 20px -5px rgb(2 132 199 / 0.22);
+  --shadow-gold-strong: 0 10px 32px -8px rgb(2 132 199 / 0.32);
+  --shadow-premium: 0 8px 30px -12px rgb(15 23 42 / 0.12);
+}
+
+/* Texte lisible sur boutons bleus (évite noir / blanc sur bleu clair) */
+button.bg-gold,
+a.bg-gold,
+button.bg-accent-dark,
+a.bg-accent-dark,
+button.bg-accent,
+a.bg-accent,
+button[class*="bg-[var(--gold)]"],
+a[class*="bg-[var(--gold)]"] {
+  color: #ffffff;
 }
 
 @layer utilities {
   .glass {
-    @apply bg-surface/80 backdrop-blur-xl border border-white/5;
+    @apply bg-white/90 backdrop-blur-xl border border-border shadow-premium;
   }
   .glass-gold {
-    @apply bg-surface/80 backdrop-blur-xl border border-gold/20 shadow-gold;
+    @apply bg-white/95 backdrop-blur-xl border border-gold/25 shadow-gold;
   }
-  /* Mobile : blur GPU coûteux → fond quasi plein, taps plus réactifs */
   @media (max-width: 768px) {
     .glass,
     .glass-gold {
       backdrop-filter: none;
       -webkit-backdrop-filter: none;
-      background: color-mix(in oklab, var(--surface) 94%, transparent);
+      background: var(--surface);
     }
     .glass-gold {
-      background: color-mix(in oklab, var(--surface) 94%, var(--gold) 6%);
+      border-color: color-mix(in oklab, var(--gold) 30%, var(--border));
     }
   }
   .tap-target {
@@ -92,12 +127,12 @@
     cursor: pointer;
   }
   .border-gold-glow {
-    @apply border border-gold/30 shadow-gold/20;
+    @apply border border-gold/35 shadow-gold/30;
   }
   .border-gold-gradient {
     border: 1px solid transparent;
-    background: linear-gradient(var(--background), var(--background)) padding-box,
-                var(--gold-gradient) border-box;
+    background: linear-gradient(var(--surface), var(--surface)) padding-box,
+      var(--gold-gradient) border-box;
   }
   .bg-gold-gradient {
     background: var(--gold-gradient);
@@ -106,6 +141,14 @@
     background: var(--gold-gradient);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
+  }
+  .text-ball-gradient {
+    background: var(--ball-gradient);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .bg-ball-muted {
+    background: var(--ball-muted);
   }
 }
 
@@ -129,7 +172,6 @@ body {
   overscroll-behavior-y: none;
 }
 
-/* iOS Safari / PWA : hauteur viewport + scroll plus prévisible */
 @supports (-webkit-touch-callout: none) {
   html {
     height: -webkit-fill-available;
@@ -137,16 +179,11 @@ body {
 
   body {
     min-height: -webkit-fill-available;
-  }
-
-  /* PWA iOS : éviter que le contenu passe sous l’encoche / la barre d’accueil */
-  body {
     padding-left: env(safe-area-inset-left);
     padding-right: env(safe-area-inset-right);
   }
 }
 
-/* Écrans tactiles (iOS/Android) : retour immédiat au doigt, pas de zoom sur les champs */
 @media (hover: none) and (pointer: coarse) {
   a,
   button,
@@ -186,16 +223,14 @@ button,
   touch-action: manipulation;
 }
 
-/* Premium selection highlight */
 ::selection {
-  background: var(--gold);
-  color: var(--background);
+  background: var(--accent-muted);
+  color: var(--foreground);
 }
 
-/* Scrollbar styling for dark theme */
 ::-webkit-scrollbar {
-  width: 5px;
-  height: 5px;
+  width: 6px;
+  height: 6px;
 }
 
 ::-webkit-scrollbar-track {
@@ -203,7 +238,7 @@ button,
 }
 
 ::-webkit-scrollbar-thumb {
-  background: var(--border);
+  background: #cbd5e1;
   border-radius: 10px;
 }
 
@@ -211,15 +246,24 @@ button,
   background: var(--gold);
 }
 
-/* Animations */
 @keyframes fadeIn {
-  from { opacity: 0; }
-  to { opacity: 1; }
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
 }
 
 @keyframes slideUp {
-  from { transform: translateY(10px); opacity: 0; }
-  to { transform: translateY(0); opacity: 1; }
+  from {
+    transform: translateY(10px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
 }
 
 .animate-fade-in {

@@ -86,7 +86,7 @@ export function SponsorEditForm({ locale, sponsor }: SponsorEditFormProps) {
       <button
         type="submit"
         disabled={pending}
-        className="h-9 px-4 rounded-lg bg-gold text-black text-xs font-bold disabled:opacity-60"
+        className="h-9 px-4 rounded-lg bg-gold text-white text-xs font-bold disabled:opacity-60"
       >
         {pending ? "Enregistrement…" : "Mettre à jour"}
       </button>

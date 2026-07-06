@@ -12,7 +12,7 @@ export function PlayerProfileCard({ playerName, eloRank }: PlayerProfileCardProp
       </div>
 
       <div className="space-y-2">
-        <h1 className="text-3xl font-black uppercase tracking-tight text-white sm:text-4xl">
+        <h1 className="text-3xl font-black uppercase tracking-tight text-foreground sm:text-4xl">
           {playerName}
         </h1>
         <p className="inline-flex items-center rounded-full border border-amber-300/30 bg-amber-300/10 px-4 py-1 text-xs font-bold tracking-[0.2em] text-amber-200">
