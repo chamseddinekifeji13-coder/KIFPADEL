@@ -28,6 +28,7 @@ import {
   LayoutDashboard,
   Shield,
   Medal,
+  Award,
 } from "lucide-react";
 import { SectionTitle } from "@/components/ui/section-title";
 import { RatingHistoryPanel } from "@/components/features/players/rating-history-panel";
@@ -185,14 +186,22 @@ export default async function ProfilePage({ params, searchParams }: ProfilePageP
               <h2 className="text-xl font-bold text-foreground">{profile.display_name}</h2>
             </div>
           </div>
-          <Badge
-            variant={
-              playerCategoryBadgeVariant(profile.leagueCategory ?? profile.league) as BadgeProps["variant"]
-            }
-            className="border-gold/20 px-4 py-1.5 uppercase tracking-wider"
-          >
-            {profile.league}
-          </Badge>
+          <div className="flex flex-wrap items-center gap-2">
+            <Badge
+              variant={
+                playerCategoryBadgeVariant(profile.leagueCategory ?? profile.league) as BadgeProps["variant"]
+              }
+              className="border-gold/20 px-4 py-1.5 uppercase tracking-wider"
+            >
+              {profile.league}
+            </Badge>
+            {profile.federation_license_verified ? (
+              <Badge variant="secondary" className="px-3 py-1.5 gap-1">
+                <Award className="h-3.5 w-3.5" />
+                {labels.federationLicenseVerifiedBadge}
+              </Badge>
+            ) : null}
+          </div>
         </div>
 
         <div className="relative grid grid-cols-2 gap-2">

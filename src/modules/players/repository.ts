@@ -22,6 +22,7 @@ export interface Player {
   gender: Gender | null;
   reliability: string;
   reliability_status?: string;
+  federation_license_verified?: boolean;
   created_at: string;
 }
 
@@ -44,6 +45,8 @@ type ProfileRow = {
   gender: string | null;
   reliability: string | null;
   reliability_status: string | null;
+  federation_license_verified?: boolean | null;
+  federation_license_status?: string | null;
   created_at?: string;
 };
 
@@ -69,6 +72,8 @@ function normalizePlayer(row: ProfileRow): Player {
     gender,
     reliability: row.reliability ?? row.reliability_status ?? "healthy",
     reliability_status: row.reliability_status ?? row.reliability ?? "healthy",
+    federation_license_verified:
+      Boolean(row.federation_license_verified) || row.federation_license_status === "verified",
     created_at: row.created_at ?? new Date().toISOString(),
   };
 }
@@ -86,7 +91,7 @@ export async function fetchPlayers(
     let request = supabase
       .from("player_directory")
       .select(
-        "id, display_name, avatar_url, league, sport_rating, trust_score, gender, reliability_status, created_at",
+        "id, display_name, avatar_url, league, sport_rating, trust_score, gender, reliability_status, created_at, federation_license_verified",
       )
       .order("sport_rating", { ascending: false });
 

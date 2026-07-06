@@ -1,7 +1,7 @@
 import { Avatar } from "@/components/ui/avatar";
 import { Badge, type BadgeProps } from "@/components/ui/badge";
 import { Card } from "@/components/ui/card";
-import { Star, ShieldCheck } from "lucide-react";
+import { Star, ShieldCheck, Award } from "lucide-react";
 import { InvitePlayerButton } from "@/components/features/players/player-invite-button";
 import { BookingCourtInviteButton } from "@/components/features/bookings/booking-court-invite-button";
 import { MatchPlayerInviteButton } from "@/components/features/matches/match-player-invite-button";
@@ -19,6 +19,7 @@ interface PlayerCardProps {
     trust_score: number;
     gender?: "male" | "female" | null;
     reliability: string;
+    federation_license_verified?: boolean;
   };
   bookingInvite?: {
     bookingId: string;
@@ -60,9 +61,12 @@ export function PlayerCard({ locale, player, bookingInvite, bookingInviteDisable
           >
             {player.league || "P25"}
           </Badge>
-          <Badge variant="success" className="text-[9px] px-1.5 py-0">
-            Vérifié
-          </Badge>
+          {player.federation_license_verified ? (
+            <Badge variant="secondary" className="text-[9px] px-1.5 py-0 gap-0.5">
+              <Award className="h-2.5 w-2.5" />
+              Licence
+            </Badge>
+          ) : null}
         </div>
 
         <div className="flex items-center gap-3 mt-1.5">
