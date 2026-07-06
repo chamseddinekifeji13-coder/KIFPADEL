@@ -1,11 +1,12 @@
 "use server";
 
-import { signInWithGoogleViaSupabase } from "@/modules/auth/google-sign-in-service";
+import {
+  signInWithGoogleViaSupabase,
+  type GoogleSignInResult,
+} from "@/modules/auth/google-sign-in-service";
 import { createSupabaseServerActionClient } from "@/lib/supabase/server-action";
 
-export type GoogleSignInResult =
-  | { ok: true; url: string }
-  | { ok: false; error: "auth_config_error" };
+export type { GoogleSignInResult };
 
 export async function signInWithGoogleAction(formData: FormData): Promise<GoogleSignInResult> {
   const supabase = await createSupabaseServerActionClient();

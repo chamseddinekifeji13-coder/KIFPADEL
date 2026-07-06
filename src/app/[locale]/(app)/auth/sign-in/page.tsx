@@ -45,6 +45,8 @@ function resolveSignInError(
       return auth.callbackFailedError;
     case "auth_config_error":
       return auth.authConfigError;
+    case "google_oauth_not_configured":
+      return auth.googleOAuthNotConfiguredError;
     case "rate_limited":
       return auth.rateLimitedError;
     case "auth_required":

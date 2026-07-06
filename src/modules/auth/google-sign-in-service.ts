@@ -6,6 +6,7 @@ import { sanitizeAuthNextPath } from "@/lib/booking-paths";
 import {
   AUTH_NEXT_COOKIE,
   AUTH_NEXT_COOKIE_MAX_AGE_SEC,
+  buildAuthCallbackPath,
 } from "@/lib/auth/auth-next-cookie";
 import {
   buildGoogleAuthorizeUrl,
@@ -28,20 +29,74 @@ export type GoogleSignInInput = {
 
 export type GoogleSignInResult =
   | { ok: true; url: string }
-  | { ok: false; error: "auth_config_error" };
+  | { ok: false; error: "auth_config_error" | "google_oauth_not_configured" };
 
-export async function signInWithGoogleViaSupabase(
-  _supabase: SupabaseClient,
+async function setGoogleAuthCookies(input: {
+  locale: string;
+  next: string;
+  referrerId: string | null;
+}) {
+  const cookieStore = await cookies();
+  const secure = process.env.NODE_ENV === "production";
+
+  cookieStore.set(AUTH_NEXT_COOKIE, input.next, {
+    path: "/",
+    maxAge: AUTH_NEXT_COOKIE_MAX_AGE_SEC,
+    httpOnly: true,
+    secure,
+    sameSite: "lax",
+  });
+
+  if (input.referrerId) {
+    cookieStore.set(REFERRAL_COOKIE, input.referrerId, {
+      path: "/",
+      maxAge: REFERRAL_COOKIE_MAX_AGE_SEC,
+      httpOnly: true,
+      secure,
+      sameSite: "lax",
+    });
+  }
+}
+
+async function signInWithGoogleViaSupabaseHosted(
+  supabase: SupabaseClient,
   input: GoogleSignInInput,
 ): Promise<GoogleSignInResult> {
-  if (!isGoogleAuthEnabled()) {
+  const locale = input.locale || "fr";
+  const defaultNext = `/${locale}/onboarding`;
+  const next = sanitizeAuthNextPath(input.next ?? "", locale, defaultNext);
+  const referrerId = parseReferrerIdParam(input.ref ?? "");
+
+  const origin = await resolveSiteOrigin();
+  const redirectTo = new URL(buildAuthCallbackPath(locale), origin).toString();
+
+  await setGoogleAuthCookies({ locale, next, referrerId });
+
+  const { data, error } = await supabase.auth.signInWithOAuth({
+    provider: "google",
+    options: {
+      redirectTo,
+      queryParams: {
+        access_type: "offline",
+        prompt: "select_account",
+      },
+    },
+  });
+
+  if (error || !data.url) {
+    console.error("[signInWithGoogleViaSupabaseHosted]", error?.message ?? "missing OAuth URL", {
+      redirectTo,
+    });
     return { ok: false, error: "auth_config_error" };
   }
 
+  return { ok: true, url: data.url };
+}
+
+async function signInWithGoogleDirect(input: GoogleSignInInput): Promise<GoogleSignInResult> {
   const config = getGoogleOAuthDirectConfig();
   if (!config) {
-    console.error("[signInWithGoogleViaSupabase] missing GOOGLE_OAUTH_CLIENT_ID/SECRET");
-    return { ok: false, error: "auth_config_error" };
+    return { ok: false, error: "google_oauth_not_configured" };
   }
 
   const locale = input.locale || "fr";
@@ -56,13 +111,7 @@ export async function signInWithGoogleViaSupabase(
   const cookieStore = await cookies();
   const secure = process.env.NODE_ENV === "production";
 
-  cookieStore.set(AUTH_NEXT_COOKIE, next, {
-    path: "/",
-    maxAge: AUTH_NEXT_COOKIE_MAX_AGE_SEC,
-    httpOnly: true,
-    secure,
-    sameSite: "lax",
-  });
+  await setGoogleAuthCookies({ locale, next, referrerId });
 
   cookieStore.set(GOOGLE_OAUTH_STATE_COOKIE, state, {
     path: "/",
@@ -80,16 +129,6 @@ export async function signInWithGoogleViaSupabase(
     sameSite: "lax",
   });
 
-  if (referrerId) {
-    cookieStore.set(REFERRAL_COOKIE, referrerId, {
-      path: "/",
-      maxAge: REFERRAL_COOKIE_MAX_AGE_SEC,
-      httpOnly: true,
-      secure,
-      sameSite: "lax",
-    });
-  }
-
   const url = buildGoogleAuthorizeUrl({
     clientId: config.clientId,
     redirectUri,
@@ -97,4 +136,22 @@ export async function signInWithGoogleViaSupabase(
   });
 
   return { ok: true, url };
+}
+
+export async function signInWithGoogleViaSupabase(
+  supabase: SupabaseClient,
+  input: GoogleSignInInput,
+): Promise<GoogleSignInResult> {
+  if (!isGoogleAuthEnabled()) {
+    return { ok: false, error: "google_oauth_not_configured" };
+  }
+
+  if (getGoogleOAuthDirectConfig()) {
+    return signInWithGoogleDirect(input);
+  }
+
+  console.warn(
+    "[signInWithGoogleViaSupabase] GOOGLE_OAUTH_CLIENT_ID/SECRET absents — repli OAuth Supabase",
+  );
+  return signInWithGoogleViaSupabaseHosted(supabase, input);
 }
