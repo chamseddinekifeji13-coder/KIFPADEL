@@ -6,8 +6,46 @@ import { sanitizeHttpsUrl } from "@/lib/url/sanitize-https-url";
 import { createSupabaseServerActionClient } from "@/lib/supabase/server-action";
 import { getSuperAdminActor } from "@/modules/admin/actor";
 import { insertAuditRow } from "@/modules/admin/audit-log";
-import { insertSponsorRow, updateSponsorPatch } from "@/modules/sponsors/repository";
+import {
+  countSponsorTournamentLinks,
+  deleteSponsorRow,
+  insertSponsorRow,
+  updateSponsorPatch,
+} from "@/modules/sponsors/repository";
 import { uploadSponsorLogoForSponsor } from "@/modules/sponsors/actions/upload-sponsor-logo";
+import { isHostedSponsorLogoUrl, SPONSOR_LOGO_BUCKET } from "@/lib/storage/sponsor-logo";
+
+export type SponsorActionResult = { ok: true } | { ok: false; error: string };
+
+async function removeHostedSponsorLogoAssets(
+  supabase: Awaited<ReturnType<typeof createSupabaseServerActionClient>>,
+  sponsorId: string,
+  logoUrl: string | null,
+): Promise<void> {
+  if (!isHostedSponsorLogoUrl(logoUrl)) {
+    return;
+  }
+
+  const prefix = `${sponsorId}`;
+  const { data: files, error: listError } = await supabase.storage
+    .from(SPONSOR_LOGO_BUCKET)
+    .list(prefix);
+
+  if (listError) {
+    console.warn("[removeHostedSponsorLogoAssets] list failed", listError.message);
+    return;
+  }
+
+  if (!files?.length) {
+    return;
+  }
+
+  const paths = files.map((file) => `${prefix}/${file.name}`);
+  const { error: removeError } = await supabase.storage.from(SPONSOR_LOGO_BUCKET).remove(paths);
+  if (removeError) {
+    console.warn("[removeHostedSponsorLogoAssets] remove failed", removeError.message);
+  }
+}
 
 function parseOptionalUrl(raw: string): string | null {
   return sanitizeHttpsUrl(raw);
@@ -160,4 +198,72 @@ export async function adminToggleSponsorActiveAction(formData: FormData): Promis
   revalidatePath(`/${locale}/admin/sponsors`);
   revalidatePath(`/${locale}`);
   revalidatePath(`/${locale}/profile`);
+}
+
+export async function adminDeleteSponsorAction(input: {
+  locale: string;
+  id: string;
+}): Promise<SponsorActionResult> {
+  const locale = input.locale.trim() || "fr";
+  const id = input.id.trim();
+
+  const supabase = await createSupabaseServerActionClient();
+  const actor = await getSuperAdminActor(supabase);
+  if (!actor) {
+    return { ok: false, error: "Accès refusé." };
+  }
+
+  if (!id) {
+    return { ok: false, error: "Partenaire introuvable." };
+  }
+
+  try {
+    const { data: sponsor, error: fetchError } = await supabase
+      .from("sponsors")
+      .select("id, name, logo_url")
+      .eq("id", id)
+      .maybeSingle();
+
+    if (fetchError) {
+      return { ok: false, error: fetchError.message };
+    }
+
+    if (!sponsor) {
+      return { ok: false, error: "Partenaire introuvable." };
+    }
+
+    const tournamentCount = await countSponsorTournamentLinks(supabase, id);
+    if (tournamentCount > 0) {
+      return {
+        ok: false,
+        error: `Ce partenaire est lié à ${tournamentCount} tournoi${tournamentCount > 1 ? "s" : ""}. Retirez-le des tournois avant suppression.`,
+      };
+    }
+
+    await removeHostedSponsorLogoAssets(
+      supabase,
+      id,
+      sponsor.logo_url != null ? String(sponsor.logo_url) : null,
+    );
+    await deleteSponsorRow(supabase, id);
+
+    await insertAuditRow(supabase, {
+      actor_profile_id: actor.userId,
+      actor_global_role: actor.globalRole,
+      action: "SPONSOR_DELETE",
+      target_table: "sponsors",
+      target_id: id,
+      metadata: { name: String(sponsor.name) },
+    });
+  } catch (e) {
+    const msg = e instanceof Error ? e.message : "Échec.";
+    console.warn("[adminDeleteSponsorAction]", msg);
+    return { ok: false, error: msg };
+  }
+
+  revalidatePath(`/${locale}/admin/sponsors`);
+  revalidatePath(`/${locale}`);
+  revalidatePath(`/${locale}/profile`);
+
+  return { ok: true };
 }

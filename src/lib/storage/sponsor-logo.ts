@@ -18,6 +18,14 @@ export function resolveSponsorLogoExtension(mimeType: string): string | null {
   return SPONSOR_LOGO_MIME_TO_EXT[mimeType] ?? null;
 }
 
+export function isHostedSponsorLogoUrl(logoUrl: string | null | undefined): boolean {
+  if (!logoUrl) {
+    return false;
+  }
+
+  return logoUrl.includes(`/${SPONSOR_LOGO_BUCKET}/`);
+}
+
 export function validateSponsorLogoFile(
   file: File,
 ): { ok: true; ext: string; mimeType: string } | { ok: false; error: string } {

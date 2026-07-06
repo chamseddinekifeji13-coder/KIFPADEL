@@ -15,6 +15,10 @@ export type SponsorRow = {
   created_at: string;
 };
 
+export type SponsorAdminRow = SponsorRow & {
+  tournament_count: number;
+};
+
 function mapSponsorRow(r: Record<string, unknown>): SponsorRow {
   return {
     id: String(r.id),
@@ -70,6 +74,70 @@ export async function listAllSponsorsForAdmin(): Promise<SponsorRow[]> {
     rethrowFrameworkError(err);
     console.warn("[sponsors.listAllSponsorsForAdmin]", err);
     return [];
+  }
+}
+
+export async function listAllSponsorsForAdminWithUsage(): Promise<SponsorAdminRow[]> {
+  const supabase = await createSupabaseServerClient();
+  try {
+    const [sponsorsResult, usageResult] = await Promise.all([
+      supabase
+        .from("sponsors")
+        .select("*")
+        .order("position", { ascending: true })
+        .order("created_at", { ascending: true }),
+      supabase.from("tournament_sponsors").select("sponsor_id"),
+    ]);
+
+    if (sponsorsResult.error) {
+      console.warn("[sponsors.listAllSponsorsForAdminWithUsage]", sponsorsResult.error.message);
+      return [];
+    }
+
+    if (usageResult.error) {
+      console.warn("[sponsors.listAllSponsorsForAdminWithUsage]", usageResult.error.message);
+    }
+
+    const usageBySponsorId = new Map<string, number>();
+    for (const row of usageResult.data ?? []) {
+      const sponsorId = String((row as { sponsor_id: string }).sponsor_id);
+      usageBySponsorId.set(sponsorId, (usageBySponsorId.get(sponsorId) ?? 0) + 1);
+    }
+
+    return (sponsorsResult.data ?? []).map((r) => {
+      const sponsor = mapSponsorRow(r as Record<string, unknown>);
+      return {
+        ...sponsor,
+        tournament_count: usageBySponsorId.get(sponsor.id) ?? 0,
+      };
+    });
+  } catch (err) {
+    rethrowFrameworkError(err);
+    console.warn("[sponsors.listAllSponsorsForAdminWithUsage]", err);
+    return [];
+  }
+}
+
+export async function countSponsorTournamentLinks(
+  supabase: SupabaseClient,
+  sponsorId: string,
+): Promise<number> {
+  const { count, error } = await supabase
+    .from("tournament_sponsors")
+    .select("id", { count: "exact", head: true })
+    .eq("sponsor_id", sponsorId);
+
+  if (error) {
+    throw new Error(error.message);
+  }
+
+  return count ?? 0;
+}
+
+export async function deleteSponsorRow(supabase: SupabaseClient, sponsorId: string): Promise<void> {
+  const { error } = await supabase.from("sponsors").delete().eq("id", sponsorId);
+  if (error) {
+    throw new Error(error.message);
   }
 }
 
