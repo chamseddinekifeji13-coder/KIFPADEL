@@ -5,7 +5,7 @@ export type PlayerAccessCode = "PLAYER_SUSPENDED" | "PLAYER_HAS_PENDING_DEBT";
 const MESSAGES: Record<PlayerAccessCode, string> = {
   PLAYER_SUSPENDED: "Votre compte est suspendu. Contactez KIFPADEL ou le club.",
   PLAYER_HAS_PENDING_DEBT:
-    "Vous avez une dette en attente auprès de ce club. Réglez-la avant de réserver.",
+    "Vous avez une dette en attente auprès de ce club. Réglez-la depuis votre profil (Jetons KIF).",
 };
 
 export class PlayerAccessError extends Error {

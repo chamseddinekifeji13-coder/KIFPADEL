@@ -43,8 +43,9 @@ import { buildAccountVerifiedCelebrationLabels } from "@/components/features/pla
 import { PlayerReferralPanel } from "@/components/features/players/player-referral-panel";
 import { publicEnv } from "@/lib/config/env";
 import { buildReferralSignUpUrl } from "@/lib/referrals/referral-url";
-import { PlayerDebtsBanner } from "@/components/features/players/player-debts-banner";
+import { PlayerDebtsPanel } from "@/components/features/players/player-debts-panel";
 import { fetchPendingDebtsForPlayer } from "@/modules/club-debts/repository";
+import { fetchKifWalletSummary } from "@/modules/wallet/repository";
 import { buildPwaInstallLabels } from "@/lib/pwa/labels";
 import { PwaInstallPanel } from "@/components/features/pwa/pwa-install-panel";
 
@@ -84,7 +85,7 @@ export default async function ProfilePage({ params, searchParams }: ProfilePageP
     .maybeSingle();
   const phoneVerified = Boolean(phoneRow?.phone_verified_at);
 
-  const [topRivals, bookings, recentTournaments, managedClub, superAdminActor, sponsors, ratingEvents, matchStats, pendingDebts] =
+  const [topRivals, bookings, recentTournaments, managedClub, superAdminActor, sponsors, ratingEvents, matchStats, pendingDebts, walletSummary] =
     await Promise.all([
       playerService.getTopRivals(user.id, 3).catch(() => []),
       fetchBookingsForPlayer(user.id, 20).catch(() => []),
@@ -95,6 +96,7 @@ export default async function ProfilePage({ params, searchParams }: ProfilePageP
       fetchPlayerRatingEvents(user.id, 10).catch(() => []),
       fetchPlayerMatchStats(user.id).catch(() => null),
       fetchPendingDebtsForPlayer(user.id).catch(() => []),
+      fetchKifWalletSummary(user.id).catch(() => ({ balance: 0, currency: "TND", packages: [], transactions: [] })),
     ]);
   const completedCount = bookings.filter((booking) => booking.status === "completed").length;
   const cancelledCount = bookings.filter((booking) => booking.status === "cancelled").length;
@@ -121,12 +123,20 @@ export default async function ProfilePage({ params, searchParams }: ProfilePageP
         </Link>
       ) : null}
 
-      <PlayerDebtsBanner
+      <PlayerDebtsPanel
         locale={locale}
         debts={pendingDebts}
-        title={labels.playerDebtsTitle}
-        hint={labels.playerDebtsHint}
-        bookingsHref={`/${locale}/bookings`}
+        walletBalance={walletSummary.balance}
+        walletHref={`/${locale}/profile/wallet`}
+        labels={{
+          title: labels.playerDebtsTitle,
+          hint: labels.playerDebtsHint,
+          payCta: labels.playerDebtsPayCta,
+          paying: labels.playerDebtsPaying,
+          topUpCta: labels.playerDebtsTopUpCta,
+          insufficientBalance: labels.playerDebtsInsufficientBalance,
+          paidSuccess: labels.playerDebtsPaidSuccess,
+        }}
       />
 
       <header className="flex justify-between items-center">
