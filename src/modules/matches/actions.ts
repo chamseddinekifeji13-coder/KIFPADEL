@@ -30,6 +30,10 @@ export type CreateOpenMatchResult =
   | { ok: true; matchId: string }
   | { ok: false; error: string };
 
+export type CreateMatchFromBookingResult =
+  | { ok: true; matchId: string; created: boolean }
+  | { ok: false; error: string };
+
 export type JoinOpenMatchResult =
   | { ok: true; team: "A" | "B"; status: "pending" }
   | { ok: false; error: string };
@@ -220,6 +224,98 @@ export async function createOpenMatchAction(input: {
   revalidatePath(`/${loc}/play-now`);
   revalidatePath(`/${loc}/matches/${createdId}`);
   return { ok: true, matchId: createdId };
+}
+
+/**
+ * Crée (ou récupère) un match ouvert lié à une réservation du joueur connecté.
+ */
+export async function createMatchFromBookingAction(input: {
+  locale: string;
+  bookingId: string;
+  matchGenderType?: MatchGenderType;
+}): Promise<CreateMatchFromBookingResult> {
+  const loc = input.locale?.trim() || "fr";
+  const bookingId = input.bookingId?.trim();
+  const matchGenderType = input.matchGenderType ?? "all";
+
+  if (!bookingId) {
+    return { ok: false, error: "Réservation introuvable." };
+  }
+
+  const supabase = await createSupabaseServerActionClient();
+  const auth = await getActionUser(supabase);
+
+  if ("error" in auth) {
+    return { ok: false, error: auth.error };
+  }
+
+  const user = auth.user;
+
+  try {
+    await assertNotSuspended(supabase, user.id);
+  } catch (e) {
+    if (isPlayerAccessError(e)) {
+      return { ok: false, error: e.message };
+    }
+    throw e;
+  }
+
+  const { data: profile } = await supabase
+    .from("profiles")
+    .select("gender")
+    .eq("id", user.id)
+    .maybeSingle();
+
+  const creatorGender =
+    profile?.gender === "male" || profile?.gender === "female" ? profile.gender : null;
+
+  if (!canCreatorUseMatchGenderType(creatorGender, matchGenderType)) {
+    return {
+      ok: false,
+      error:
+        "Ce type de match n'est pas compatible avec ton profil (genre requis ou incohérent).",
+    };
+  }
+
+  const { data: existing } = await supabase
+    .from("matches")
+    .select("id")
+    .eq("booking_id", bookingId)
+    .maybeSingle();
+
+  const hadExisting = Boolean(existing?.id);
+
+  const { data: rpcRows, error: rpcError } = await supabase.rpc("create_match_from_booking", {
+    p_booking_id: bookingId,
+    p_match_gender_type: matchGenderType,
+  });
+
+  if (rpcError) {
+    return { ok: false, error: rpcError.message || "Impossible de créer le match." };
+  }
+
+  const rpc = (Array.isArray(rpcRows) ? rpcRows[0] : rpcRows) as {
+    ok?: boolean;
+    match_id?: string;
+    error_code?: string;
+    error_message?: string;
+  } | null;
+
+  if (!rpc?.ok || !rpc.match_id) {
+    return {
+      ok: false,
+      error: rpc?.error_message || "Impossible de créer le match pour cette réservation.",
+    };
+  }
+
+  const matchId = String(rpc.match_id);
+
+  revalidatePath(`/${loc}/bookings`);
+  revalidatePath(`/${loc}/bookings/${bookingId}/invites`);
+  revalidatePath(`/${loc}/play-now`);
+  revalidatePath(`/${loc}/matches/${matchId}`);
+
+  return { ok: true, matchId, created: !hadExisting };
 }
 
 /**

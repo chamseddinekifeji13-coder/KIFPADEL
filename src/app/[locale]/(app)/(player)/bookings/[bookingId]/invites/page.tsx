@@ -4,7 +4,9 @@ import { isLocale, type Locale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/get-dictionary";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 import { BookingSplitInvitesPanel } from "@/components/features/bookings/booking-split-invites-panel";
+import { BookingLinkedMatchPanel } from "@/components/features/bookings/booking-linked-match-panel";
 import { fetchBookingSplitInvites } from "@/modules/bookings/split-payment-repository";
+import { fetchMatchIdsByBookingIds } from "@/modules/matches/repository";
 import { isBookingParticipantActive } from "@/domain/rules/booking-participant";
 import { playerBookingsPath } from "@/lib/booking-paths";
 
@@ -72,6 +74,19 @@ export default async function BookingSplitInvitesPage({ params }: Props) {
     (myParticipant as { share_price?: number }).share_price ?? 0,
   );
 
+  const linkedMatches = await fetchMatchIdsByBookingIds([bookingId]);
+  const linked = linkedMatches.get(bookingId);
+
+  const linkedMatchLabels = {
+    createCta: labels.bookingLinkedMatchCreateCta,
+    viewCta: labels.bookingLinkedMatchViewCta,
+    creating: labels.bookingLinkedMatchCreating,
+    hint: labels.bookingLinkedMatchHint,
+    statusOpen: labels.bookingLinkedMatchStatusOpen,
+    statusLocked: labels.bookingLinkedMatchStatusLocked,
+    statusPlayed: labels.bookingLinkedMatchStatusPlayed,
+  };
+
   return (
     <div className="flex-1 p-4 space-y-6 max-w-lg mx-auto pb-20">
       <Link
@@ -100,6 +115,16 @@ export default async function BookingSplitInvitesPage({ params }: Props) {
           existingInvites={existingInvites}
           emptySeats={emptySeats}
           partnerTargetCount={partnerTargetCount}
+        />
+      </section>
+
+      <section className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-4">
+        <BookingLinkedMatchPanel
+          locale={locale}
+          bookingId={bookingId}
+          linkedMatchId={linked?.matchId}
+          linkedMatchStatus={linked?.status}
+          labels={linkedMatchLabels}
         />
       </section>
     </div>

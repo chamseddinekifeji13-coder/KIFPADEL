@@ -229,6 +229,19 @@ export default async function MatchDetailsPage({ params, searchParams }: MatchDe
         </div>
       ) : null}
 
+      {match.booking_id ? (
+        <div className="rounded-2xl border border-violet-500/30 bg-violet-500/10 px-4 py-3 text-sm text-violet-100 space-y-2">
+          <p className="font-bold">{labels.matchLinkedBookingTitle}</p>
+          <p className="text-violet-100/90 text-xs leading-relaxed">{labels.matchLinkedBookingBody}</p>
+          <Link
+            href={`/${locale}/bookings/${match.booking_id}/invites`}
+            className="inline-flex min-h-10 items-center justify-center rounded-xl border border-violet-400/35 bg-violet-500/15 px-4 text-xs font-bold text-violet-100 hover:bg-violet-500/25"
+          >
+            {labels.matchLinkedBookingCta}
+          </Link>
+        </div>
+      ) : null}
+
       <header className="space-y-1">
         <h1 className="text-2xl font-bold text-white">{labels.matchTitle}</h1>
         <p className="text-sm text-white/60">

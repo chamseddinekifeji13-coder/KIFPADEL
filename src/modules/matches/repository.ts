@@ -41,6 +41,7 @@ export interface Match {
   status: string;
   price_per_player: number;
   court_id?: string;
+  booking_id?: string | null;
   match_gender_type: MatchGenderType;
   match_participants: MatchParticipantRow[];
   clubs: MatchClub;
@@ -61,11 +62,12 @@ type MatchRow = {
   status: string;
   price_per_player?: number | string | null;
   court_id?: string | null;
+  booking_id?: string | null;
   match_gender_type?: string | null;
 };
 
 const MATCH_ROW_SELECT =
-  "id, club_id, created_by, starts_at, ends_at, status, price_per_player, court_id, match_gender_type";
+  "id, club_id, created_by, starts_at, ends_at, status, price_per_player, court_id, booking_id, match_gender_type";
 
 function coerceMatchGenderType(value: string | null | undefined): MatchGenderType {
   if (value === "men_only" || value === "women_only" || value === "mixed" || value === "all") {
@@ -216,6 +218,7 @@ async function hydrateMatchRows(
       status: row.status,
       price_per_player: resolveMatchListPricePerPlayer(row.price_per_player, parts),
       court_id: row.court_id ?? undefined,
+      booking_id: row.booking_id ?? null,
       match_gender_type: coerceMatchGenderType(row.match_gender_type),
       match_participants: parts,
       clubs,
@@ -379,6 +382,39 @@ export async function fetchOpenMatchesByClub(
     console.warn("[matches.fetchOpenMatchesByClub] unexpected error", err);
     return [];
   }
+}
+
+export async function fetchMatchIdsByBookingIds(
+  bookingIds: string[],
+): Promise<Map<string, { matchId: string; status: string }>> {
+  const result = new Map<string, { matchId: string; status: string }>();
+  if (bookingIds.length === 0) return result;
+
+  try {
+    const supabase = await createSupabaseServerClient();
+    const { data, error } = await supabase
+      .from("matches")
+      .select("id, booking_id, status")
+      .in("booking_id", bookingIds);
+
+    if (error) {
+      console.warn("[matches.fetchMatchIdsByBookingIds] error", error.message);
+      return result;
+    }
+
+    for (const row of data ?? []) {
+      const bookingId = String((row as { booking_id: string }).booking_id);
+      result.set(bookingId, {
+        matchId: String((row as { id: string }).id),
+        status: String((row as { status: string }).status),
+      });
+    }
+  } catch (err) {
+    rethrowFrameworkError(err);
+    console.warn("[matches.fetchMatchIdsByBookingIds] unexpected", err);
+  }
+
+  return result;
 }
 
 export async function fetchMatchById(matchId: string): Promise<MatchWithDetails | null> {

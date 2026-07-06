@@ -2,11 +2,13 @@ import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 
 import { BookingCancelButton } from "@/components/features/bookings/booking-cancel-button";
+import { BookingLinkedMatchPanel } from "@/components/features/bookings/booking-linked-match-panel";
 import { Card } from "@/components/ui/card";
 import { isLocale, type Locale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/get-dictionary";
 import { requireUser } from "@/modules/auth/guards/require-user";
 import { fetchBookingsForPlayer } from "@/modules/bookings/repository";
+import { fetchMatchIdsByBookingIds } from "@/modules/matches/repository";
 import { bookingInvitesPath, formatBookingPrice } from "@/lib/booking-paths";
 
 function statusLabel(status: string, labels: Record<string, string>) {
@@ -57,6 +59,27 @@ export default async function PlayerBookingsPage({ params, searchParams }: PageP
   const bookings = await fetchBookingsForPlayer(user.id, 30);
   if (!bookings) redirect(`/${locale}/dashboard`);
 
+  const futureBookingIds = bookings
+    .filter(
+      (b) =>
+        b.id &&
+        !["cancelled", "expired"].includes(String(b.status)) &&
+        new Date(b.starts_at).getTime() > Date.now() - 5 * 60 * 1000,
+    )
+    .map((b) => String(b.id));
+
+  const linkedMatches = await fetchMatchIdsByBookingIds(futureBookingIds);
+
+  const linkedMatchLabels = {
+    createCta: labels.bookingLinkedMatchCreateCta,
+    viewCta: labels.bookingLinkedMatchViewCta,
+    creating: labels.bookingLinkedMatchCreating,
+    hint: labels.bookingLinkedMatchHint,
+    statusOpen: labels.bookingLinkedMatchStatusOpen,
+    statusLocked: labels.bookingLinkedMatchStatusLocked,
+    statusPlayed: labels.bookingLinkedMatchStatusPlayed,
+  };
+
   return (
     <section className="space-y-4 pb-24">
       <Card className="space-y-1 border-[var(--border)] bg-[var(--surface)]">
@@ -105,6 +128,10 @@ export default async function PlayerBookingsPage({ params, searchParams }: PageP
                 : booking.cancellation_block_reason === "already_started"
                   ? labels.bookingCancelAlreadyStarted
                   : null;
+            const isFutureSlot =
+              !["cancelled", "expired"].includes(String(booking.status)) &&
+              new Date(booking.starts_at).getTime() > Date.now() - 5 * 60 * 1000;
+            const linked = booking.id ? linkedMatches.get(String(booking.id)) : undefined;
 
             return (
               <Card key={booking.id} className="border-[var(--border)] bg-[var(--surface)] p-4">
@@ -144,6 +171,16 @@ export default async function PlayerBookingsPage({ params, searchParams }: PageP
                   >
                     {labels.bookingInvitePartnersCta}
                   </Link>
+                ) : null}
+
+                {isFutureSlot && booking.id ? (
+                  <BookingLinkedMatchPanel
+                    locale={locale}
+                    bookingId={String(booking.id)}
+                    linkedMatchId={linked?.matchId}
+                    linkedMatchStatus={linked?.status}
+                    labels={linkedMatchLabels}
+                  />
                 ) : null}
 
                 {showCancelCta ? (
