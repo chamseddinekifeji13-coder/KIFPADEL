@@ -119,6 +119,89 @@ export async function rejectFederationLicense(
   return { ok: true };
 }
 
+export async function clubApproveFederationLicense(
+  clubId: string,
+  playerId: string,
+  verifiedBy: string,
+  category?: string | null,
+): Promise<{ ok: true } | { ok: false; error: string; code?: string }> {
+  const admin = createSupabaseAdminClient();
+  const normalizedCategory = category ? normalizePlayerCategoryId(category) : null;
+
+  const { data, error } = await admin.rpc("club_approve_federation_license", {
+    p_club_id: clubId,
+    p_player_id: playerId,
+    p_verified_by: verifiedBy,
+    p_category: normalizedCategory,
+  });
+
+  if (error) {
+    console.error("[clubApproveFederationLicense] rpc failed", error.message);
+    return { ok: false, error: "Validation impossible.", code: "SERVER_ERROR" };
+  }
+
+  const row = parseFederationLicenseRpcRow(data);
+  if (!row?.ok) {
+    const code = row?.error_code ?? "SERVER_ERROR";
+    const messages: Record<string, string> = {
+      LICENSE_IN_USE: "Ce numéro est déjà validé sur un autre compte.",
+      NO_SUBMISSION: "Aucune licence déclarée.",
+      FORBIDDEN: "Action non autorisée pour ce club.",
+      PLAYER_NOT_LINKED: "Ce joueur n'est pas rattaché à votre club.",
+      NOT_PENDING: "Aucune demande en attente.",
+    };
+    return {
+      ok: false,
+      error: messages[code] ?? row?.error_message ?? "Validation impossible.",
+      code,
+    };
+  }
+
+  return { ok: true };
+}
+
+export async function clubRejectFederationLicense(
+  clubId: string,
+  playerId: string,
+  verifiedBy: string,
+  reason: string,
+): Promise<{ ok: true } | { ok: false; error: string; code?: string }> {
+  const trimmedReason = reason.trim();
+  if (!trimmedReason) {
+    return { ok: false, error: "Indiquez un motif de refus.", code: "INVALID_INPUT" };
+  }
+
+  const admin = createSupabaseAdminClient();
+  const { data, error } = await admin.rpc("club_reject_federation_license", {
+    p_club_id: clubId,
+    p_player_id: playerId,
+    p_verified_by: verifiedBy,
+    p_reason: trimmedReason,
+  });
+
+  if (error) {
+    console.error("[clubRejectFederationLicense] rpc failed", error.message);
+    return { ok: false, error: "Refus impossible.", code: "SERVER_ERROR" };
+  }
+
+  const row = parseFederationLicenseRpcRow(data);
+  if (!row?.ok) {
+    const code = row?.error_code ?? "SERVER_ERROR";
+    const messages: Record<string, string> = {
+      FORBIDDEN: "Action non autorisée pour ce club.",
+      PLAYER_NOT_LINKED: "Ce joueur n'est pas rattaché à votre club.",
+      NOT_PENDING: "Aucune demande en attente.",
+    };
+    return {
+      ok: false,
+      error: messages[code] ?? row?.error_message ?? "Refus impossible.",
+      code,
+    };
+  }
+
+  return { ok: true };
+}
+
 export function mapFederationLicenseRow(row: {
   federation_license_number?: string | null;
   federation_license_category?: string | null;

@@ -4,7 +4,9 @@ import { getDictionary } from "@/i18n/get-dictionary";
 import { notFound } from "next/navigation";
 import { PlayersDirectory } from "./players-directory";
 import { ClubDebtsPanel } from "@/components/features/club/club-debts-panel";
+import { ClubFederationLicenseQueue } from "@/components/features/club/club-federation-license-queue";
 import { fetchPendingDebtsForClub } from "@/modules/club-debts/repository";
+import { fetchPendingFederationLicensesForClub } from "@/modules/federation-license/club-repository";
 import { requireUser } from "@/modules/auth/guards/require-user";
 import { clubService } from "@/modules/clubs/service";
 import { fetchClubParticipantsForDateRange } from "@/modules/bookings/repository";
@@ -50,9 +52,13 @@ export default async function ClubPlayersPage({ params }: ClubPlayersPageProps) 
     startYmd,
     endYmd,
   );
-  const pendingDebts = await fetchPendingDebtsForClub(managedClub.id);
-
   const playerIds = [...new Set(participantRows.map((row) => row.player_id).filter(Boolean))];
+  const pendingDebts = await fetchPendingDebtsForClub(managedClub.id);
+  const pendingLicenses = await fetchPendingFederationLicensesForClub(
+    managedClub.id,
+    playerIds,
+  );
+
   const supabase = await createSupabaseServerClient();
   const { data: profiles } = playerIds.length
     ? await supabase.from("profiles").select("id, display_name, trust_score, league, phone").in("id", playerIds)
@@ -105,6 +111,24 @@ export default async function ClubPlayersPage({ params }: ClubPlayersPageProps) 
           markPaid: labels.clubDebtMarkPaid,
           waive: labels.clubDebtWaive,
           amountLabel: labels.shareAmountLabel,
+        }}
+      />
+
+      <ClubFederationLicenseQueue
+        locale={locale}
+        clubId={managedClub.id}
+        pending={pendingLicenses}
+        labels={{
+          title: labels.clubFederationLicenseTitle,
+          subtitle: labels.clubFederationLicenseSubtitle,
+          empty: labels.clubFederationLicenseEmpty,
+          licenseNumber: labels.clubFederationLicenseNumber,
+          category: labels.clubFederationLicenseCategory,
+          submittedAt: labels.clubFederationLicenseSubmittedAt,
+          approve: labels.clubFederationLicenseApprove,
+          reject: labels.clubFederationLicenseReject,
+          rejectPlaceholder: labels.clubFederationLicenseRejectPlaceholder,
+          confirmCategory: labels.clubFederationLicenseConfirmCategory,
         }}
       />
 
