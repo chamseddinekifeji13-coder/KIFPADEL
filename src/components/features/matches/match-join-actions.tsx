@@ -370,14 +370,6 @@ export function MatchJoinActions({
     });
   };
 
-  if (!isOpen) {
-    return <p className="text-sm text-white/60">{labels.matchClosed}</p>;
-  }
-
-  if (matchStarted && isJoining) {
-    return <p className="text-sm text-white/60">{labels.matchStarted}</p>;
-  }
-
   if (participationPhase === "confirmed") {
     return (
       <div
@@ -397,6 +389,14 @@ export function MatchJoinActions({
         ) : null}
       </div>
     );
+  }
+
+  if (!isOpen) {
+    return <p className="text-sm text-white/60">{labels.matchClosed}</p>;
+  }
+
+  if (matchStarted && isJoining) {
+    return <p className="text-sm text-white/60">{labels.matchStarted}</p>;
   }
 
   if (matchFull && isJoining) {

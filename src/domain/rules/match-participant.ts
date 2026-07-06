@@ -1,3 +1,10 @@
+/** Nombre de joueurs sur un match padel (double). */
+export const MATCH_PLAYER_CAPACITY = 4;
+
+export function isMatchRosterFull(activeParticipantCount: number): boolean {
+  return activeParticipantCount >= MATCH_PLAYER_CAPACITY;
+}
+
 export type MatchParticipantStatus = "pending" | "confirmed" | "declined" | "cancelled";
 
 export type ViewerParticipationPhase = "none" | "pending" | "confirmed";

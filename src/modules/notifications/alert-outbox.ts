@@ -96,7 +96,11 @@ async function processOneOutboxRow(
       const template =
         row.kind === "booking_underfilled_cancelled"
           ? process.env.WHATSAPP_BOOKING_CANCELLED_TEMPLATE?.trim() ?? "kifpadel_booking_cancelled"
-          : row.kind === "club_event"
+          : row.kind === "match_full_locked"
+            ? process.env.WHATSAPP_MATCH_FULL_TEMPLATE?.trim() ??
+              process.env.WHATSAPP_TOURNAMENT_ALERT_TEMPLATE?.trim() ??
+              "kifpadel_tournament_alert"
+            : row.kind === "club_event"
             ? process.env.WHATSAPP_CLUB_EVENT_TEMPLATE?.trim() ??
               process.env.WHATSAPP_TOURNAMENT_ALERT_TEMPLATE?.trim() ??
               "kifpadel_tournament_alert"

@@ -35,6 +35,7 @@ type MatchDetailsPageProps = {
     created?: string;
     reserved?: string;
     confirmed?: string;
+    full?: string;
     team?: string;
   }>;
 };
@@ -56,6 +57,9 @@ export default async function MatchDetailsPage({ params, searchParams }: MatchDe
   ]);
   const labels = dictionary.player;
   if (!match) notFound();
+
+  const showFullBanner =
+    sp.full === "1" || sp.full === "true" || match.status === "locked";
 
   const user = authResult.data.user;
   const activeParticipants = match.match_participants.filter((p) => isActiveMatchParticipantRow(p));
@@ -215,6 +219,16 @@ export default async function MatchDetailsPage({ params, searchParams }: MatchDe
         </div>
       ) : null}
 
+      {showFullBanner ? (
+        <div
+          role="status"
+          className="rounded-2xl border border-sky-500/35 bg-sky-500/10 px-4 py-3 text-sm text-sky-100 space-y-1"
+        >
+          <p className="font-bold">{labels.matchFullLockedTitle}</p>
+          <p className="text-sky-100/90">{labels.matchFullLockedBody}</p>
+        </div>
+      ) : null}
+
       <header className="space-y-1">
         <h1 className="text-2xl font-bold text-white">{labels.matchTitle}</h1>
         <p className="text-sm text-white/60">
@@ -251,7 +265,7 @@ export default async function MatchDetailsPage({ params, searchParams }: MatchDe
             clubName={match.clubName}
             walletBalance={walletBalance}
             walletHref={`/${locale}/profile/wallet`}
-            isOpen={match.status === "open"}
+            isOpen={match.status === "open" || match.status === "locked"}
             matchStarted={matchStarted}
             teamACount={teamA.length}
             teamBCount={teamB.length}

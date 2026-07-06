@@ -276,6 +276,8 @@
   "createMatchCta": "Create match",
   "matchCreatedSuccess": "Your match is live. Share this page or wait for other players to join.",
   "matchJoinedSuccess": "Participation confirmed! You are signed up for this match.",
+  "matchFullLockedTitle": "Match full — 4/4",
+  "matchFullLockedBody": "All 4 spots are taken. The match is locked: coordinate with the other players and show up at the club on time.",
   "matchJoinedTeamLabel": "Team {team}",
   "matchParticipationReserved": "Spot reserved — confirm or decline your participation below.",
   "matchParticipationPendingTitle": "Confirm your participation",

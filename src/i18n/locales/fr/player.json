@@ -276,6 +276,8 @@
   "createMatchCta": "Créer un match",
   "matchCreatedSuccess": "Votre match est publié. Partagez ce lien ou attendez que d'autres joueurs rejoignent.",
   "matchJoinedSuccess": "Participation confirmée ! Tu es bien enregistré sur ce match.",
+  "matchFullLockedTitle": "Match complet — 4/4",
+  "matchFullLockedBody": "Les 4 places sont prises. Le match est verrouillé : coordonnez-vous avec les autres joueurs et présentez-vous au club à l'heure prévue.",
   "matchJoinedTeamLabel": "Équipe {team}",
   "matchParticipationReserved": "Place réservée — confirme ou décline ta participation ci-dessous.",
   "matchParticipationPendingTitle": "Confirme ta participation",

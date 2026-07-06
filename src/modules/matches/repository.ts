@@ -277,7 +277,7 @@ export async function fetchUserOpenMatches(userId: string): Promise<MatchWithDet
     const { data: createdRows, error: createdError } = await supabase
       .from("matches")
       .select(MATCH_ROW_SELECT)
-      .eq("status", "open")
+      .in("status", ["open", "locked"])
       .eq("created_by", userId)
       .gte("starts_at", openMatchListingFloorIso());
 
@@ -314,7 +314,7 @@ export async function fetchUserOpenMatches(userId: string): Promise<MatchWithDet
       const { data, error } = await supabase
         .from("matches")
         .select(MATCH_ROW_SELECT)
-        .eq("status", "open")
+        .in("status", ["open", "locked"])
         .gte("starts_at", openMatchListingFloorIso())
         .in("id", participantIds);
 
