@@ -83,6 +83,17 @@ export function categoryFromRating(rating: number): PlayerCategoryId {
   return "p25";
 }
 
+/** Bornes ELO inclusives pour filtrer l'annuaire par catégorie P. */
+export function categoryRatingBounds(
+  category: PlayerCategoryId,
+): { min: number; max: number | null } {
+  const idx = PLAYER_CATEGORY_IDS.indexOf(category);
+  const min = CATEGORY_RATING_FLOORS[category];
+  const nextId = PLAYER_CATEGORY_IDS[idx + 1];
+  const max = nextId ? CATEGORY_RATING_FLOORS[nextId] - 1 : null;
+  return { min, max };
+}
+
 export type SportCategoryProgress = {
   sportRating: number;
   prevFloor: number;

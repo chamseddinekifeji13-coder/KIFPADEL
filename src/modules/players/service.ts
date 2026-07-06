@@ -1,4 +1,4 @@
-import { fetchPlayers, fetchPlayerById, fetchTopRivals } from "./repository";
+import { fetchPlayers, fetchPlayerById, fetchTopRivals, type FetchPlayersOptions } from "./repository";
 
 /**
  * Service to handle player and profile related business logic.
@@ -7,7 +7,7 @@ export const playerService = {
   /**
    * Retrieves a list of players, optionally filtered by a search query.
    */
-  async getPlayers(query?: string, options?: { excludeUserId?: string }) {
+  async getPlayers(query?: string, options?: FetchPlayersOptions) {
     return fetchPlayers(query, options);
   },
 

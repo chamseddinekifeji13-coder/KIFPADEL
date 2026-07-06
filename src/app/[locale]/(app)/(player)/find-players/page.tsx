@@ -10,11 +10,17 @@ import { FindPlayersBookingInviteSection } from "@/components/features/bookings/
 import { FindPlayersBookingInviteBanner } from "@/components/features/bookings/find-players-booking-invite-banner";
 import { fetchBookingSplitInvites } from "@/modules/bookings/split-payment-repository";
 import { PlayerCard } from "@/components/features/players/player-card";
-import { playerCategoryBadgeVariant } from "@/domain/rules/player-category";
+import { FindPlayersFilters } from "@/components/features/players/find-players-filters";
+import {
+  normalizePlayerCategoryId,
+  PLAYER_CATEGORY_IDS,
+  playerCategoryBadgeVariant,
+  type PlayerCategoryId,
+} from "@/domain/rules/player-category";
 import { Avatar } from "@/components/ui/avatar";
 import { Badge, type BadgeProps } from "@/components/ui/badge";
 
-import { Search, Filter, Users, ArrowLeft } from "lucide-react";
+import { Search, Users, ArrowLeft } from "lucide-react";
 import { SectionTitle } from "@/components/ui/section-title";
 import { rethrowFrameworkError } from "@/lib/utils/safe-rsc";
 import { cn } from "@/lib/utils/cn";
@@ -48,6 +54,11 @@ export default async function FindPlayersPage({
 
   const sp = await searchParams;
   const q = typeof sp.q === "string" ? sp.q : undefined;
+  const categoryRaw = typeof sp.category === "string" ? sp.category.trim() : "";
+  const categoryFilter = PLAYER_CATEGORY_IDS.includes(categoryRaw as PlayerCategoryId)
+    ? normalizePlayerCategoryId(categoryRaw)
+    : undefined;
+  const licensedOnly = sp.licensed === "1" || sp.licensed === "true";
   const bookingId = typeof sp.bookingId === "string" ? sp.bookingId.trim() : "";
   const matchId = typeof sp.matchId === "string" ? sp.matchId.trim() : "";
   const clubName = typeof sp.clubName === "string" ? sp.clubName.trim() : "";
@@ -95,7 +106,11 @@ export default async function FindPlayersPage({
   // Fetch real data from Supabase with heavy protection
   let players: Player[] = [];
   try {
-    const data = await playerService.getPlayers(q, { excludeUserId: user.id });
+    const data = await playerService.getPlayers(q, {
+      excludeUserId: user.id,
+      category: categoryFilter,
+      licensedOnly,
+    });
     if (Array.isArray(data)) {
       players = data.filter((p) => p && typeof p === "object" && p.id);
     }
@@ -103,6 +118,28 @@ export default async function FindPlayersPage({
     rethrowFrameworkError(err);
     console.error("Failed to fetch players in FindPlayersPage:", err);
   }
+
+  const preserveInviteParams: Record<string, string> = {};
+  if (bookingInvite) {
+    preserveInviteParams.bookingId = bookingInvite.bookingId;
+    preserveInviteParams.clubName = bookingInvite.clubName;
+    preserveInviteParams.sharePrice = String(bookingInvite.sharePrice);
+    if (bookingInvite.inviteId) preserveInviteParams.inviteId = bookingInvite.inviteId;
+  } else if (inMatchFlow && matchId && clubName) {
+    preserveInviteParams.matchId = matchId;
+    preserveInviteParams.clubName = clubName;
+  }
+  if (q) preserveInviteParams.q = q;
+
+  const filterLabels = {
+    categoryLabel: labels.findPlayersFilterCategory,
+    categoryAll: labels.findPlayersFilterCategoryAll,
+    licensedOnly: labels.findPlayersFilterLicensedOnly,
+    applyFilters: labels.findPlayersFilterApply,
+    clearFilters: labels.findPlayersFilterClear,
+  };
+
+  const hasActiveFilters = Boolean(categoryFilter) || licensedOnly;
 
   return (
     <div
@@ -136,8 +173,8 @@ export default async function FindPlayersPage({
         </Link>
       ) : null}
 
-      <div className="relative">
-        <form action="" role="search">
+      <div className="relative space-y-3">
+        <form action="" role="search" className="space-y-3">
           {bookingInvite ? (
             <>
               <input type="hidden" name="bookingId" value={bookingInvite.bookingId} />
@@ -157,18 +194,28 @@ export default async function FindPlayersPage({
           <label htmlFor="find-players-search" className="sr-only">
             {labels.findPlayersSearchLabel}
           </label>
-          <Search
-            aria-hidden="true"
-            className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[var(--foreground-muted)]"
-          />
-          <input
-            id="find-players-search"
-            name="q"
-            type="search"
-            defaultValue={q}
-            placeholder={labels.findPlayersSearchPlaceholder}
-            aria-label={labels.findPlayersSearchLabel}
-            className="min-h-11 w-full rounded-xl border border-[var(--border)] bg-[var(--surface)] py-3 pl-10 pr-4 text-sm text-foreground shadow-sm transition-all placeholder:text-[var(--foreground-muted)] focus:border-[var(--gold)] focus:outline-none focus:ring-2 focus:ring-[var(--gold)]/20"
+          <div className="relative">
+            <Search
+              aria-hidden="true"
+              className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[var(--foreground-muted)]"
+            />
+            <input
+              id="find-players-search"
+              name="q"
+              type="search"
+              defaultValue={q}
+              placeholder={labels.findPlayersSearchPlaceholder}
+              aria-label={labels.findPlayersSearchLabel}
+              className="min-h-11 w-full rounded-xl border border-[var(--border)] bg-[var(--surface)] py-3 pl-10 pr-4 text-sm text-foreground shadow-sm transition-all placeholder:text-[var(--foreground-muted)] focus:border-[var(--gold)] focus:outline-none focus:ring-2 focus:ring-[var(--gold)]/20"
+            />
+          </div>
+
+          <FindPlayersFilters
+            locale={locale}
+            category={categoryFilter}
+            licensedOnly={licensedOnly}
+            labels={filterLabels}
+            preserveParams={preserveInviteParams}
           />
         </form>
       </div>
@@ -190,14 +237,11 @@ export default async function FindPlayersPage({
           title={labels.nearbyPlayersTitle}
           icon={<Users className="h-4 w-4" />}
         />
-        <button
-          type="button"
-          aria-label={labels.filtersLabel}
-          className="inline-flex min-h-11 items-center gap-1.5 rounded-lg bg-accent-muted px-3 text-xs font-bold text-accent-dark"
-        >
-          <Filter className="h-3 w-3" aria-hidden="true" />
-          {labels.filtersLabel}
-        </button>
+        {hasActiveFilters ? (
+          <span className="text-[10px] font-bold uppercase tracking-wider text-[var(--gold)]">
+            {labels.filtersLabel}
+          </span>
+        ) : null}
       </div>
 
       {!q && players.length > 3 && !inInviteFlow && !inMatchFlow ? (
@@ -243,7 +287,11 @@ export default async function FindPlayersPage({
 
       {players.length === 0 ? (
         <div className="py-12 text-center italic text-[var(--foreground-muted)]">
-          {q ? `${labels.noPlayersForQueryPrefix} "${q}".` : labels.noPlayersAvailable}
+          {hasActiveFilters
+            ? labels.findPlayersFilterEmpty
+            : q
+              ? `${labels.noPlayersForQueryPrefix} "${q}".`
+              : labels.noPlayersAvailable}
         </div>
       ) : bookingInvite ? (
         <FindPlayersBookingInviteSection

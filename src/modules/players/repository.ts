@@ -1,6 +1,7 @@
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 import {
   categoryFromRating,
+  categoryRatingBounds,
   playerCategoryLabel,
   type PlayerCategoryId,
 } from "@/domain/rules/player-category";
@@ -78,12 +79,18 @@ function normalizePlayer(row: ProfileRow): Player {
   };
 }
 
+export type FetchPlayersOptions = {
+  excludeUserId?: string;
+  category?: PlayerCategoryId;
+  licensedOnly?: boolean;
+};
+
 /**
  * Repository for Player/Profile related database operations.
  */
 export async function fetchPlayers(
   query?: string,
-  options?: { excludeUserId?: string },
+  options?: FetchPlayersOptions,
 ): Promise<Player[]> {
   try {
     const supabase = await createSupabaseServerClient();
@@ -97,6 +104,18 @@ export async function fetchPlayers(
 
     if (options?.excludeUserId) {
       request = request.neq("id", options.excludeUserId);
+    }
+
+    if (options?.category) {
+      const { min, max } = categoryRatingBounds(options.category);
+      request = request.gte("sport_rating", min);
+      if (max !== null) {
+        request = request.lte("sport_rating", max);
+      }
+    }
+
+    if (options?.licensedOnly) {
+      request = request.eq("federation_license_verified", true);
     }
 
     if (query) {

@@ -17,6 +17,12 @@ Pour réactiver plus tard : configurer Client ID/Secret, activer le provider Sup
 - **WhatsApp OTP obligatoire** à l’onboarding pour tous les nouveaux comptes (anti-faux profils).
 - Gates nouveaux comptes : paiement en ligne uniquement les premiers jours.
 
+## Activer en production (Vercel)
+
+1. Vercel → **Environment Variables** : `NEXT_PUBLIC_GOOGLE_AUTH_ENABLED=true` (Production + Preview).
+2. Redéployer le projet après modification de la variable (un push sur `main` suffit).
+3. Vérifier que le bouton **Continuer avec Google** apparaît sur `/fr/auth/sign-in` et `/fr/auth/sign-up`.
+
 ## Configuration Supabase
 
 1. Dashboard → **Authentication** → **Providers** → activer **Google**.
