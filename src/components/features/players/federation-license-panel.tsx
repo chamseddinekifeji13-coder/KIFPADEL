@@ -99,7 +99,7 @@ export function FederationLicensePanel({
             <Award className="h-5 w-5 text-[var(--gold)]" />
           </div>
           <div>
-            <h3 className="font-bold text-white">{labels.title}</h3>
+            <h3 className="font-bold text-foreground">{labels.title}</h3>
             <p className="text-xs text-foreground-muted">{labels.subtitle}</p>
           </div>
         </div>
@@ -120,11 +120,11 @@ export function FederationLicensePanel({
         <div className="rounded-xl border border-emerald-500/20 bg-emerald-500/5 p-4 space-y-2 text-sm">
           <p>
             <span className="text-foreground-muted">{labels.numberLabel} : </span>
-            <span className="font-bold text-white">{license.number}</span>
+            <span className="font-bold text-foreground">{license.number}</span>
           </p>
           <p>
             <span className="text-foreground-muted">{labels.categoryLabel} : </span>
-            <span className="font-bold text-white">
+            <span className="font-bold text-foreground">
               {playerCategoryFullLabel(license.category)}
             </span>
           </p>
@@ -134,11 +134,11 @@ export function FederationLicensePanel({
         <div className="rounded-xl border border-amber-500/20 bg-amber-500/5 p-4 space-y-2 text-sm">
           <p>
             <span className="text-foreground-muted">{labels.numberLabel} : </span>
-            <span className="font-bold text-white">{license.number}</span>
+            <span className="font-bold text-foreground">{license.number}</span>
           </p>
           <p>
             <span className="text-foreground-muted">{labels.categoryLabel} : </span>
-            <span className="font-bold text-white">
+            <span className="font-bold text-foreground">
               {playerCategoryFullLabel(license.category)}
             </span>
           </p>
@@ -191,7 +191,12 @@ export function FederationLicensePanel({
                       : "border-[var(--border)] bg-[var(--background)] hover:border-[var(--gold)]/30",
                   )}
                 >
-                  <span className={cn("font-bold", category === c.id ? "text-[var(--gold)]" : "text-white")}>
+                  <span
+                    className={cn(
+                      "font-bold",
+                      category === c.id ? "text-[var(--gold)]" : "text-foreground",
+                    )}
+                  >
                     {c.label}
                   </span>
                 </button>
