@@ -2,8 +2,7 @@
 
 import { useEffect } from "react";
 import { isIosDevice, isStandaloneDisplay } from "@/lib/pwa/platform";
-
-const ACTIVE_CACHE_PREFIX = "kifpadel-static-v10";
+import { ACTIVE_CACHE_PREFIX } from "@/modules/pwa/constants";
 
 export function RegisterServiceWorker() {
   useEffect(() => {
@@ -29,7 +28,7 @@ export function RegisterServiceWorker() {
         );
       }
 
-      await navigator.serviceWorker.register("/sw.js");
+      await navigator.serviceWorker.register("/sw.js", { scope: "/" });
     })().catch(() => {
       // Keep registration failure silent for MVP UX.
     });

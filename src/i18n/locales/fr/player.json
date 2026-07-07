@@ -124,6 +124,8 @@
   "installAppIosStep3": "Validez avec « Ajouter » : l'icône Kifpadel apparaît sur votre écran d'accueil.",
   "installAppAndroidHint": "Ouvrez le menu du navigateur (⋮) puis choisissez « Installer l'application » ou « Ajouter à l'écran d'accueil ».",
   "installAppClose": "Compris",
+  "installAppBannerLater": "Plus tard",
+  "networkRequiredMessage": "Connexion Internet requise pour réserver un terrain et consulter les disponibilités.",
   "dashboardTournamentsCard": "Tournois",
   "dashboardLeaguesCard": "Ligues",
   "tournamentsScopeInterclub": "Inter-clubs",

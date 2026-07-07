@@ -1,5 +1,7 @@
 import { MainNav } from "@/components/features/main-nav";
 import { LocaleSwitcher } from "@/components/features/locale-switcher";
+import { PwaInstallBanner } from "@/components/features/pwa/pwa-install-banner";
+import type { PwaLabels } from "@/lib/pwa/labels";
 
 type AppShellProps = Readonly<{
   locale: string;
@@ -18,12 +20,14 @@ type AppShellProps = Readonly<{
     signedInAs: string;
     signOut: string;
   };
+  pwaInstallLabels?: PwaLabels;
   children: React.ReactNode;
 }>;
 
 export function AppShell({
   locale,
   navLabels,
+  pwaInstallLabels,
   children,
 }: AppShellProps) {
   return (
@@ -38,6 +42,7 @@ export function AppShell({
 
       {/* Modern Floating Bottom Navigation */}
       <MainNav locale={locale} labels={navLabels} />
+      {pwaInstallLabels ? <PwaInstallBanner labels={pwaInstallLabels} /> : null}
     </div>
   );
 }

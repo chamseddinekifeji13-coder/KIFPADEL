@@ -302,6 +302,7 @@ export default async function ClubDetailPage({
             playerCreatedAt={playerProfile?.created_at ?? null}
             walletBalance={walletBalance}
             locale={locale}
+            networkRequiredMessage={dictionary.player.networkRequiredMessage}
           />
         </section>
       </div>

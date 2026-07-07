@@ -1,4 +1,4 @@
-import { readFileSync } from "node:fs";
+import { copyFileSync, readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -17,3 +17,8 @@ for (const { name, size } of targets) {
   await sharp(svg).resize(size, size).png().toFile(join(root, "public/icons", name));
   console.log(`Generated public/icons/${name}`);
 }
+
+const appleTouch = join(root, "public/icons/apple-touch-icon.png");
+copyFileSync(appleTouch, join(root, "public/apple-touch-icon.png"));
+copyFileSync(appleTouch, join(root, "src/app/apple-icon.png"));
+console.log("Copied apple-touch-icon → public/apple-touch-icon.png + src/app/apple-icon.png");

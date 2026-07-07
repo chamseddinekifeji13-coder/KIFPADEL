@@ -1,26 +1,40 @@
 /**
- * Kifpadel PWA service worker (v10)
- * - Accueil /fr|/en : réseau d'abord, écran boot statique si lent (jamais de cache HTML SSR).
- * - Cache-first : icônes, manifest, chunks _next/static.
- * - Pas d'interception auth / profil / club.
- * - Pas d'interception en localhost (dev).
+ * Kifpadel PWA service worker (v11)
+ *
+ * Stratégie de cache :
+ * - Cache-first : icônes, manifest, chunks /_next/static, offline.html, pwa-boot.html
+ * - Network-first (accueil /fr|/en uniquement) : HTML SSR jamais mis en cache
+ * - Pas d'interception : auth, profil, club, admin, réservation, wallet, API, RSC
+ *
+ * Booking / paiement restent online-first (aucune mise en cache des disponibilités).
  */
 
-const CACHE_NAME = "kifpadel-static-v10";
+const CACHE_NAME = "kifpadel-static-v11";
 const NETWORK_TIMEOUT_MS = 8000;
 const BOOT_RETRY_HEADER = "X-Kifpadel-Boot-Retry";
 
 const PRECACHE_URLS = [
   "/manifest.webmanifest",
   "/pwa-boot.html",
+  "/offline.html",
   "/icons/icon-192.png",
   "/icons/icon-512.png",
   "/icons/apple-touch-icon.png",
   "/icons/icon.svg",
 ];
 
-const SENSITIVE_PATH_RE =
-  /\/(auth|profile|onboarding|admin|club)(\/|$)|^\/api\//;
+const SENSITIVE_SEGMENTS = new Set([
+  "auth",
+  "profile",
+  "onboarding",
+  "admin",
+  "club",
+  "book",
+  "bookings",
+  "wallet",
+  "matches",
+  "invite",
+]);
 
 function isLocalDevHost(url) {
   return url.hostname === "localhost" || url.hostname === "127.0.0.1";
@@ -48,9 +62,7 @@ function isSensitivePath(pathname) {
 
   const localeOffset = segments[0] === "fr" || segments[0] === "en" ? 1 : 0;
   const segment = segments[localeOffset];
-  return segment
-    ? ["auth", "profile", "onboarding", "admin", "club"].includes(segment)
-    : false;
+  return segment ? SENSITIVE_SEGMENTS.has(segment) : false;
 }
 
 self.addEventListener("install", (event) => {
@@ -73,6 +85,12 @@ self.addEventListener("activate", (event) => {
   );
 });
 
+self.addEventListener("message", (event) => {
+  if (event.data?.type === "SKIP_WAITING") {
+    self.skipWaiting();
+  }
+});
+
 self.addEventListener("fetch", (event) => {
   if (event.request.method !== "GET") {
     return;
@@ -89,7 +107,7 @@ self.addEventListener("fetch", (event) => {
 
   if (event.request.mode === "navigate") {
     const pathname = requestUrl.pathname;
-    if (isSensitivePath(pathname) || SENSITIVE_PATH_RE.test(pathname)) {
+    if (isSensitivePath(pathname)) {
       return;
     }
     if (event.request.headers.get(BOOT_RETRY_HEADER) === "1") {
@@ -97,7 +115,9 @@ self.addEventListener("fetch", (event) => {
     }
     if (isShellHomePath(pathname)) {
       event.respondWith(networkFirstShellNavigation(event.request));
+      return;
     }
+    event.respondWith(networkFirstSafeNavigation(event.request));
     return;
   }
 
@@ -105,7 +125,7 @@ self.addEventListener("fetch", (event) => {
     return;
   }
 
-  if (isSensitivePath(requestUrl.pathname) || SENSITIVE_PATH_RE.test(requestUrl.pathname)) {
+  if (isSensitivePath(requestUrl.pathname)) {
     return;
   }
 
@@ -120,6 +140,7 @@ self.addEventListener("fetch", (event) => {
     pathname.startsWith("/icons/") ||
     pathname === "/manifest.webmanifest" ||
     pathname === "/pwa-boot.html" ||
+    pathname === "/offline.html" ||
     pathname === "/sw.js"
   ) {
     event.respondWith(cacheFirst(event.request));
@@ -140,10 +161,6 @@ async function cacheFirst(request) {
   return response;
 }
 
-/**
- * Réseau d'abord (évite HTML SSR périmé qui bloque React).
- * Si le réseau est lent : écran boot statique qui relance en arrière-plan.
- */
 async function networkFirstShellNavigation(request) {
   const bootShell = await caches.match("/pwa-boot.html");
   const controller = new AbortController();
@@ -166,7 +183,29 @@ async function networkFirstShellNavigation(request) {
     return bootShell;
   }
 
-  return new Response("Kifpadel — hors ligne", {
+  return offlineFallback();
+}
+
+async function networkFirstSafeNavigation(request) {
+  try {
+    const response = await fetch(request, { credentials: "same-origin" });
+    if (response.ok) {
+      return response;
+    }
+  } catch {
+    // hors ligne
+  }
+
+  return offlineFallback();
+}
+
+async function offlineFallback() {
+  const offlinePage = await caches.match("/offline.html");
+  if (offlinePage) {
+    return offlinePage;
+  }
+
+  return new Response("Kifpadel — connexion requise", {
     status: 503,
     headers: { "Content-Type": "text/plain; charset=utf-8" },
   });

@@ -6,6 +6,21 @@ export function isIosDevice(): boolean {
   );
 }
 
+export function isAndroidDevice(): boolean {
+  if (typeof navigator === "undefined") return false;
+  return /Android/i.test(navigator.userAgent);
+}
+
+export function isIosSafariBrowser(): boolean {
+  if (typeof navigator === "undefined") return false;
+  if (!isIosDevice() || isStandaloneDisplay()) {
+    return false;
+  }
+  const ua = navigator.userAgent;
+  // Exclut Chrome/Firefox/Edge iOS (CriOS, FxiOS, EdgiOS) — installation PWA fiable sur Safari.
+  return /Safari/i.test(ua) && !/CriOS|FxiOS|EdgiOS/i.test(ua);
+}
+
 export function isStandaloneDisplay(): boolean {
   if (typeof window === "undefined") return false;
   return (

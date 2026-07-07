@@ -2,6 +2,7 @@ import { notFound } from "next/navigation";
 import { DEFAULT_LOCALE, isLocale, type Locale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/get-dictionary";
 import { AppShell } from "@/components/layout/app-shell";
+import { buildPwaInstallLabels } from "@/lib/pwa/labels";
 
 type AppLayoutProps = Readonly<{
   children: React.ReactNode;
@@ -35,6 +36,7 @@ export default async function AppLayout({ children, params }: AppLayoutProps) {
         signedInAs: dictionary.auth.signedInAs,
         signOut: dictionary.auth.signOutCta,
       }}
+      pwaInstallLabels={buildPwaInstallLabels(dictionary.player)}
     >
       {children}
     </AppShell>

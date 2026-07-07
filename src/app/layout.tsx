@@ -2,6 +2,8 @@ import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 
 import { RegisterServiceWorker } from "@/modules/pwa/register-sw";
+import { PwaSessionGuard } from "@/modules/pwa/session-guard";
+import { PwaUpdateNotifier } from "@/modules/pwa/update-notifier";
 
 import "@/styles/globals.css";
 
@@ -39,7 +41,6 @@ export const metadata: Metadata = {
   description:
     "Kifpadel est la plateforme n°1 en Tunisie pour réserver un terrain de padel, trouver des partenaires et rejoindre des matchs ouverts dans les meilleurs clubs.",
   applicationName: "Kifpadel",
-  manifest: "/manifest.webmanifest",
   appleWebApp: {
     capable: true,
     title: "Kifpadel",
@@ -97,6 +98,8 @@ export default function RootLayout({
     >
       <body className="min-h-full flex flex-col">
         <RegisterServiceWorker />
+        <PwaSessionGuard />
+        <PwaUpdateNotifier />
         {children}
       </body>
     </html>

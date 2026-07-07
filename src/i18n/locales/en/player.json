@@ -124,6 +124,8 @@
   "installAppIosStep3": "Confirm with “Add” — the Kifpadel icon appears on your home screen.",
   "installAppAndroidHint": "Open the browser menu (⋮) then choose “Install app” or “Add to Home screen”.",
   "installAppClose": "Got it",
+  "installAppBannerLater": "Later",
+  "networkRequiredMessage": "An internet connection is required to book a court and view availability.",
   "dashboardTournamentsCard": "Tournaments",
   "dashboardLeaguesCard": "Leagues",
   "tournamentsScopeInterclub": "Inter-club",

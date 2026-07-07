@@ -12,6 +12,7 @@ import { computeBookingTotals } from "@/modules/bookings/pricing-service";
 import { DEFAULT_BOOKING_DURATION_MINUTES } from "@/modules/bookings/constants";
 import { ChevronRight, ShieldAlert } from "lucide-react";
 import { mustUseWalletForBooking } from "@/modules/compliance/new-account-gates";
+import { NetworkRequiredBanner } from "@/modules/pwa/network-status";
 
 interface TimeContainerProps {
   slots: TimeSlot[];
@@ -26,6 +27,7 @@ interface TimeContainerProps {
   playerCreatedAt?: string | null;
   walletBalance?: number;
   locale?: string;
+  networkRequiredMessage?: string;
 }
 
 export function TimeContainer({
@@ -41,6 +43,7 @@ export function TimeContainer({
   playerCreatedAt = null,
   walletBalance = 0,
   locale = "fr",
+  networkRequiredMessage,
 }: TimeContainerProps) {
   const router = useRouter();
   const [isPending, setIsPending] = useState(false);
@@ -212,6 +215,9 @@ export function TimeContainer({
 
   return (
     <div className="space-y-6">
+      {networkRequiredMessage ? (
+        <NetworkRequiredBanner message={networkRequiredMessage} />
+      ) : null}
       <TimeSlotGrid slots={slots} selectedSlot={selectedSlot} onSelect={setSelectedSlot} />
 
       {selectedSlot && !isBlacklisted ? (
