@@ -20,6 +20,7 @@ import { isRacketRentalBookingPipelineReady } from "@/modules/bookings/racket-re
 import { normalizePaymentMethodForWallet } from "@/domain/rules/kif-wallet";
 import { notifyBookingCreated } from "@/modules/notifications/booking-created";
 import type { BookingResult, CreateBookingInput } from "@/modules/bookings/create-booking-types";
+import { createSupabaseAdminClient } from "@/lib/supabase/admin";
 
 function isLikelyRpcSignatureMismatch(err: {
   message?: string;
@@ -247,13 +248,35 @@ export async function createBookingForUser(
     console.error("[createBookingForUser] court read failed", courtErr.message);
   }
 
-  const court = courtRow as {
+  let court = courtRow as {
     id: string;
     club_id: string;
     price_per_slot: number | null;
     price_per_player: number | null;
     is_active: boolean | null;
   } | null;
+
+  // Repli service-role : certaines policies RLS peuvent masquer `courts` au joueur
+  // alors que le terrain existe et est actif.
+  if (!court) {
+    try {
+      const admin = createSupabaseAdminClient();
+      const { data: adminCourt, error: adminCourtErr } = await admin
+        .from("courts")
+        .select("id, club_id, price_per_slot, price_per_player, is_active")
+        .eq("club_id", input.clubId)
+        .eq("id", input.courtId)
+        .maybeSingle();
+
+      if (adminCourtErr) {
+        console.error("[createBookingForUser] court admin fallback failed", adminCourtErr.message);
+      } else {
+        court = (adminCourt as typeof court) ?? null;
+      }
+    } catch (adminErr) {
+      console.error("[createBookingForUser] court admin fallback error", adminErr);
+    }
+  }
 
   if (!court || court.is_active === false) {
     return {
