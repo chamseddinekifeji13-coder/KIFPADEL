@@ -374,16 +374,16 @@ export function MatchJoinActions({
     return (
       <div
         role="status"
-        className="rounded-2xl border border-emerald-500/35 bg-emerald-500/10 px-4 py-3 text-sm text-emerald-100 space-y-1"
+        className="rounded-2xl border border-emerald-500/35 bg-emerald-500/10 px-4 py-3 text-sm text-emerald-800 space-y-1"
       >
         <p className="font-bold">{labels.participationConfirmed}</p>
         {viewerTeam ? (
-          <p className="text-emerald-100/90">
+          <p className="text-emerald-800/90">
             {labels.viewerTeam.replace("{team}", viewerTeam)}
           </p>
         ) : null}
         {price > 0 ? (
-          <p className="text-emerald-100/80 text-xs">
+          <p className="text-emerald-800/80 text-xs">
             {labels.commitmentLabel.replace("{price}", String(price)).replace("{club}", clubName)}
           </p>
         ) : null}
@@ -392,19 +392,19 @@ export function MatchJoinActions({
   }
 
   if (!isOpen) {
-    return <p className="text-sm text-white/60">{labels.matchClosed}</p>;
+    return <p className="text-sm text-slate-600">{labels.matchClosed}</p>;
   }
 
   if (matchStarted && isJoining) {
-    return <p className="text-sm text-white/60">{labels.matchStarted}</p>;
+    return <p className="text-sm text-slate-600">{labels.matchStarted}</p>;
   }
 
   if (matchFull && isJoining) {
-    return <p className="text-sm text-white/60">{labels.matchFull}</p>;
+    return <p className="text-sm text-slate-600">{labels.matchFull}</p>;
   }
 
   if (!canJoin) {
-    return <p className="text-sm text-amber-200/90">{labels.genderRequired}</p>;
+    return <p className="text-sm text-amber-700">{labels.genderRequired}</p>;
   }
 
   return (
@@ -502,17 +502,17 @@ export function MatchJoinActions({
               "w-full rounded-xl border-2 p-4 text-left transition-colors touch-manipulation",
               commitmentChecked
                 ? "border-[var(--gold)] bg-[var(--gold)]/10"
-                : "border-white/20 bg-slate-100 hover:border-white/35",
+                : "border-[var(--border)] bg-[var(--background)] hover:border-[var(--foreground-muted)]",
             )}
             aria-pressed={commitmentChecked}
           >
-            <span className="flex items-start gap-3 text-sm text-white/90">
+            <span className="flex items-start gap-3 text-sm text-foreground">
               <span
                 className={cn(
                   "mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded border-2",
                   commitmentChecked
                     ? "border-[var(--gold)] bg-[var(--gold)] text-white"
-                    : "border-white/40 bg-transparent",
+                    : "border-[var(--border)] bg-transparent",
                 )}
                 aria-hidden="true"
               >
@@ -531,7 +531,7 @@ export function MatchJoinActions({
           ) : null}
 
           {formError ? (
-            <p role="alert" className="text-sm font-medium text-red-300">
+            <p role="alert" className="text-sm font-medium text-red-700">
               {formError}
             </p>
           ) : null}
@@ -558,7 +558,7 @@ export function MatchJoinActions({
                 type="button"
                 disabled={pending}
                 onClick={onDecline}
-                className="flex-1 min-w-[120px] min-h-11 rounded-xl border border-white/20 bg-slate-100 text-foreground text-sm font-bold disabled:opacity-40 touch-manipulation"
+                className="flex-1 min-w-[120px] min-h-11 rounded-xl border border-[var(--border)] bg-[var(--surface)] text-foreground text-sm font-bold disabled:opacity-40 touch-manipulation"
               >
                 {pending ? labels.declining : labels.declineParticipation}
               </button>

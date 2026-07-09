@@ -189,7 +189,7 @@ export default async function MatchDetailsPage({ params, searchParams }: MatchDe
       {showCreatedBanner ? (
         <div
           role="status"
-          className="rounded-2xl border border-emerald-500/35 bg-emerald-500/10 px-4 py-3 text-sm text-emerald-100"
+          className="rounded-2xl border border-emerald-500/35 bg-emerald-500/10 px-4 py-3 text-sm text-emerald-800"
         >
           {labels.matchCreatedSuccess}
         </div>
@@ -198,7 +198,7 @@ export default async function MatchDetailsPage({ params, searchParams }: MatchDe
       {showReservedBanner && participationPhase === "pending" ? (
         <div
           role="status"
-          className="rounded-2xl border border-amber-500/35 bg-amber-500/10 px-4 py-3 text-sm text-amber-100 space-y-1"
+          className="rounded-2xl border border-amber-500/35 bg-amber-500/10 px-4 py-3 text-sm text-amber-800 space-y-1"
         >
           <p className="font-bold">{labels.matchParticipationReserved}</p>
           {bannerTeam ? (
@@ -210,7 +210,7 @@ export default async function MatchDetailsPage({ params, searchParams }: MatchDe
       {showConfirmedBanner && participationPhase === "confirmed" ? (
         <div
           role="status"
-          className="rounded-2xl border border-emerald-500/35 bg-emerald-500/10 px-4 py-3 text-sm text-emerald-100 space-y-1"
+          className="rounded-2xl border border-emerald-500/35 bg-emerald-500/10 px-4 py-3 text-sm text-emerald-800 space-y-1"
         >
           <p className="font-bold">{labels.matchJoinedSuccess}</p>
           {viewerTeam ? (
@@ -222,20 +222,20 @@ export default async function MatchDetailsPage({ params, searchParams }: MatchDe
       {showFullBanner ? (
         <div
           role="status"
-          className="rounded-2xl border border-sky-500/35 bg-sky-500/10 px-4 py-3 text-sm text-sky-100 space-y-1"
+          className="rounded-2xl border border-sky-500/35 bg-sky-500/10 px-4 py-3 text-sm text-sky-800 space-y-1"
         >
           <p className="font-bold">{labels.matchFullLockedTitle}</p>
-          <p className="text-sky-100/90">{labels.matchFullLockedBody}</p>
+          <p className="text-sky-800/90">{labels.matchFullLockedBody}</p>
         </div>
       ) : null}
 
       {match.booking_id ? (
-        <div className="rounded-2xl border border-violet-500/30 bg-violet-500/10 px-4 py-3 text-sm text-violet-100 space-y-2">
+        <div className="rounded-2xl border border-violet-500/30 bg-violet-500/10 px-4 py-3 text-sm text-violet-800 space-y-2">
           <p className="font-bold">{labels.matchLinkedBookingTitle}</p>
-          <p className="text-violet-100/90 text-xs leading-relaxed">{labels.matchLinkedBookingBody}</p>
+          <p className="text-violet-800/90 text-xs leading-relaxed">{labels.matchLinkedBookingBody}</p>
           <Link
             href={`/${locale}/bookings/${match.booking_id}/invites`}
-            className="inline-flex min-h-10 items-center justify-center rounded-xl border border-violet-400/35 bg-violet-500/15 px-4 text-xs font-bold text-violet-100 hover:bg-violet-500/25"
+            className="inline-flex min-h-10 items-center justify-center rounded-xl border border-violet-400/35 bg-violet-500/15 px-4 text-xs font-bold text-violet-900 hover:bg-violet-500/25"
           >
             {labels.matchLinkedBookingCta}
           </Link>
@@ -243,16 +243,16 @@ export default async function MatchDetailsPage({ params, searchParams }: MatchDe
       ) : null}
 
       <header className="space-y-1">
-        <h1 className="text-2xl font-bold text-white">{labels.matchTitle}</h1>
-        <p className="text-sm text-white/60">
+        <h1 className="text-2xl font-bold text-slate-900">{labels.matchTitle}</h1>
+        <p className="text-sm text-slate-600">
           {match.clubName} ·{" "}
           {new Date(match.starts_at).toLocaleString(locale === "en" ? "en-GB" : "fr-FR")}
         </p>
-        <p className="text-xs font-bold uppercase tracking-wide text-white/70">
+        <p className="text-xs font-bold uppercase tracking-wide text-slate-600">
           {typeLabels[match.match_gender_type] ?? match.match_gender_type}
         </p>
         {sharePrice > 0 ? (
-          <p className="text-sm text-white/70">
+          <p className="text-sm text-slate-700">
             {locale === "en" ? "Your share" : "Votre part"} : {sharePrice} DT
           </p>
         ) : null}
@@ -298,7 +298,7 @@ export default async function MatchDetailsPage({ params, searchParams }: MatchDe
           ) : null}
         </>
       ) : (
-        <p className="text-sm text-white/70">
+        <p className="text-sm text-slate-700">
           <Link href={`/${locale}/auth/sign-in`} className="text-[var(--gold)] font-bold underline">
             {locale === "en" ? "Sign in" : "Connecte-toi"}
           </Link>{" "}
@@ -318,28 +318,28 @@ export default async function MatchDetailsPage({ params, searchParams }: MatchDe
           readOnly={chatReadOnly}
         />
       ) : user && participationPhase === "none" && match.status === "open" ? (
-        <p className="text-xs text-white/50 text-center rounded-2xl border border-white/10 px-4 py-3">
+        <p className="text-xs text-slate-600 text-center rounded-2xl border border-[var(--border)] px-4 py-3">
           {labels.matchChatJoinHint}
         </p>
       ) : null}
 
       {matchResult ? (
         <section className="rounded-2xl border border-emerald-500/30 bg-emerald-500/10 p-4 space-y-2">
-          <h2 className="text-sm font-bold text-emerald-100">
+          <h2 className="text-sm font-bold text-emerald-800">
             {locale === "en" ? "Final score" : "Score final"}
           </h2>
-          <p className="text-sm text-white">
+          <p className="text-sm text-slate-900">
             {locale === "en" ? "Winner" : "Vainqueur"} :{" "}
-            <span className="font-bold text-emerald-300">Équipe {matchResult.winnerTeam}</span>
+            <span className="font-bold text-emerald-700">Équipe {matchResult.winnerTeam}</span>
           </p>
           {matchResult.setScores?.length ? (
-            <p className="text-xs text-white/70">{formatSetScores(matchResult.setScores)}</p>
+            <p className="text-xs text-slate-700">{formatSetScores(matchResult.setScores)}</p>
           ) : null}
-          <p className="text-[10px] text-white/50">{labels.matchResultRewardsHint}</p>
+          <p className="text-[10px] text-slate-600">{labels.matchResultRewardsHint}</p>
         </section>
       ) : canRecordResult ? (
         <section className="rounded-2xl border border-white/10 p-4 space-y-3 bg-surface-elevated">
-          <h2 className="text-sm font-bold text-white">
+          <h2 className="text-sm font-bold text-slate-900">
             {locale === "en" ? "Enter the score" : "Saisir le score"}
           </h2>
           <MatchScoreForm

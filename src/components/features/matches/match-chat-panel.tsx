@@ -190,7 +190,7 @@ export function MatchChatPanel({
         className="max-h-64 min-h-[8rem] space-y-2 overflow-y-auto px-4 py-3"
       >
         {messages.length === 0 ? (
-          <p className="text-xs text-white/50 text-center py-6">{labels.emptyHint}</p>
+          <p className="text-xs text-slate-500 text-center py-6">{labels.emptyHint}</p>
         ) : (
           messages.map((message) => {
             const isMine = message.senderId === currentUserId;
@@ -199,7 +199,7 @@ export function MatchChatPanel({
                 key={message.id}
                 className={cn("flex flex-col gap-0.5", isMine ? "items-end" : "items-start")}
               >
-                <p className="text-[10px] text-white/40 px-1">
+                <p className="text-[10px] text-slate-500 px-1">
                   {isMine ? labels.youLabel : message.senderName}
                   {" · "}
                   {new Date(message.createdAt).toLocaleTimeString(dateLocale, {
@@ -211,8 +211,8 @@ export function MatchChatPanel({
                   className={cn(
                     "max-w-[85%] rounded-2xl px-3 py-2 text-sm whitespace-pre-wrap break-words",
                     isMine
-                      ? "bg-[var(--gold)]/20 text-white rounded-br-md"
-                      : "bg-slate-100 text-white/90 rounded-bl-md",
+                      ? "bg-[var(--gold)]/20 text-slate-900 rounded-br-md"
+                      : "bg-slate-100 text-slate-800 rounded-bl-md",
                   )}
                 >
                   {message.body}
@@ -224,9 +224,9 @@ export function MatchChatPanel({
       </div>
 
       <div className="border-t border-border p-3 space-y-2">
-        {error ? <p className="text-xs text-rose-400">{error}</p> : null}
+        {error ? <p className="text-xs text-rose-700">{error}</p> : null}
         {readOnly ? (
-          <p className="text-xs text-white/50 text-center py-1">{labels.readOnlyHint}</p>
+          <p className="text-xs text-slate-500 text-center py-1">{labels.readOnlyHint}</p>
         ) : (
         <div className="flex gap-2">
           <input
@@ -250,7 +250,7 @@ export function MatchChatPanel({
             className={cn(
               "tap-target flex h-11 w-11 shrink-0 items-center justify-center rounded-xl",
               pending || !draft.trim()
-                ? "bg-slate-100 text-white/40"
+                ? "bg-slate-100 text-slate-400"
                 : "bg-[var(--gold)] text-white hover:bg-[var(--gold-light)]",
             )}
             aria-label={labels.sendAria}
