@@ -1,4 +1,5 @@
 import { createSupabaseServerClient } from "@/lib/supabase/server";
+import { isUuidString } from "@/lib/uuid-utils";
 import { fetchClubParticipantsForDateRange } from "@/modules/bookings/repository";
 import type {
   ChampionshipStatus,
@@ -228,13 +229,23 @@ export async function listClubPlayerPicksForChampionship(
   excludeUserId?: string,
   limit = 60,
 ): Promise<ProfilePick[]> {
+  if (!isUuidString(clubId)) {
+    return [];
+  }
+
   const today = new Date();
   const start = new Date(today);
   start.setDate(start.getDate() - 90);
   const startYmd = start.toISOString().slice(0, 10);
   const endYmd = today.toISOString().slice(0, 10);
 
-  const participantRows = await fetchClubParticipantsForDateRange(clubId, startYmd, endYmd);
+  let participantRows: Awaited<ReturnType<typeof fetchClubParticipantsForDateRange>> = [];
+  try {
+    participantRows = await fetchClubParticipantsForDateRange(clubId, startYmd, endYmd);
+  } catch (err) {
+    console.warn("[championships.listClubPlayerPicksForChampionship]", err);
+    return [];
+  }
   const ids = [
     ...new Set(
       participantRows

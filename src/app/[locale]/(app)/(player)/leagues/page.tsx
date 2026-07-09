@@ -19,8 +19,9 @@ function statusLabel(status: ChampionshipStatus, labels: Record<string, string>)
 }
 
 function normalizeSeasonLabelForDisplay(label: string, locale: string): string {
-  const trimmed = label.trim();
-  if (!trimmed) return label;
+  const source = typeof label === "string" ? label : String(label ?? "");
+  const trimmed = source.trim();
+  if (!trimmed) return source;
   if (locale !== "fr") return trimmed;
 
   // Harmonise les variantes saisies sans accents en affichage joueur.

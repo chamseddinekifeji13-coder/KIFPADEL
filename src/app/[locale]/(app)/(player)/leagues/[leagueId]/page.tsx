@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { isLocale, type Locale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/get-dictionary";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
+import { isUuidString } from "@/lib/uuid-utils";
 import { computeChampionshipStandings } from "@/domain/rules/championship-standings";
 import { formatChampionshipEntryLabel } from "@/domain/types/championships";
 import {
@@ -32,6 +33,7 @@ function statusLabel(status: ChampionshipStatus, labels: Record<string, string>)
 export default async function PlayerLeagueDetailPage({ params }: Props) {
   const { locale, leagueId } = await params;
   if (!isLocale(locale)) notFound();
+  if (!isUuidString(leagueId)) notFound();
 
   const dictionary = await getDictionary(locale as Locale);
   const champLabels = dictionary.championships;
@@ -45,11 +47,11 @@ export default async function PlayerLeagueDetailPage({ params }: Props) {
   const user = authResult.data.user;
 
   const [divisions, entries, results, alreadyRegistered, partners] = await Promise.all([
-    listDivisionsForLeague(leagueId),
-    listEntriesForLeague(leagueId),
-    listResultsForLeague(leagueId),
-    user ? playerAlreadyInChampionship(leagueId, user.id) : Promise.resolve(false),
-    user ? listPartnerCandidatesForChampionship(user.id, league.clubId) : Promise.resolve([]),
+    listDivisionsForLeague(leagueId).catch(() => []),
+    listEntriesForLeague(leagueId).catch(() => []),
+    listResultsForLeague(leagueId).catch(() => []),
+    user ? playerAlreadyInChampionship(leagueId, user.id).catch(() => false) : Promise.resolve(false),
+    user ? listPartnerCandidatesForChampionship(user.id, league.clubId).catch(() => []) : Promise.resolve([]),
   ]);
 
   const canRegister = league.status === "registration_open" && Boolean(user) && !alreadyRegistered;
@@ -96,12 +98,17 @@ export default async function PlayerLeagueDetailPage({ params }: Props) {
             awaySetsWon: r.awaySetsWon,
             winnerEntryId: r.winnerEntryId,
           }));
-        const standings = computeChampionshipStandings(
-          divisionEntries,
-          divisionResults,
-          league.pointsPerWin,
-          league.pointsPerLoss,
-        );
+        let standings = [] as ReturnType<typeof computeChampionshipStandings>;
+        try {
+          standings = computeChampionshipStandings(
+            divisionEntries,
+            divisionResults,
+            league.pointsPerWin,
+            league.pointsPerLoss,
+          );
+        } catch {
+          standings = [];
+        }
 
         return (
           <section key={division.id} className="rounded-2xl border border-slate-200 bg-white p-4 space-y-2">
