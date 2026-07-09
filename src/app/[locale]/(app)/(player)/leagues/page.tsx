@@ -18,6 +18,19 @@ function statusLabel(status: ChampionshipStatus, labels: Record<string, string>)
   return map[status] ?? status;
 }
 
+function normalizeSeasonLabelForDisplay(label: string, locale: string): string {
+  const trimmed = label.trim();
+  if (!trimmed) return label;
+  if (locale !== "fr") return trimmed;
+
+  // Harmonise les variantes saisies sans accents en affichage joueur.
+  return trimmed
+    .replace(/\bETE\b/gi, "ÉTÉ")
+    .replace(/\bHIVER\b/gi, "HIVER")
+    .replace(/\bAUTOMNE\b/gi, "AUTOMNE")
+    .replace(/\bPRINTEMPS\b/gi, "PRINTEMPS");
+}
+
 export default async function PlayerLeaguesPage({ params }: Props) {
   const { locale } = await params;
   if (!isLocale(locale)) notFound();
@@ -32,23 +45,24 @@ export default async function PlayerLeaguesPage({ params }: Props) {
     <div className="flex-1 p-4 space-y-6 max-w-lg mx-auto pb-24">
       <header>
         <h1 className="text-2xl font-bold text-slate-900">{playerLabels.leaguesPlayerTitle}</h1>
-        <p className="mt-1 text-sm text-slate-500">{playerLabels.leaguesPlayerSubtitle}</p>
+        <p className="mt-1 text-sm text-slate-600">{playerLabels.leaguesPlayerSubtitle}</p>
       </header>
 
       {leagues.length === 0 ? (
-        <p className="text-sm text-slate-500">{playerLabels.leaguesPlayerEmpty}</p>
+        <p className="text-sm text-slate-600">{playerLabels.leaguesPlayerEmpty}</p>
       ) : (
         <ul className="space-y-3">
           {leagues.map((league) => (
             <li key={league.id}>
               <Link
                 href={`/${locale}/leagues/${league.id}`}
-                className="block rounded-2xl border border-slate-200 bg-white p-4 shadow-sm hover:border-sky-300 transition-colors"
+                className="group block w-full rounded-2xl border border-slate-200 bg-white p-4 shadow-sm transition-colors hover:border-sky-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500/60"
               >
                 <p className="font-bold text-slate-900">{league.title}</p>
-                <p className="text-xs text-slate-500 mt-1">
+                <p className="mt-1 text-xs text-slate-600">
                   {league.clubName ? `${league.clubName} · ` : ""}
-                  {league.seasonLabel} · {statusLabel(league.status, champLabels)}
+                  {normalizeSeasonLabelForDisplay(league.seasonLabel, locale)} ·{" "}
+                  {statusLabel(league.status, champLabels)}
                 </p>
               </Link>
             </li>
