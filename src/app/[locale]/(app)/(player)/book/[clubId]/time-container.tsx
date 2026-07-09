@@ -190,6 +190,16 @@ export function TimeContainer({
       } else {
         setBookingState("error");
         setErrorMessage(result.error?.trim() || "Impossible de créer la réservation. Réessayez.");
+        const err = `${result.error ?? ""}`.toLowerCase();
+        if (
+          result.code === "SLOT_TAKEN" ||
+          err.includes("créneau") ||
+          err.includes("terrain introuvable") ||
+          err.includes("indisponible")
+        ) {
+          // Ré-sync rapide des disponibilités quand le serveur refuse le slot.
+          router.refresh();
+        }
         setIsPending(false);
         confirmInFlightRef.current = false;
       }

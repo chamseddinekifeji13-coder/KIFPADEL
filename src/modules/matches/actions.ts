@@ -215,6 +215,17 @@ export async function createOpenMatchAction(input: {
   });
 
   if (partError) {
+    const raw = (partError.message ?? "").toLowerCase();
+    if (
+      raw.includes("invalid input value for enum match_status") &&
+      raw.includes("played")
+    ) {
+      return {
+        ok: false,
+        error:
+          "Match créé, mais la base n'est pas à jour (statut de match manquant). L'administrateur doit appliquer les dernières migrations Supabase.",
+      };
+    }
     return {
       ok: false,
       error: `Match créé mais inscription sur le terrain A a échoué : ${partError.message}`,

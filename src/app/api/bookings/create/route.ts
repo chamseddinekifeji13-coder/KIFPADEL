@@ -68,7 +68,11 @@ export async function POST(request: Request) {
     clientTotalHint: typeof body.clientTotalHint === "number" ? body.clientTotalHint : undefined,
   });
 
-  const status = result.ok ? 200 : result.code === "UNAUTHORIZED" ? 401 : 422;
+  // Les erreurs métier attendues (créneau pris, terrain indisponible, restrictions, etc.)
+  // sont renvoyées en 200 avec un payload { ok: false } pour éviter le bruit
+  // "Failed to load resource" côté navigateur.
+  // On conserve 401 pour les problèmes d'authentification/session.
+  const status = result.ok ? 200 : result.code === "UNAUTHORIZED" ? 401 : 200;
   return attachCookies(
     NextResponse.json(result, {
       status,
