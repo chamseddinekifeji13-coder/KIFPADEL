@@ -187,11 +187,11 @@ export async function verifyPhoneOtpAction(
 
   const { data: profileRow } = await admin
     .from("profiles")
-    .select("phone_verified_at")
+    .select("phone_verified_at, phone_e164")
     .eq("id", user.id)
     .maybeSingle();
 
-  if (profileRow?.phone_verified_at) {
+  if (profileRow?.phone_verified_at && profileRow.phone_e164 === phoneE164) {
     return { ok: true };
   }
 
@@ -281,11 +281,11 @@ export async function retryPhoneVerificationRecoveryAction(
   const admin = createSupabaseAdminClient();
   const { data: profileRow } = await admin
     .from("profiles")
-    .select("phone_verified_at")
+    .select("phone_verified_at, phone_e164")
     .eq("id", user.id)
     .maybeSingle();
 
-  if (profileRow?.phone_verified_at) {
+  if (profileRow?.phone_verified_at && profileRow.phone_e164 === phoneE164) {
     return { ok: true };
   }
 
