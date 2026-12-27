@@ -347,5 +347,7 @@
   "referralCopyCta": "Copy",
   "referralWhatsappCta": "WhatsApp",
   "referralShareCta": "Share",
-  "referralCopiedToast": "Message copied!"
+  "referralCopiedToast": "Message copied!",
+  "phoneCorrectionTitle": "Correct my phone number",
+  "phoneCorrectionSubtitle": "Add or correct your number, then confirm it. Your current number remains saved until the new one is confirmed."
 }

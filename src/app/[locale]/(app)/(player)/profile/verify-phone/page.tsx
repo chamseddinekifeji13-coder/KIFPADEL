@@ -13,17 +13,21 @@ import { getPhoneVerificationChannel } from "@/lib/phone/verification-channel";
 
 type VerifyPhonePageProps = {
   params: Promise<{ locale: string }>;
-  searchParams: Promise<{ next?: string }>;
+  searchParams: Promise<{ next?: string; edit?: string }>;
 };
 
 export default async function VerifyPhonePage({ params, searchParams }: VerifyPhonePageProps) {
   const { locale } = await params;
   if (!isLocale(locale)) notFound();
 
-  const user = await requireUser({ locale, redirectPath: "profile/verify-phone" });
+  const { next: nextPath, edit } = await searchParams;
+  const editing = edit === "1";
+  const user = await requireUser({
+    locale,
+    redirectPath: editing ? "profile/verify-phone?edit=1" : "profile/verify-phone",
+  });
   const dictionary = await getDictionary(locale as Locale);
   const labels = dictionary.player;
-  const { next: nextPath } = await searchParams;
 
   const supabase = await createSupabaseServerClient();
   const { data: profile } = await supabase
@@ -46,7 +50,7 @@ export default async function VerifyPhonePage({ params, searchParams }: VerifyPh
     nextPath && nextPath.startsWith(`/${locale}/`) ? nextPath : `/${locale}/book`;
   const successRedirect = `/${locale}/profile?verified=1`;
 
-  if (phoneVerified) {
+  if (phoneVerified && !editing) {
     redirect(safeNext);
   }
 
@@ -61,19 +65,19 @@ export default async function VerifyPhonePage({ params, searchParams }: VerifyPh
       </Link>
 
       <div>
-        <h1 className="text-2xl font-bold text-white">{labels.verifyPhonePageTitle}</h1>
-        <p className="mt-1 text-sm text-[var(--foreground-muted)]">{labels.verifyPhonePageSubtitle}</p>
+        <h1 className="text-2xl font-bold text-white">{editing ? labels.phoneCorrectionTitle : labels.verifyPhonePageTitle}</h1>
+        <p className="mt-1 text-sm text-[var(--foreground-muted)]">{editing ? labels.phoneCorrectionSubtitle : labels.verifyPhonePageSubtitle}</p>
       </div>
 
       <Card className="p-5">
         <PhoneVerificationForm
           channel={verificationChannel}
           initialPhone={initialPhone}
-          initialVerified={phoneVerified}
+          initialVerified={phoneVerified && !editing}
           redirectOnSuccess={successRedirect}
           labels={{
-            title: labels.verifyPhoneFormTitle,
-            subtitle: labels.verifyPhoneFormSubtitle,
+            title: editing ? labels.phoneCorrectionTitle : labels.verifyPhoneFormTitle,
+            subtitle: editing ? labels.phoneCorrectionSubtitle : labels.verifyPhoneFormSubtitle,
             verifiedTitle: labels.verifyPhoneVerifiedTitle,
             verifiedCelebrationTitle: buildAccountVerifiedCelebrationLabels(labels, playerName).title,
             verifiedCelebrationBody: labels.accountVerifiedBody,

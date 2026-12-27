@@ -1,5 +1,8 @@
 import type { Metadata } from "next";
 
+import { AdminPhoneCorrectionForm } from "@/components/features/admin/admin-phone-correction-form";
+import { getDictionary } from "@/i18n/get-dictionary";
+
 import { isLocale } from "@/i18n/config";
 import { notFound } from "next/navigation";
 
@@ -39,6 +42,7 @@ export default async function AdminPlayersPage({ params, searchParams }: AdminPl
   const { locale } = await params;
   if (!isLocale(locale)) notFound();
 
+  const labels = (await getDictionary(locale)).admin;
   const { q } = await searchParams;
   const players = await fetchAdminPlayersList({ search: q ?? null, limit: 80 });
   const sortedPlayers = [...players].sort((a, b) => {
@@ -163,6 +167,13 @@ export default async function AdminPlayersPage({ params, searchParams }: AdminPl
                 </div>
 
                 <div className="flex flex-col gap-3 w-full lg:w-[300px] shrink-0 border-t lg:border-t-0 lg:border-l border-slate-100 pt-4 lg:pt-0 lg:pl-5">
+                  <AdminPhoneCorrectionForm
+                    locale={locale}
+                    playerId={p.id}
+                    hasPhone={Boolean(p.phone?.trim())}
+                    hasEmail={Boolean(p.email?.trim())}
+                    labels={labels}
+                  />
                   {licensePending ? (
                     <div className="space-y-3 pb-3 border-b border-slate-100">
                       <p className="text-[10px] font-bold uppercase tracking-wider text-amber-700">
