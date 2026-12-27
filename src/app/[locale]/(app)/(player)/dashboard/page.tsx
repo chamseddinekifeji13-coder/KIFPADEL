@@ -76,7 +76,7 @@ export default async function PlayerDashboardPage({ params }: { params: Promise<
       <div className="flex flex-col items-center gap-3 mb-12">
         <div className="relative h-16 w-16 overflow-hidden rounded-2xl glass-gold p-2 shadow-premium group">
           <Image 
-            src="/icons/icon.svg" 
+            src="/icons/icon-192.png"
             alt="KIFPADEL" 
             width={64}
             height={64}

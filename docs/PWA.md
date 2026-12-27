@@ -9,7 +9,7 @@ Documentation de référence pour l’installabilité PWA, le service worker et 
 | `src/app/manifest.ts` | Manifest Web App (servi à `/manifest.webmanifest`) |
 | `src/app/apple-icon.png` | Icône Apple Touch (générée) |
 | `public/icons/*.png` | Icônes 192, 512, apple-touch |
-| `public/sw.js` | Service worker v11 |
+| `public/sw.js` | Service worker v12 |
 | `public/offline.html` | Fallback hors ligne (pages non sensibles) |
 | `public/pwa-boot.html` | Écran de chargement si réseau lent (accueil) |
 | `src/modules/pwa/register-sw.tsx` | Enregistrement SW |
@@ -17,7 +17,7 @@ Documentation de référence pour l’installabilité PWA, le service worker et 
 | `src/modules/pwa/update-notifier.tsx` | Bandeau mise à jour SW |
 | `src/modules/pwa/push-readiness.ts` | Stub Web Push (futur) |
 | `src/components/features/pwa/pwa-install-banner.tsx` | Bannière installation iPhone Safari |
-| `scripts/generate-pwa-icons.mjs` | Génération PNG depuis `icon.svg` |
+| `scripts/generate-pwa-icons.mjs` | Génération PNG/ICO depuis `public/icons/source.jpg` |
 
 ## Manifest
 
@@ -26,7 +26,7 @@ Documentation de référence pour l’installabilité PWA, le service worker et 
 - Icônes 180, 192, 512 (+ maskable 512)
 - `theme_color: #0284C7`, `background_color: #F4F7FB`
 
-Régénérer les icônes après modification de `public/icons/icon.svg` :
+Régénérer les icônes après modification de `public/icons/source.jpg` :
 
 ```bash
 npm run icons:generate

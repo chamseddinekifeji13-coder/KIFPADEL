@@ -58,7 +58,7 @@ export function AuthPageShell({
 
       <header className="flex flex-col items-center gap-4 text-center">
         <div className="relative h-16 w-16 overflow-hidden rounded-2xl border border-[var(--gold)]/25 bg-[var(--surface)] p-2 shadow-gold">
-          <Image src="/icons/icon.svg" alt="Kifpadel" width={64} height={64} className="h-full w-full object-contain" />
+          <Image src="/icons/icon-192.png" alt="Kifpadel" width={64} height={64} className="h-full w-full object-contain" />
         </div>
         <div className="space-y-2">
           <p className="text-[10px] font-black uppercase tracking-[0.35em] text-ball-dark">Kifpadel</p>

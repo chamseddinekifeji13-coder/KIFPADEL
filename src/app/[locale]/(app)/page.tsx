@@ -81,7 +81,7 @@ export default async function LocaleHomePage({ params }: LocaleHomeProps) {
         <div className="flex items-center gap-4">
           <div className="relative h-14 w-14 overflow-hidden rounded-2xl glass-gold p-1.5 group">
             <img 
-              src="/icons/icon.svg" 
+              src="/icons/icon-192.png"
               alt="Kifpadel Logo" 
               className="h-full w-full object-contain group-hover:scale-110 transition-transform duration-500"
             />
