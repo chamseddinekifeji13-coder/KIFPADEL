@@ -1,1 +1,1 @@
-export const ACTIVE_CACHE_PREFIX = "kifpadel-static-v11";
+export const ACTIVE_CACHE_PREFIX = "kifpadel-static-v12";

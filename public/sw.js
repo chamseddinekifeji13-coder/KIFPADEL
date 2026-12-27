@@ -1,5 +1,5 @@
 /**
- * Kifpadel PWA service worker (v11)
+ * Kifpadel PWA service worker (v12)
  *
  * Stratégie de cache :
  * - Cache-first : icônes, manifest, chunks /_next/static, offline.html, pwa-boot.html
@@ -9,7 +9,7 @@
  * Booking / paiement restent online-first (aucune mise en cache des disponibilités).
  */
 
-const CACHE_NAME = "kifpadel-static-v11";
+const CACHE_NAME = "kifpadel-static-v12";
 const NETWORK_TIMEOUT_MS = 8000;
 const BOOT_RETRY_HEADER = "X-Kifpadel-Boot-Retry";
 
@@ -20,7 +20,7 @@ const PRECACHE_URLS = [
   "/icons/icon-192.png",
   "/icons/icon-512.png",
   "/icons/apple-touch-icon.png",
-  "/icons/icon.svg",
+  "/icons/icon-maskable-512.png",
 ];
 
 const SENSITIVE_SEGMENTS = new Set([
