@@ -1,15 +1,15 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { Share, Smartphone, SquarePlus, X } from "lucide-react";
+import { Smartphone, X } from "lucide-react";
 
-import { Dialog } from "@/components/ui/dialog";
+import { IosInstallGuide } from "@/components/features/pwa/ios-install-guide";
 import { cn } from "@/lib/utils/cn";
 import {
   dismissIosInstallBanner,
   isIosInstallBannerDismissed,
 } from "@/lib/pwa/dismiss-storage";
-import { isIosSafariBrowser, isStandaloneDisplay } from "@/lib/pwa/platform";
+import { isIosDevice, isStandaloneDisplay } from "@/lib/pwa/platform";
 import type { PwaInstallLabels } from "@/components/features/pwa/pwa-install-panel";
 
 type Props = {
@@ -24,11 +24,17 @@ export function PwaInstallBanner({ labels, className }: Props) {
   const [iosGuideOpen, setIosGuideOpen] = useState(false);
 
   useEffect(() => {
-    if (!isIosSafariBrowser() || isStandaloneDisplay() || isIosInstallBannerDismissed()) {
+    if (!isIosDevice() || isStandaloneDisplay() || isIosInstallBannerDismissed()) {
       return;
     }
-    const timer = window.setTimeout(() => setVisible(true), 2500);
-    return () => window.clearTimeout(timer);
+    const hideInstalled = () => {
+      if (isStandaloneDisplay()) { setVisible(false); setIosGuideOpen(false); }
+    };
+    const mode = window.matchMedia("(display-mode: standalone)");
+    mode.addEventListener("change",hideInstalled);
+    window.addEventListener("pageshow",hideInstalled);
+    const timer = window.setTimeout(() => { if (!isStandaloneDisplay()) setVisible(true); }, 2500);
+    return () => { window.clearTimeout(timer);mode.removeEventListener("change",hideInstalled);window.removeEventListener("pageshow",hideInstalled); };
   }, []);
 
   if (!visible) {
@@ -74,7 +80,7 @@ export function PwaInstallBanner({ labels, className }: Props) {
             onClick={() => setIosGuideOpen(true)}
             className="tap-target min-h-11 flex-1 rounded-xl bg-[var(--gold)] px-3 text-sm font-bold text-white"
           >
-            {labels.installAppCta}
+            {labels.installAppIosCta}
           </button>
           <button
             type="button"
@@ -86,32 +92,10 @@ export function PwaInstallBanner({ labels, className }: Props) {
         </div>
       </div>
 
-      <Dialog isOpen={iosGuideOpen} onClose={() => setIosGuideOpen(false)} title={labels.installAppIosTitle}>
-        <ol className="space-y-4 text-sm text-slate-200">
-          <li className="flex gap-3">
-            <Share className="mt-0.5 h-5 w-5 shrink-0 text-[var(--gold)]" aria-hidden />
-            <span>{labels.installAppIosStep1}</span>
-          </li>
-          <li className="flex gap-3">
-            <SquarePlus className="mt-0.5 h-5 w-5 shrink-0 text-[var(--gold)]" aria-hidden />
-            <span>{labels.installAppIosStep2}</span>
-          </li>
-          <li className="flex gap-3">
-            <Smartphone className="mt-0.5 h-5 w-5 shrink-0 text-[var(--gold)]" aria-hidden />
-            <span>{labels.installAppIosStep3}</span>
-          </li>
-        </ol>
-        <button
-          type="button"
-          onClick={() => {
-            setIosGuideOpen(false);
-            dismiss();
-          }}
-          className="tap-target mt-6 w-full min-h-11 rounded-xl border border-white/15 bg-slate-100 text-sm font-bold text-foreground touch-manipulation"
-        >
-          {labels.installAppClose}
-        </button>
-      </Dialog>
+      <IosInstallGuide open={iosGuideOpen} onClose={() => {
+        setIosGuideOpen(false);
+        dismiss();
+      }} labels={labels} />
     </>
   );
 }
