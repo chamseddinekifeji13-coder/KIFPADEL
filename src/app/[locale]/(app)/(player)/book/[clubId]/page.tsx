@@ -31,7 +31,7 @@ type ClubDetailPageProps = {
 
 export async function generateMetadata({ params }: ClubDetailPageProps): Promise<Metadata> {
   const { clubId } = await params;
-  const club = await clubService.getClubDetails(clubId).catch(() => null);
+  const club = await clubService.getPublicClubDetails(clubId).catch(() => null);
   
   return {
     title: club ? `${club.name} | Kifpadel` : "Club Details | Kifpadel",
@@ -76,7 +76,7 @@ export default async function ClubDetailPage({
     dateQuery && isValidYmdDate(dateQuery) ? dateQuery.trim() : formatTunisYmd();
 
   // Fetch club data and availability
-  const club = await clubService.getClubDetails(clubId).catch(() => null);
+  const club = await clubService.getPublicClubDetails(clubId).catch(() => null);
   if (!club) {
     redirect(`/${locale}/book?clubMissing=1`);
   }

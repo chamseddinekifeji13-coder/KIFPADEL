@@ -1,3 +1,4 @@
+import { isTestClubName } from "@/domain/rules/public-club-visibility";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 import { rethrowFrameworkError } from "@/lib/utils/safe-rsc";
 import type { Tournament, TournamentEntry, TournamentMatch, TournamentScope, TournamentFormat } from "@/domain/types/tournaments";
@@ -302,7 +303,7 @@ export async function listDiscoverableTournaments(): Promise<TournamentWithClub[
         clubName: c?.name?.trim() || "Club",
         clubCity: c?.city?.trim() || "",
       };
-    });
+    }).filter(tournament => !isTestClubName(tournament.clubName));
   } catch (err) {
     rethrowFrameworkError(err);
     return [];

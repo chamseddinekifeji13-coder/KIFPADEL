@@ -1,4 +1,4 @@
-import { fetchClubs, fetchClubById, fetchCourtsByClubId, fetchManagedClubForUser } from "./repository";
+import { fetchClubs, fetchClubById, fetchPublicClubById, fetchCourtsByClubId, fetchManagedClubForUser } from "./repository";
 
 /**
  * Service to handle club related business logic.
@@ -16,6 +16,10 @@ export const clubService = {
    */
   async getClubDetails(id: string) {
     return fetchClubById(id);
+  },
+
+  async getPublicClubDetails(id: string) {
+    return fetchPublicClubById(id);
   },
 
   async getManagedClub(userId: string) {
