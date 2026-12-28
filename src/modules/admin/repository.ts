@@ -1,3 +1,4 @@
+import { ageOnDate } from "@/domain/rules/player-demographics";
 /**
  * Dashboard & lists for authenticated Super Admins (RLS gated).
  */
@@ -100,6 +101,9 @@ export async function fetchAdminClubDirectory(): Promise<AdminClubRow[]> {
 }
 
 export type AdminPlayerRow = {
+  city: string | null;
+  governorate: string | null;
+  age: number | null;
   id: string;
   display_name: string | null;
   email: string | null;
@@ -133,7 +137,7 @@ export async function fetchAdminPlayersList(params: {
     let qb = supabase
       .from("profiles")
       .select(
-        "id,display_name,email,phone,main_club_id,league,sport_rating,trust_score,reliability_status,suspended_at,suspension_reason,global_role,created_at,federation_license_number,federation_license_category,federation_license_status,federation_license_submitted_at",
+        "id,display_name,email,phone,city,governorate,main_club_id,league,sport_rating,trust_score,reliability_status,suspended_at,suspension_reason,global_role,created_at,federation_license_number,federation_license_category,federation_license_status,federation_license_submitted_at",
       )
       .order("created_at", { ascending: false })
       .limit(limit);
@@ -150,7 +154,7 @@ export async function fetchAdminPlayersList(params: {
       return [];
     }
 
-    const base = (data ?? []) as Omit<AdminPlayerRow, "main_club_name">[];
+    const base = (data ?? []) as Omit<AdminPlayerRow, "main_club_name" | "age">[];
     const clubIds = [...new Set(base.map((p) => p.main_club_id).filter(Boolean))] as string[];
     const clubNameById = new Map<string, string>();
     if (clubIds.length > 0) {
@@ -158,8 +162,13 @@ export async function fetchAdminPlayersList(params: {
       (clubs ?? []).forEach((c: { id: string; name: string }) => clubNameById.set(c.id, c.name));
     }
 
+    // Date of birth is never returned to the browser/admin client, only computed age.
+    const { data: privateRows } = base.length ? await supabase
+      .from("player_private_demographics").select("player_id, birth_date").in("player_id", base.map(p => p.id)) : { data: [] };
+    const ageById = new Map((privateRows ?? []).map((row: { player_id: string; birth_date: string | null }) => [row.player_id, ageOnDate(row.birth_date)]));
     return base.map((p) => ({
       ...p,
+      age: ageById.get(p.id) ?? null,
       main_club_name: p.main_club_id ? (clubNameById.get(p.main_club_id) ?? null) : null,
     }));
   } catch (err) {

@@ -349,5 +349,22 @@
   "referralShareCta": "Partager",
   "referralCopiedToast": "Message copié !",
   "phoneCorrectionTitle": "Corriger mon téléphone",
-  "phoneCorrectionSubtitle": "Ajoutez ou corrigez votre numéro, puis confirmez-le. Votre numéro actuel reste enregistré tant que le nouveau n’est pas confirmé."
+  "phoneCorrectionSubtitle": "Ajoutez ou corrigez votre numéro, puis confirmez-le. Votre numéro actuel reste enregistré tant que le nouveau n’est pas confirmé.",
+  "demographicsTitle": "Localité et âge",
+  "demographicsPrivacy": "Facultatif. Votre ville et votre gouvernorat seront visibles aux joueurs connectés. Votre date de naissance reste accessible uniquement à vous-même et au super administrateur ; elle n’est jamais affichée dans l’annuaire.",
+  "demographicsGovernorate": "Gouvernorat",
+  "demographicsCity": "Ville / délégation",
+  "demographicsBirthDate": "Date de naissance (privée)",
+  "demographicsUnspecified": "Non renseigné",
+  "demographicsShareAge": "Afficher ma tranche d’âge aux autres joueurs",
+  "demographicsAgeHint": "L’âge est calculé automatiquement. La date de naissance n’est jamais publiée. Le partage est désactivé par défaut et réservé aux 18 ans et plus. Pour retirer une date, effacez-la et décochez le partage.",
+  "demographicsAgeRange": "Tranche d’âge",
+  "demographicsAll": "Tous",
+  "demographicsFilterHint": "Le filtre d’âge ne montre que les adultes ayant choisi de partager leur tranche d’âge. Aucun âge n’est déduit pour les autres.",
+  "demographicsLocationUnknown": "Localité non renseignée",
+  "demographicsYears": "ans",
+  "demographicsStatus_updated": "Localité et préférences d’âge enregistrées.",
+  "demographicsStatus_invalid": "Vérifiez les champs : ville de 80 caractères maximum, gouvernorat valide et date de naissance réelle (âge entre 0 et 120 ans). Le partage nécessite une date correspondant à un adulte.",
+  "demographicsStatus_failed": "Enregistrement impossible. Aucune modification de localité ou d’âge n’a été appliquée. Réessayez plus tard.",
+  "demographicsUnavailable": "Cette rubrique est momentanément indisponible. Vos données n’ont pas été modifiées."
 }

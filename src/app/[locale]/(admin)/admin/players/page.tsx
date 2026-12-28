@@ -128,6 +128,14 @@ export default async function AdminPlayersPage({ params, searchParams }: AdminPl
                       <dd className="text-slate-800">{p.phone ?? "—"}</dd>
                     </div>
                     <div>
+                      <dt className="text-[10px] font-bold uppercase tracking-wider text-slate-400">{labels.demographicsLocality}</dt>
+                      <dd className="text-slate-800">{[...new Set([p.city, p.governorate].filter(Boolean))].join(", ") || "—"}</dd>
+                    </div>
+                    <div>
+                      <dt className="text-[10px] font-bold uppercase tracking-wider text-slate-400">{labels.demographicsAge}</dt>
+                      <dd className="text-slate-800">{p.age === null ? "—" : `${p.age} ${labels.demographicsYears}`}</dd>
+                    </div>
+                    <div>
                       <dt className="text-[10px] font-bold uppercase tracking-wider text-slate-400">Club principal</dt>
                       <dd className="text-slate-800">{p.main_club_name ?? "—"}</dd>
                     </div>

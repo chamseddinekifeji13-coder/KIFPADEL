@@ -1,3 +1,5 @@
+import frPlayer from "@/i18n/locales/fr/player.json";
+import enPlayer from "@/i18n/locales/en/player.json";
 import { Avatar } from "@/components/ui/avatar";
 import { Badge, type BadgeProps } from "@/components/ui/badge";
 import { Card } from "@/components/ui/card";
@@ -12,6 +14,9 @@ interface PlayerCardProps {
   player: {
     id: string;
     display_name: string;
+    city?: string | null;
+    governorate?: string | null;
+    age_range?: string | null;
     avatar_url: string | null;
     league: string;
     leagueCategory?: string;
@@ -36,6 +41,8 @@ interface PlayerCardProps {
 }
 
 export function PlayerCard({ locale, player, bookingInvite, bookingInviteDisabled, matchInvite }: PlayerCardProps) {
+  const labels = locale === "en" ? enPlayer : frPlayer;
+  const locality = [...new Set([player.city, player.governorate].filter(Boolean))].join(", ");
   const displayName = player.display_name || "Joueur";
   const avatarFallback = displayName.trim().charAt(0).toUpperCase() || "?";
 
@@ -69,7 +76,11 @@ export function PlayerCard({ locale, player, bookingInvite, bookingInviteDisable
           ) : null}
         </div>
 
-        <div className="flex items-center gap-3 mt-1.5">
+        <p className="mt-1 break-words text-xs text-[var(--foreground-muted)]">
+          {locality || labels.demographicsLocationUnknown}
+          {player.age_range ? ` · ${player.age_range} ${labels.demographicsYears}` : ""}
+        </p>
+        <div className="flex flex-wrap items-center gap-3 mt-1.5">
           <div className="flex items-center gap-1 text-[10px] uppercase font-bold text-foreground-muted tracking-widest">
             <Star className="h-3 w-3 text-gold fill-gold" />
             <span>

@@ -8,6 +8,9 @@ import { countSharedInvites } from "@/lib/bookings/invite-shared-storage";
 type Player = {
   id: string;
   display_name: string;
+  city?: string | null;
+  governorate?: string | null;
+  age_range?: string | null;
   avatar_url: string | null;
   league: string;
   leagueCategory?: string;

@@ -349,5 +349,22 @@
   "referralShareCta": "Share",
   "referralCopiedToast": "Message copied!",
   "phoneCorrectionTitle": "Correct my phone number",
-  "phoneCorrectionSubtitle": "Add or correct your number, then confirm it. Your current number remains saved until the new one is confirmed."
+  "phoneCorrectionSubtitle": "Add or correct your number, then confirm it. Your current number remains saved until the new one is confirmed.",
+  "demographicsTitle": "Location and age",
+  "demographicsPrivacy": "Optional. Your city and governorate will be visible to signed-in players. Your birth date is accessible only to you and the super administrator; it is never displayed in the directory.",
+  "demographicsGovernorate": "Governorate",
+  "demographicsCity": "City / delegation",
+  "demographicsBirthDate": "Birth date (private)",
+  "demographicsUnspecified": "Not specified",
+  "demographicsShareAge": "Show my age range to other players",
+  "demographicsAgeHint": "Age is calculated automatically. Your birth date is never published. Sharing is off by default and only available for adults aged 18+. To remove a birth date, clear it and uncheck sharing.",
+  "demographicsAgeRange": "Age range",
+  "demographicsAll": "All",
+  "demographicsFilterHint": "The age filter only shows adults who chose to share their age range. No age is inferred for other players.",
+  "demographicsLocationUnknown": "Location not specified",
+  "demographicsYears": "years",
+  "demographicsStatus_updated": "Location and age preferences saved.",
+  "demographicsStatus_invalid": "Check the fields: city up to 80 characters, a valid governorate and a real birth date (age 0–120). Sharing requires an adult birth date.",
+  "demographicsStatus_failed": "Unable to save. No location or age changes were applied. Please try again later.",
+  "demographicsUnavailable": "This section is temporarily unavailable. Your data has not been changed."
 }

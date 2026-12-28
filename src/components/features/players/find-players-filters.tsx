@@ -1,3 +1,4 @@
+import { AGE_RANGES, GOVERNORATES } from "@/domain/rules/player-demographics";
 import {
   PLAYER_CATEGORIES,
   normalizePlayerCategoryId,
@@ -7,6 +8,9 @@ import {
 type FindPlayersFiltersProps = {
   locale: string;
   category?: PlayerCategoryId;
+  city?: string;
+  governorate?: string;
+  ageRange?: string;
   licensedOnly: boolean;
   labels: {
     categoryLabel: string;
@@ -14,6 +18,11 @@ type FindPlayersFiltersProps = {
     licensedOnly: string;
     applyFilters: string;
     clearFilters: string;
+    city: string;
+    governorate: string;
+    ageRange: string;
+    any: string;
+    ageHint: string;
   };
   preserveParams?: Record<string, string>;
 };
@@ -21,11 +30,14 @@ type FindPlayersFiltersProps = {
 export function FindPlayersFilters({
   locale,
   category,
+  city,
+  governorate,
+  ageRange,
   licensedOnly,
   labels,
   preserveParams,
 }: FindPlayersFiltersProps) {
-  const hasActiveFilters = Boolean(category) || licensedOnly;
+  const hasActiveFilters = Boolean(category || city || governorate || ageRange) || licensedOnly;
   const selectedCategory = category ? normalizePlayerCategoryId(category) : "";
 
   return (
@@ -61,6 +73,27 @@ export function FindPlayersFilters({
         </label>
       </div>
 
+      <div className="grid gap-3 sm:grid-cols-3">
+        <label className="space-y-1.5 text-xs">
+          <span>{labels.governorate}</span>
+          <select name="governorate" defaultValue={governorate ?? ""} className="min-h-11 w-full rounded-xl border border-border bg-surface px-3">
+            <option value="">{labels.any}</option>
+            {GOVERNORATES.map((g) => <option key={g} value={g}>{g}</option>)}
+          </select>
+        </label>
+        <label className="space-y-1.5 text-xs">
+          <span>{labels.city}</span>
+          <input type="search" name="city" maxLength={80} defaultValue={city ?? ""} className="min-h-11 w-full rounded-xl border border-border bg-surface px-3" />
+        </label>
+        <label className="space-y-1.5 text-xs">
+          <span>{labels.ageRange}</span>
+          <select name="ageRange" defaultValue={ageRange ?? ""} className="min-h-11 w-full rounded-xl border border-border bg-surface px-3">
+            <option value="">{labels.any}</option>
+            {AGE_RANGES.map((range) => <option key={range} value={range}>{range}</option>)}
+          </select>
+        </label>
+      </div>
+      <p className="text-xs text-[var(--foreground-muted)]">{labels.ageHint}</p>
       <div className="flex flex-wrap gap-2">
         <button
           type="submit"
