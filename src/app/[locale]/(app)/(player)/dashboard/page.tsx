@@ -1,3 +1,4 @@
+import { ProfileReminder } from "@/components/features/players/profile-reminder";
 import { notFound, redirect } from "next/navigation";
 import Image from "next/image";
 import { Card } from "@/components/ui/card";
@@ -72,6 +73,7 @@ export default async function PlayerDashboardPage({ params }: { params: Promise<
 
   return (
     <div className="flex flex-col items-center w-full min-h-screen pb-32 animate-fade-in pt-8 px-4 sm:px-6 lg:px-8">
+      <ProfileReminder locale={locale} labels={labels} />
       {/* Centered Logo - Constant across devices */}
       <div className="flex flex-col items-center gap-3 mb-12">
         <div className="relative h-16 w-16 overflow-hidden rounded-2xl glass-gold p-2 shadow-premium group">
