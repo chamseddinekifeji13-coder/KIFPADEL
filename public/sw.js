@@ -1,5 +1,5 @@
 /**
- * Kifpadel PWA service worker (v13)
+ * Kifpadel PWA service worker (v14)
  *
  * Stratégie de cache :
  * - Cache-first : icônes, manifest, chunks /_next/static, offline.html, pwa-boot.html
@@ -9,7 +9,7 @@
  * Booking / paiement restent online-first (aucune mise en cache des disponibilités).
  */
 
-const CACHE_NAME = "kifpadel-static-v13";
+const CACHE_NAME = "kifpadel-static-v14";
 const NETWORK_TIMEOUT_MS = 8000;
 const BOOT_RETRY_HEADER = "X-Kifpadel-Boot-Retry";
 
@@ -68,7 +68,7 @@ function isSensitivePath(pathname) {
 
 self.addEventListener("install", (event) => {
   event.waitUntil(caches.open(CACHE_NAME).then((cache) => cache.addAll(PRECACHE_URLS)));
-  self.skipWaiting();
+  // An existing client decides when to activate the update.
 });
 
 self.addEventListener("activate", (event) => {

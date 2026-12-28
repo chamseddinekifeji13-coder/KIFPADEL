@@ -1,3 +1,5 @@
+import { ProfileReminder } from "@/components/features/players/profile-reminder";
+import { CheckUpdateButton } from "@/modules/pwa/check-update-button";
 import { isLocale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/get-dictionary";
 import { notFound, redirect } from "next/navigation";
@@ -114,6 +116,8 @@ export default async function ProfilePage({ params, searchParams }: ProfilePageP
 
   return (
     <div className="flex-1 p-4 space-y-8 pb-20">
+      <CheckUpdateButton labels={labels} />
+      <ProfileReminder locale={locale} labels={labels} />
       {showAccountVerifiedCelebration && celebrationLabels ? (
         <AccountVerifiedCelebration locale={locale} labels={celebrationLabels} />
       ) : null}

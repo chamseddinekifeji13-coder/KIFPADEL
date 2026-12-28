@@ -9,7 +9,7 @@ Documentation de référence pour l’installabilité PWA, le service worker et 
 | `src/app/manifest.ts` | Manifest Web App (servi à `/manifest.webmanifest`) |
 | `src/app/apple-icon.png` | Icône Apple Touch (générée) |
 | `public/icons/*.png` | Icônes 192, 512, apple-touch |
-| `public/sw.js` | Service worker v13 |
+| `public/sw.js` | Service worker v14 |
 | `public/offline.html` | Fallback hors ligne (pages non sensibles) |
 | `public/pwa-boot.html` | Écran de chargement si réseau lent (accueil) |
 | `src/modules/pwa/register-sw.tsx` | Enregistrement SW |
