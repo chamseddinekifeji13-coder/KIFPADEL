@@ -1,3 +1,4 @@
+import { isPublicSponsor } from "@/domain/rules/public-sponsor-visibility";
 /**
  * Sponsor rows for Super Admin tooling (RLS-enforced reads/writes).
  */
@@ -47,7 +48,7 @@ export async function listActiveSponsorsForPublic(): Promise<SponsorRow[]> {
       return [];
     }
 
-    return (data ?? []).map((r) => mapSponsorRow(r as Record<string, unknown>));
+    return (data ?? []).map((r) => mapSponsorRow(r as Record<string, unknown>)).filter(isPublicSponsor);
   } catch (err) {
     rethrowFrameworkError(err);
     console.warn("[sponsors.listActiveSponsorsForPublic]", err);
@@ -256,7 +257,7 @@ export async function listSponsorsForTournamentDisplay(tournamentId: string): Pr
         }
         return mapSponsorRow(sponsor);
       })
-      .filter((s): s is SponsorRow => s != null);
+      .filter((s): s is SponsorRow => s != null && isPublicSponsor(s));
 
     if (linked.length > 0) {
       return linked;
