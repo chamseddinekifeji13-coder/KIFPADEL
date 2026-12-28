@@ -1,3 +1,4 @@
+import { InboxLink } from "@/components/features/messaging/inbox-link";
 import { notFound, redirect } from "next/navigation";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 import { signOutAction } from "@/modules/auth/actions/sign-out";
@@ -64,6 +65,7 @@ export default async function AdminLayout({
             <a href={`/${locale}/admin/promotion`} className="hover:text-gold transition-colors">
               {a.navPromotion}
             </a>
+            <InboxLink locale={locale} label={dictionary.messaging.title} />
             <form action={signOutAction}>
               <input type="hidden" name="locale" value={locale} />
               <button type="submit" className="hover:text-gold transition-colors">

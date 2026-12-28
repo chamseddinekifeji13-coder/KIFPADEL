@@ -25,6 +25,7 @@ export default async function ClubLayout({ children, params }: ClubLayoutProps) 
     <ClubShell
       locale={locale}
       clubName={managedClub.name}
+      messagingLabel={dictionary.messaging.title}
       navLabels={{
         dashboard: dictionary.club.dashboardTitle,
         bookings: dictionary.club.navBookings,

@@ -22,6 +22,7 @@ export default async function AppLayout({ children, params }: AppLayoutProps) {
     <AppShell
       locale={locale}
       appName={dictionary.common.appName}
+      messagingLabel={dictionary.messaging.title}
       tagline={`${dictionary.common.tagline} · default ${DEFAULT_LOCALE}`}
       navLabels={{
         home: dictionary.navigation.home,
