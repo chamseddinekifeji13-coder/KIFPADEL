@@ -1,3 +1,4 @@
+import { AGE_RANGES, GOVERNORATES, type AgeRange } from "@/domain/rules/player-demographics";
 import type { Metadata } from "next";
 
 import { isLocale, type Locale } from "@/i18n/config";
@@ -53,6 +54,9 @@ export default async function FindPlayersPage({
   if (!isLocale(locale)) notFound();
 
   const sp = await searchParams;
+  const city = typeof sp.city === "string" ? sp.city.trim().slice(0, 80) : undefined;
+  const governorate = typeof sp.governorate === "string" && GOVERNORATES.includes(sp.governorate as typeof GOVERNORATES[number]) ? sp.governorate : undefined;
+  const ageRange = typeof sp.ageRange === "string" && AGE_RANGES.includes(sp.ageRange as AgeRange) ? sp.ageRange as AgeRange : undefined;
   const q = typeof sp.q === "string" ? sp.q : undefined;
   const categoryRaw = typeof sp.category === "string" ? sp.category.trim() : "";
   const categoryFilter = PLAYER_CATEGORY_IDS.includes(categoryRaw as PlayerCategoryId)
@@ -110,6 +114,7 @@ export default async function FindPlayersPage({
       excludeUserId: user.id,
       category: categoryFilter,
       licensedOnly,
+      city, governorate, ageRange,
     });
     if (Array.isArray(data)) {
       players = data.filter((p) => p && typeof p === "object" && p.id);
@@ -132,6 +137,11 @@ export default async function FindPlayersPage({
   if (q) preserveInviteParams.q = q;
 
   const filterLabels = {
+    city: labels.demographicsCity,
+    governorate: labels.demographicsGovernorate,
+    ageRange: labels.demographicsAgeRange,
+    any: labels.demographicsAll,
+    ageHint: labels.demographicsFilterHint,
     categoryLabel: labels.findPlayersFilterCategory,
     categoryAll: labels.findPlayersFilterCategoryAll,
     licensedOnly: labels.findPlayersFilterLicensedOnly,
@@ -139,7 +149,7 @@ export default async function FindPlayersPage({
     clearFilters: labels.findPlayersFilterClear,
   };
 
-  const hasActiveFilters = Boolean(categoryFilter) || licensedOnly;
+  const hasActiveFilters = Boolean(categoryFilter || city || governorate || ageRange) || licensedOnly;
 
   return (
     <div
@@ -213,6 +223,7 @@ export default async function FindPlayersPage({
           <FindPlayersFilters
             locale={locale}
             category={categoryFilter}
+            city={city} governorate={governorate} ageRange={ageRange}
             licensedOnly={licensedOnly}
             labels={filterLabels}
             preserveParams={preserveInviteParams}
@@ -268,6 +279,10 @@ export default async function FindPlayersPage({
                 <div className="space-y-1 text-center">
                   <p className="w-24 truncate text-xs font-bold text-foreground">
                     {name.split(" ")[0]}
+                  </p>
+                  <p className="max-w-32 break-words text-[10px] text-[var(--foreground-muted)]">
+                    {[...new Set([player.city, player.governorate].filter(Boolean))].join(", ") || labels.demographicsLocationUnknown}
+                    {player.age_range ? ` · ${player.age_range} ${labels.demographicsYears}` : ""}
                   </p>
                   <Badge
                     variant={

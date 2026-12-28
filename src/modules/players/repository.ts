@@ -1,3 +1,4 @@
+import { AGE_RANGES, GOVERNORATES, type AgeRange } from "@/domain/rules/player-demographics";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 import {
   categoryFromRating,
@@ -12,6 +13,9 @@ import { resolveStoredPlayerAvatarUrl, enrichPlayerDirectoryAvatars } from "@/li
 export interface Player {
   id: string;
   display_name: string;
+  city?: string | null;
+  governorate?: string | null;
+  age_range?: AgeRange | null;
   email: string;
   avatar_url: string | null;
   /** Affichage ex. P100 */
@@ -38,6 +42,9 @@ export type TopRival = {
 type ProfileRow = {
   id: string;
   display_name: string | null;
+  city?: string | null;
+  governorate?: string | null;
+  age_range?: string | null;
   email?: string | null;
   avatar_url: string | null;
   league: string | null;
@@ -64,6 +71,9 @@ function normalizePlayer(row: ProfileRow): Player {
   return {
     id: row.id,
     display_name: row.display_name ?? "Player",
+    city: row.city ?? null,
+    governorate: row.governorate ?? null,
+    age_range: AGE_RANGES.includes(row.age_range as AgeRange) ? row.age_range as AgeRange : null,
     email: row.email ?? "",
     avatar_url: row.avatar_url ?? null,
     leagueCategory: resolvePlayerCategory(row, sportRating),
@@ -83,6 +93,9 @@ export type FetchPlayersOptions = {
   excludeUserId?: string;
   category?: PlayerCategoryId;
   licensedOnly?: boolean;
+  city?: string;
+  governorate?: string;
+  ageRange?: AgeRange;
 };
 
 /**
@@ -98,7 +111,7 @@ export async function fetchPlayers(
     let request = supabase
       .from("player_directory")
       .select(
-        "id, display_name, avatar_url, league, sport_rating, trust_score, gender, reliability_status, created_at, federation_license_verified",
+        "id, display_name, avatar_url, league, sport_rating, trust_score, gender, reliability_status, created_at, federation_license_verified, city, governorate, age_range",
       )
       .order("sport_rating", { ascending: false });
 
@@ -116,6 +129,17 @@ export async function fetchPlayers(
 
     if (options?.licensedOnly) {
       request = request.eq("federation_license_verified", true);
+    }
+
+    if (options?.city?.trim()) {
+      const literal = options.city.trim().slice(0, 80).replace(/[\\%_]/g, "\\$&");
+      request = request.ilike("city", `%${literal}%`);
+    }
+    if (options?.governorate && GOVERNORATES.includes(options.governorate as typeof GOVERNORATES[number])) {
+      request = request.eq("governorate", options.governorate);
+    }
+    if (options?.ageRange && AGE_RANGES.includes(options.ageRange)) {
+      request = request.eq("age_range", options.ageRange);
     }
 
     if (query) {

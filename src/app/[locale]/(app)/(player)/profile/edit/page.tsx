@@ -1,3 +1,6 @@
+import { GOVERNORATES, todayInTunisia } from "@/domain/rules/player-demographics";
+import { fetchOwnDemographics } from "@/modules/players/demographics";
+import { updateDemographicsAction } from "@/modules/players/actions/update-demographics";
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import { ChevronLeft, Mail, User } from "lucide-react";
@@ -14,18 +17,20 @@ import { ProfileAvatarUploader } from "@/components/features/players/profile-ava
 
 type ProfileEditPageProps = {
   params: Promise<{ locale: string }>;
-  searchParams: Promise<{ error?: string; status?: string }>;
+  searchParams: Promise<{ error?: string; status?: string; demographics?: string }>;
 };
 
 export default async function ProfileEditPage({ params, searchParams }: ProfileEditPageProps) {
   const { locale } = await params;
   if (!isLocale(locale)) notFound();
 
-  const { error, status } = await searchParams;
+  const { error, status, demographics: demographicsStatus } = await searchParams;
   const user = await requireUser({ locale, redirectPath: "profile/edit" });
   const dictionary = await getDictionary(locale as Locale);
   const labels = dictionary.player;
   const profile = await playerService.getPlayerProfile(user.id);
+
+  const demographics = await fetchOwnDemographics(user.id);
 
   if (!profile) redirect(`/${locale}/onboarding`);
 
@@ -84,6 +89,40 @@ export default async function ProfileEditPage({ params, searchParams }: ProfileE
                 : labels.personalInfoUpdateFailedError}
         </Card>
       ) : null}
+
+      <Card className="space-y-4 p-5">
+        <h2 className="text-lg font-bold">{labels.demographicsTitle}</h2>
+        <p className="text-sm text-[var(--foreground-muted)]">{labels.demographicsPrivacy}</p>
+        {demographicsStatus ? (
+          <p role="status" className="text-sm">{labels[`demographicsStatus_${demographicsStatus}`] ?? labels.demographicsStatus_failed}</p>
+        ) : null}
+        {!demographics.available ? <p role="alert">{labels.demographicsUnavailable}</p> : (
+          <form action={updateDemographicsAction} className="space-y-4">
+            <input type="hidden" name="locale" value={locale} />
+            <label className="block space-y-1">
+              <span>{labels.demographicsGovernorate}</span>
+              <select name="governorate" defaultValue={profile.governorate ?? ""} className="min-h-11 w-full rounded-xl border border-border bg-surface-elevated px-3">
+                <option value="">{labels.demographicsUnspecified}</option>
+                {GOVERNORATES.map((g) => <option key={g} value={g}>{g}</option>)}
+              </select>
+            </label>
+            <label className="block space-y-1">
+              <span>{labels.demographicsCity}</span>
+              <input name="city" type="text" maxLength={80} defaultValue={profile.city ?? ""} className="min-h-11 w-full rounded-xl border border-border bg-surface-elevated px-3" />
+            </label>
+            <label className="block space-y-1">
+              <span>{labels.demographicsBirthDate}</span>
+              <input name="birthDate" type="date" max={todayInTunisia()} defaultValue={demographics.birthDate ?? ""} className="min-h-11 w-full rounded-xl border border-border bg-surface-elevated px-3" />
+            </label>
+            <label className="flex items-start gap-3 text-sm">
+              <input type="checkbox" name="shareAgeRange" value="1" defaultChecked={demographics.shareAgeRange} className="mt-1 h-4 w-4" />
+              <span>{labels.demographicsShareAge}</span>
+            </label>
+            <p className="text-xs text-[var(--foreground-muted)]">{labels.demographicsAgeHint}</p>
+            <Button type="submit" className="w-full">{labels.personalInfoSaveCta}</Button>
+          </form>
+        )}
+      </Card>
 
       <form action={updateProfileAction}>
         <input type="hidden" name="locale" value={locale} />

@@ -46,5 +46,8 @@
   "phoneCorrectionResult_recent": "Une demande a déjà été tentée pour ce joueur dans les 5 dernières minutes. Patientez avant de réessayer.",
   "phoneCorrectionResult_sendFailed": "Le service d’envoi a signalé un échec. La réception n’est pas confirmée ; attendez 5 minutes avant de réessayer.",
   "phoneCorrectionResult_accepted": "E-mail accepté par le service d’envoi et événement enregistré. La réception n’est pas encore confirmée.",
-  "phoneCorrectionResult_auditWarning": "E-mail accepté par le service d’envoi, mais son résultat n’a pas pu être ajouté au journal. Ne renvoyez pas la demande."
+  "phoneCorrectionResult_auditWarning": "E-mail accepté par le service d’envoi, mais son résultat n’a pas pu être ajouté au journal. Ne renvoyez pas la demande.",
+  "demographicsLocality": "Localité",
+  "demographicsAge": "Âge (administration uniquement)",
+  "demographicsYears": "ans"
 }
