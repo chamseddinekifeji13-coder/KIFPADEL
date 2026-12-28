@@ -12,7 +12,7 @@ import {
 
 const MAX_LABEL_LEN = 120;
 
-function t(locale: string, key: "auth" | "forbidden" | "invalid" | "empty" | "long" | "fail" | "notFound"): string {
+function t(locale: string, key: "auth" | "forbidden" | "invalid" | "empty" | "long" | "fail" | "notFound" | "duplicate"): string {
   const en = locale === "en";
   switch (key) {
     case "auth":
@@ -25,6 +25,10 @@ function t(locale: string, key: "auth" | "forbidden" | "invalid" | "empty" | "lo
       return en ? "Enter a court name or number." : "Indiquez un nom ou un numéro de terrain.";
     case "long":
       return en ? `Use at most ${MAX_LABEL_LEN} characters.` : `Utilisez au plus ${MAX_LABEL_LEN} caractères.`;
+    case "duplicate":
+      return en
+        ? "A court with this name already exists in this club (including inactive courts). Choose another name."
+        : "Un terrain porte déjà ce nom dans ce club (y compris les terrains inactifs). Choisissez un autre nom.";
     case "notFound":
       return en ? "Court not found for this club." : "Terrain introuvable pour ce club.";
     case "fail":
@@ -83,6 +87,7 @@ export async function updateCourtLabelAction(formData: FormData): Promise<Action
     .eq("club_id", clubId);
 
   if (updateErr) {
+    if (updateErr.code === "23505") return { ok: false, error: t(locale, "duplicate") };
     console.error("[updateCourtLabelAction]", updateErr);
     return { ok: false, error: t(locale, "fail") };
   }

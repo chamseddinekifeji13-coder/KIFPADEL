@@ -46,27 +46,14 @@ export async function createCourtAction(formData: FormData): Promise<ActionResul
   }
 
   const adminClient = createSupabaseAdminClient();
-  const { count, error: countError } = await adminClient
-    .from("courts")
-    .select("id", { count: "exact", head: true })
-    .eq("club_id", clubId);
-
-  if (countError) {
-    console.error("[createCourtAction] count failed", countError);
-    return { ok: false, error: t(locale, "fail") };
-  }
-
-  const nextIndex = (count ?? 0) + 1;
-  const { error: insertError } = await adminClient.from("courts").insert({
-    club_id: clubId,
-    label: `Terrain ${nextIndex}`,
-    surface: "standard",
-    is_indoor: false,
-    is_active: true,
+  // The RPC allocates the first free name atomically per club. Never fall back
+  // to count + 1 if the required migration is absent.
+  const { error: insertError } = await adminClient.rpc("create_numbered_club_court", {
+    p_club_id: clubId,
   });
 
   if (insertError) {
-    console.error("[createCourtAction] insert failed", insertError);
+    console.error("[createCourtAction] insert failed", insertError.code);
     return { ok: false, error: t(locale, "fail") };
   }
 
