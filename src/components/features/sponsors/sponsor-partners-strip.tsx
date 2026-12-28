@@ -1,3 +1,4 @@
+import { isPublicSponsor } from "@/domain/rules/public-sponsor-visibility";
 import type { SponsorRow } from "@/modules/sponsors/repository";
 import { SponsorLogoTile } from "@/components/features/sponsors/sponsor-logo-tile";
 
@@ -8,6 +9,7 @@ type Props = {
 };
 
 export function SponsorPartnersStrip({ sponsors, title, className = "" }: Props) {
+  sponsors = sponsors.filter(isPublicSponsor);
   if (sponsors.length === 0) return null;
 
   return (
