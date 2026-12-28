@@ -37,3 +37,16 @@ export type BeforeInstallPromptEvent = Event & {
 export function isBeforeInstallPromptEvent(event: Event): event is BeforeInstallPromptEvent {
   return "prompt" in event && typeof (event as BeforeInstallPromptEvent).prompt === "function";
 }
+
+export type IosInstallContext = "safari" | "embedded" | "other";
+/** Best-effort only: in-app user agents can change or look identical to Safari. */
+export function iosInstallContext(userAgent: string): IosInstallContext {
+  if (/FBAN|FBAV|Instagram|WhatsApp|Line\/|MicroMessenger|TikTok|Bytedance/i.test(userAgent)) return "embedded";
+  if (/Safari/i.test(userAgent) && !/CriOS|FxiOS|EdgiOS|OPiOS/i.test(userAgent)) return "safari";
+  return "other";
+}
+
+/** Share only the public locale home, never auth tokens, private routes or query strings. */
+export function iosInstallAddress(origin: string, pathname: string): string {
+  return `${origin}/${/^\/en(?:\/|$)/.test(pathname) ? "en" : "fr"}`;
+}
