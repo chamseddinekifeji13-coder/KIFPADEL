@@ -1,5 +1,5 @@
 /**
- * Kifpadel PWA service worker (v12)
+ * Kifpadel PWA service worker (v13)
  *
  * Stratégie de cache :
  * - Cache-first : icônes, manifest, chunks /_next/static, offline.html, pwa-boot.html
@@ -9,7 +9,7 @@
  * Booking / paiement restent online-first (aucune mise en cache des disponibilités).
  */
 
-const CACHE_NAME = "kifpadel-static-v12";
+const CACHE_NAME = "kifpadel-static-v13";
 const NETWORK_TIMEOUT_MS = 8000;
 const BOOT_RETRY_HEADER = "X-Kifpadel-Boot-Retry";
 
@@ -26,6 +26,7 @@ const PRECACHE_URLS = [
 const SENSITIVE_SEGMENTS = new Set([
   "auth",
   "profile",
+  "messages",
   "onboarding",
   "admin",
   "club",

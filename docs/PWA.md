@@ -9,7 +9,7 @@ Documentation de référence pour l’installabilité PWA, le service worker et 
 | `src/app/manifest.ts` | Manifest Web App (servi à `/manifest.webmanifest`) |
 | `src/app/apple-icon.png` | Icône Apple Touch (générée) |
 | `public/icons/*.png` | Icônes 192, 512, apple-touch |
-| `public/sw.js` | Service worker v12 |
+| `public/sw.js` | Service worker v13 |
 | `public/offline.html` | Fallback hors ligne (pages non sensibles) |
 | `public/pwa-boot.html` | Écran de chargement si réseau lent (accueil) |
 | `src/modules/pwa/register-sw.tsx` | Enregistrement SW |
@@ -47,7 +47,7 @@ npm run icons:generate
 **Jamais intercepté** (online-first) :
 
 - `/api/*`
-- Segments : `auth`, `profile`, `onboarding`, `admin`, `club`, `book`, `bookings`, `wallet`, `matches`, `invite`
+- Segments : `auth`, `messages`, `profile`, `onboarding`, `admin`, `club`, `book`, `bookings`, `wallet`, `matches`, `invite`
 - Requêtes RSC (`_rsc`, `_nextDataReq`)
 
 **iOS Safari (onglet)** : SW désactivé (évite conflits navigation). **PWA installée** : SW actif.

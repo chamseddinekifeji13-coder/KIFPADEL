@@ -1,6 +1,7 @@
 import { DEFAULT_LOCALE, type Locale } from "@/i18n/config";
 
 export type Dictionary = {
+  messaging: Record<string, string>;
   common: Record<string, string>;
   navigation: Record<string, string>;
   auth: Record<string, string>;
@@ -15,6 +16,7 @@ export type Dictionary = {
 
 const dictionaries: Record<Locale, () => Promise<Dictionary>> = {
   fr: async () => ({
+    messaging: (await import("@/i18n/locales/fr/messaging.json")).default,
     common: (await import("@/i18n/locales/fr/common.json")).default,
     navigation: (await import("@/i18n/locales/fr/navigation.json")).default,
     auth: (await import("@/i18n/locales/fr/auth.json")).default,
@@ -27,6 +29,7 @@ const dictionaries: Record<Locale, () => Promise<Dictionary>> = {
     championships: (await import("@/i18n/locales/fr/championships.json")).default,
   }),
   en: async () => ({
+    messaging: (await import("@/i18n/locales/en/messaging.json")).default,
     common: (await import("@/i18n/locales/en/common.json")).default,
     navigation: (await import("@/i18n/locales/en/navigation.json")).default,
     auth: (await import("@/i18n/locales/en/auth.json")).default,

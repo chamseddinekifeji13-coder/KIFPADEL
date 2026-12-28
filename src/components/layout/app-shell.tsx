@@ -1,3 +1,4 @@
+import { InboxLink } from "@/components/features/messaging/inbox-link";
 import { MainNav } from "@/components/features/main-nav";
 import { LocaleSwitcher } from "@/components/features/locale-switcher";
 import { PwaInstallBanner } from "@/components/features/pwa/pwa-install-banner";
@@ -7,6 +8,7 @@ type AppShellProps = Readonly<{
   locale: string;
   appName: string;
   tagline: string;
+  messagingLabel: string;
   navLabels: {
     home: string;
     play: string;
@@ -26,6 +28,7 @@ type AppShellProps = Readonly<{
 
 export function AppShell({
   locale,
+  messagingLabel,
   navLabels,
   pwaInstallLabels,
   children,
@@ -33,6 +36,7 @@ export function AppShell({
   return (
     <div className="mx-auto flex w-full max-w-2xl lg:max-w-7xl min-h-dvh flex-col bg-background">
       <div className="sticky top-0 z-50 flex justify-end px-4 pb-4 pt-[max(1rem,env(safe-area-inset-top))] max-md:backdrop-blur-none md:backdrop-blur-md">
+        <InboxLink locale={locale} label={messagingLabel} />
         <LocaleSwitcher currentLocale={locale} />
       </div>
 

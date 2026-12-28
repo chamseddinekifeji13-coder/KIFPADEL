@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { InboxLink } from "@/components/features/messaging/inbox-link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
 import { cn } from "@/lib/utils/cn";
@@ -31,6 +32,7 @@ type ClubShellProps = Readonly<{
   children: React.ReactNode;
   locale: string;
   clubName: string;
+  messagingLabel: string;
   navLabels: {
     dashboard: string;
     bookings: string;
@@ -95,7 +97,7 @@ function getDetailBreadcrumb(
   return null;
 }
 
-export function ClubShell({ children, locale, clubName, navLabels, uiLabels }: ClubShellProps) {
+export function ClubShell({ children, locale, clubName, messagingLabel, navLabels, uiLabels }: ClubShellProps) {
   const pathname = usePathname().replace(/\/$/, "") || "/";
   const baseUrl = `/${locale}/club`;
   const [moreOpen, setMoreOpen] = useState(false);
@@ -202,6 +204,7 @@ export function ClubShell({ children, locale, clubName, navLabels, uiLabels }: C
         </div>
 
         <nav className="flex-1 p-4 space-y-1 overflow-y-auto">
+          <InboxLink locale={locale} label={messagingLabel} />
           {allNavItems.slice(0, 4).map((item) => renderNavLink(item, "sidebar"))}
           <div className="my-2 border-t border-border" aria-hidden />
           {allNavItems.slice(4).map((item) => renderNavLink(item, "sidebar"))}
@@ -241,6 +244,7 @@ export function ClubShell({ children, locale, clubName, navLabels, uiLabels }: C
           </Link>
         </div>
 
+        <div className="px-3 pb-2"><InboxLink locale={locale} label={messagingLabel} /></div>
         {breadcrumb ? (
           <div className="border-t border-border px-3 py-2">
             <ClubBackLink href={breadcrumb.href} label={breadcrumb.label} className="w-full justify-start" />
@@ -253,7 +257,7 @@ export function ClubShell({ children, locale, clubName, navLabels, uiLabels }: C
         <div
           className={cn(
             "mx-auto max-w-6xl p-4 sm:p-6 md:p-6",
-            breadcrumb ? "pt-[calc(7.25rem+env(safe-area-inset-top,0px))]" : "pt-[calc(4.75rem+env(safe-area-inset-top,0px))]",
+            breadcrumb ? "pt-[calc(10.25rem+env(safe-area-inset-top,0px))]" : "pt-[calc(7.75rem+env(safe-area-inset-top,0px))]",
             "pb-24 md:pb-6 md:pt-6",
           )}
         >
