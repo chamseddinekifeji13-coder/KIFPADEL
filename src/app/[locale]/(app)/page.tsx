@@ -209,25 +209,6 @@ export default async function LocaleHomePage({ params }: LocaleHomeProps) {
         className="pt-4"
       />
 
-      {/* Trust Indicator */}
-      <div className="flex flex-col items-center justify-center space-y-6 pt-12 text-center opacity-80">
-        <div className="flex -space-x-3">
-          {[1, 2, 3, 4, 5].map((i) => (
-            <div
-              key={i}
-              className="flex h-10 w-10 items-center justify-center rounded-full border-4 border-background bg-surface-elevated text-[10px] font-bold text-gold/70 shadow-premium"
-              aria-hidden="true"
-            >
-              {String.fromCharCode(64 + i)}
-            </div>
-          ))}
-        </div>
-        <p className="text-[10px] font-black text-foreground-muted uppercase tracking-[0.2em]">
-          {isEn 
-            ? "Trusted by 10,000+ elite players" 
-            : "Communauté de 10,000+ joueurs"}
-        </p>
-      </div>
     </div>
   );
 }

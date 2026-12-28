@@ -1,3 +1,4 @@
+import { isPublicClub } from "@/domain/rules/public-club-visibility";
 import { resolveCourtPlayerPrice } from "@/domain/rules/court-pricing";
 import {
   type ClubFinancialPolicy,
@@ -202,7 +203,7 @@ export async function fetchClubs(city?: string): Promise<Club[]> {
     const { data, error } = await request.order("name", { ascending: true });
 
     if (!error && Array.isArray(data)) {
-      return data.map((club) => normalizeClub(club as ClubRow));
+      return data.map((club) => normalizeClub(club as ClubRow)).filter(isPublicClub);
     }
 
     if (error) {
@@ -227,7 +228,7 @@ export async function fetchClubs(city?: string): Promise<Club[]> {
     }
 
     return Array.isArray(adminData)
-      ? adminData.map((club) => normalizeClub(club as ClubRow))
+      ? adminData.map((club) => normalizeClub(club as ClubRow)).filter(isPublicClub)
       : [];
   } catch (err) {
     rethrowFrameworkError(err);
@@ -279,6 +280,12 @@ export async function fetchClubById(id: string): Promise<Club | null> {
     console.warn("[clubs.fetchClubById] unexpected error", err);
     return null;
   }
+}
+
+/** Player-facing detail; staff/internal callers keep fetchClubById. */
+export async function fetchPublicClubById(id: string): Promise<Club | null> {
+  const club = await fetchClubById(id);
+  return club && isPublicClub(club) ? club : null;
 }
 
 export type CourtBookingRow = {

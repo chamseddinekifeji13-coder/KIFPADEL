@@ -1,3 +1,4 @@
+import { isTestClubName } from "@/domain/rules/public-club-visibility";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 import { createSupabaseAdminClient } from "@/lib/supabase/admin";
 import { DEFAULT_COURT_PLAYER_PRICE_DT } from "@/domain/rules/court-pricing";
@@ -264,7 +265,7 @@ export async function fetchOpenMatches(viewerGender: Gender | null = null): Prom
     }
 
     const hydrated = await hydrateMatchRows(supabase, (data ?? []) as MatchRow[]);
-    return filterListableOpenMatches(hydrated);
+    return filterListableOpenMatches(hydrated).filter(match => !isTestClubName(match.clubName));
   } catch (err) {
     rethrowFrameworkError(err);
     console.warn("[matches.fetchOpenMatches] unexpected error", err);
